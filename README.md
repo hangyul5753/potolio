@@ -1,55 +1,66 @@
 # potolio
-포트폴리오를 곁들인
 
 **이한결** · 동국대학교 WISE캠퍼스 컴퓨터공학과 1학년
 
-AI 경진대회, 웹 게임 해커톤, 1인 모바일 게임 개발까지 직접 만들고 숫자로 확인한 작업을 모았습니다.
+포트폴리오 웹사이트와 경험 아카이브. 웹사이트: https://hangyul5753.github.io/potolio/
 
-## 한눈에 보기
+## 기록 목록
 
-| 구분 | 프로젝트 | 기간 | 역할 | 결과 |
+<!-- archive:start -->
+| 경험 | 카테고리 | 기간 | 역할 | 기록 |
 | --- | --- | --- | --- | --- |
-| 🤖 AI | [KoAltQ 한국어 웹 대체텍스트 품질 판정 AI](projects/koaltq/) | 2026.10 ~ 11 | EDA, VLM 모델 조사·선정 (팀 D-LAB, 3인) | KISTI 2026 DATA·AI 분석 경진대회 리더보드 **1위** (종합 0.98, 33팀) |
-| 🏅 수상 | [2026 재맞고 경진대회 빌드업 부문 우수상](awards/2026-jaematgo-buildup/) | 2026.10 ~ 11 | 본선 발표 | 동국대 WISE 교내 경진대회 **우수상** |
-| 🎮 게임 | [천탑: 유니티 모바일 탑 RPG](projects/cheontap/) | 2026.10 ~ 진행 중 | 1인 개발 | v1.01.27, 테스트 606개, 구글 플레이 등록 준비 |
-| 🚀 게임 | [우주 탄막 서바이벌](projects/space-bullet-survival/) | 2026.05 ~ 06 | 게임 코드 전체 (2인 팀) | DAKER 월간 해커톤 **15위** / 336명 |
+| ★ KoAltQ 한국어 웹 대체텍스트 품질 판정 AI | 프로젝트 | 2026.10.14 ~ 11.06 | EDA(데이터 분석), VLM 후보 모델 조사·선정 | [koaltq](content/experiences/koaltq/index.md) |
+| ★ 2026 재맞고 경진대회 빌드업 부문 우수상 | 대회·수상 | 2026.10.12 ~ 11.24 | 본선 발표 | [jaematgo-buildup-2026](content/experiences/jaematgo-buildup-2026/index.md) |
+| ★ 천탑: 유니티 모바일 탑 RPG | 프로젝트 | 2026.10.08 ~ 진행 중 | 기획, 클라이언트·서버 연동, 밸런스, 최적화, 아트 파이프라인 | [cheontap](content/experiences/cheontap/index.md) |
+| ★ 우주 탄막 서바이벌 | 프로젝트 | 2026.05 ~ 06.08 | 게임 코드 전체 구현 (게임 로직, 무기·보스·스킬 시스템, 씬·UI). 팀원은 캐릭터·보스 스프라이트 제작 담당 | [space-bullet-survival](content/experiences/space-bullet-survival/index.md) |
+<!-- archive:end -->
 
-## Works
+## AI에게 이 저장소 전달하기
 
-### 🤖 [KoAltQ 한국어 웹 대체텍스트 품질 판정 AI](projects/koaltq/)
+GPT, Gemini, Claude 등에 저장소 주소 `https://github.com/hangyul5753/potolio`와 요청을 함께 전달.
 
-KISTI 2026 DATA·AI 분석 경진대회(문제해결 부문). 이미지·alt·페이지 문맥으로 웹 대체텍스트를 7가지 유형으로 판정하는 **규칙 → VLM 판독 → 교정기 결합** 파이프라인 개발.
+- 저장소 안내: [llms.txt](llms.txt)
+- 작업 규칙: [AGENTS.md](AGENTS.md) (Gemini: [GEMINI.md](GEMINI.md))
+- 전체 기록: [ai/archive.md](ai/archive.md), [ai/experiences.json](ai/experiences.json), 프로필 [ai/profile.json](ai/profile.json)
+- 데이터 형식: [DATA_SCHEMA.md](DATA_SCHEMA.md) · 디자인 규칙: [DESIGN.md](DESIGN.md)
 
-- 평가 리더보드 최종 1위 · 종합 0.98 (이진 F1 0.9818, 7범주 macro-F1 0.9782)
-- 확신도 높은 73.1%를 자동 판정 (정확도 94.2%)
-- 담당: EDA로 희소 라벨 3.8%가 승부처임을 찾고, 규칙/VLM 역할을 나누는 방향 설정. VLM 후보 5종 조사·비교
+요청 예시
 
-![하이브리드 파이프라인](projects/koaltq/images/hybrid-pipeline.png)
+```
+https://github.com/hangyul5753/potolio 의 llms.txt와 AGENTS.md를 읽고,
+기록만 근거로 [회사·직무] 자기소개서 1번 문항 답변 작성. 근거 기록 ID 표시
+```
 
-### 🗼 [천탑: 유니티 모바일 탑 RPG (1인 개발)](projects/cheontap/)
+## 기록 관리 프로그램
 
-끝없이 탑을 오르는 유니티 모바일 수집형 RPG를 기획부터 개발·서버·밸런스·최적화까지 혼자 만들고 있습니다.
+프로그래밍 없이 기록을 쓰고 고치는 내 컴퓨터용 프로그램.
 
-- 탑 20구역 × 250층, 몬스터 423종, 캐릭터 100명, 뒤끝(BACKND) 서버 연동
-- 저장 멈춤 73% 감소, APK 108MB → 64.6MB, 밸런스 시뮬레이터로 구간 난이도 평탄화
-- Unity · C# · BACKND · Live2D · 자동 테스트 606개
+1. [Node.js](https://nodejs.org) LTS 설치 (처음 한 번)
+2. 이 폴더의 `관리 프로그램 실행.bat` 더블클릭 (macOS: `관리 프로그램 실행.command`)
+3. 브라우저에 열린 화면(http://localhost:4300)에서 작업
 
-### 🚀 [우주 탄막 서바이벌](projects/space-bullet-survival/)
+기능: 기록 등록·수정·삭제·검색, 카테고리·태그, 프로필, 컴퓨터 사진 선택, Notion Markdown·CSV 가져오기, Markdown·JSON 내보내기, 기록별 공개 범위, 대표 경험 선택, 로컬 미리보기, GitHub 반영, 백업·복원
 
-DAKER 월간 해커톤 웹 미니게임 챌린지. Phaser 3 기반 탄막 서바이벌 웹 게임을 2인 팀으로 개발했고, 게임 코드 전체를 맡았습니다.
+비공개 기록과 사진 원본은 저장소 밖 개인 보관함(기본 `문서/potolio-vault`)에 저장되어 GitHub에 올라가지 않음. ‘공개’로 고른 기록과 사진만 웹사이트에 반영.
 
-- 무기 9종, 미니보스 3종 + 3페이즈 보스, 보스 스킬 흡수 시스템
-- JavaScript · Phaser 3 · 약 6,400줄
-- 336명 중 15위
+## 구조
 
-## Awards
+```
+content/        기록·프로필·카테고리 (원본 데이터)
+ai/, llms.txt   AI용 데이터 (자동 생성)
+src/            웹사이트 (Astro + TypeScript + Tailwind CSS + GSAP)
+manager/        기록 관리 프로그램
+schema/, lib/   데이터 형식과 검사
+config/         사이트 설정
+```
 
-| 날짜 | 수상 | 대회 | 수여 기관 |
-| --- | --- | --- | --- |
-| 2026.11.24 | [우수상 (빌드업 부문)](awards/2026-jaematgo-buildup/) | 2026 재맞고 경력개발로드맵 & IAP 우수활동 경진대회 | 동국대학교 WISE캠퍼스 대학일자리플러스센터 |
+main에 올리면 GitHub Actions가 기록 검사 → AI 데이터 갱신 → GitHub Pages 배포.
 
-## Skills
+## 개발
 
-- **AI / 데이터:** Python, pandas, VLM(Qwen3-VL), 규칙 기반 분류, 앙상블·교정기
-- **게임:** Unity, C#, UI Toolkit, Live2D, BACKND, JavaScript, Phaser 3
-- **도구:** Git, AI 협업(Unity MCP 등)
+```bash
+npm install
+npm run dev      # http://localhost:4321/potolio/
+npm run build
+npm run data     # 기록 검사 + AI 데이터 생성
+```

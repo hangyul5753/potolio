@@ -222,7 +222,7 @@ if (fs.existsSync(readmeFile)) {
   const table =
     `| 경험 | 카테고리 | 기간 | 역할 | 기록 |\n| --- | --- | --- | --- | --- |\n` +
     records
-      .map((r) => `| ${r.featured ? '★ ' : ''}${r.title} | ${r.category_name} | ${r.period} | ${r.role ?? r.team ?? ''} | [${r.id}](${r.folder}/index.md) |`)
+      .map((r) => `| ${r.featured ? '★ ' : ''}${r.title} | ${r.category_name} | ${r.period} | ${r.role ?? r.team ?? ''} | [${r.id}](${r.source_path}) |`)
       .join('\n');
   const next = readme.replace(/(<!-- archive:start -->)[\s\S]*?(<!-- archive:end -->)/, `$1\n${table}\n$2`);
   if (next !== readme) fs.writeFileSync(readmeFile, next);

@@ -21,7 +21,7 @@ export const media = z.object({
   visibility: visibility.default('public'),
 });
 
-export const experience = z
+export const experienceObject = z
   .object({
     id: z.string().regex(/^[a-z0-9][a-z0-9-]*$/, '영문 소문자·숫자·하이픈'),
     title: text, // 경험 이름
@@ -69,6 +69,10 @@ export const experience = z
     updated: dateStr.optional(),
   })
   .strict();
+
+// 빈 칸(키만 있고 값이 없는 줄)은 없는 것으로 처리
+const dropNull = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).filter(([, x]) => x !== null)) : v);
+export const experience = z.preprocess(dropNull, experienceObject);
 
 // ai.md 앞부분: AI가 가공·추론한 내용. 사용자가 쓴 사실(index.md)과 분리
 export const aiNote = z

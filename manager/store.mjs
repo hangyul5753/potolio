@@ -152,7 +152,7 @@ export function saveRecord(rec, { previousId } = {}) {
     ? stringifyFrontmatter(clean({ based_on: 'index.md', generated_by: rec.ai.generated_by || 'AI', generated_at: rec.ai.generated_at || today(), reviewed: !!rec.ai.reviewed, inferred_skills: rec.ai.inferred_skills ?? [] }), rec.ai.text ?? '')
     : null;
   const rawMd = rec.raw && rec.raw.text ? stringifyFrontmatter(clean({ written_at: rec.raw.written_at, source: rec.raw.source }), rec.raw.text) : null;
-  const order = (o) => Object.fromEntries(Object.keys(S.experience.shape).filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
+  const order = (o) => Object.fromEntries(Object.keys(S.experienceObject.shape).filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
 
   if (d.visibility === 'public') {
     const pub = d.media.filter((m) => m.visibility === 'public');
