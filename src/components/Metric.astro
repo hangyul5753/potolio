@@ -1,0 +1,12 @@
+---
+// 큰 숫자 + 설명. 숫자만 있는 값은 스크롤 시 올라감
+interface Props { value: string; label: string; size?: 'xl' | 'lg' | 'md'; accent?: boolean }
+const { value, label, size = 'lg', accent = false } = Astro.props;
+const long = value.length > 7;
+const cls = long ? 'text-[clamp(28px,3.2vw,40px)]' : { xl: 'text-[clamp(64px,10vw,128px)]', lg: 'text-[clamp(40px,5vw,64px)]', md: 'text-[32px]' }[size];
+const countable = /^[^\d]*\d+(?:\.\d+)?[^\d]*$/.test(value);
+---
+<div>
+  <p class:list={[cls, 'font-black leading-[0.95] tracking-[-0.05em] tabular-nums', accent && 'text-accent']} data-count={countable ? '' : undefined}>{value}</p>
+  <p class="mt-2 text-[15px] text-ink-2">{label}</p>
+</div>

@@ -1,0 +1,15 @@
+# 프로필 (웹사이트 메인·AI 데이터에 사용). 공개 저장소이므로 공개해도 되는 정보만 기록
+name: 이한결
+university: 동국대학교
+campus: WISE캠퍼스
+major: 컴퓨터공학과
+year: 1학년
+headline: 직접 만들고 숫자로 확인한 기록
+intro: AI 경진대회, 웹 게임 해커톤, 1인 모바일 게임 개발 기록
+links:
+  - { label: GitHub, url: "https://github.com/hangyul5753" }
+skills:
+  - { group: AI·데이터, items: [Python, pandas, "VLM(Qwen3-VL)", 규칙 기반 분류, 앙상블·교정기] }
+  - { group: 게임, items: [Unity, "C#", UI Toolkit, Live2D, BACKND, JavaScript, Phaser 3] }
+  - { group: 도구, items: [Git, "AI 협업(Unity MCP 등)"] }
+updated: 2026-12-05

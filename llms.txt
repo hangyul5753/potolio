@@ -1,0 +1,28 @@
+# 이한결 포트폴리오·경험 아카이브
+
+> 동국대학교 WISE캠퍼스 컴퓨터공학과 1학년 이한결의 경험 기록 저장소. 기록 4건. 웹사이트 https://hangyul5753.github.io/potolio/
+
+이 저장소의 경험 기록은 사람이 직접 쓴 사실. 기록에 없는 성과·수치·역할·활동을 만들지 않고, 답변에는 근거 기록의 id와 파일 경로를 함께 표시.
+작업 방법은 AGENTS.md, 데이터 형식은 DATA_SCHEMA.md, 디자인 규칙은 DESIGN.md.
+
+## 전체 데이터
+- [archive.md](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/archive.md): 프로필과 전체 기록을 한 번에 읽는 Markdown
+- [experiences.json](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences.json): 전체 기록 JSON (사용자 기록, 원본, AI 가공 구분)
+- [profile.json](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/profile.json): 프로필
+- [index.json](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/index.json): 기록 목록 (id, 카테고리, 날짜, 태그, 경로)
+
+## 카테고리별
+- [프로젝트](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/categories/project.json): 3건
+- [대회·수상](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/categories/award.json): 1건
+
+## 기록별
+- [KoAltQ 한국어 웹 대체텍스트 품질 판정 AI](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/koaltq.json): 2026.10.14 ~ 11.06, 프로젝트. 원본 content/experiences/koaltq/index.md
+- [2026 재맞고 경진대회 빌드업 부문 우수상](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/jaematgo-buildup-2026.json): 2026.10.12 ~ 11.24, 대회·수상. 원본 content/experiences/jaematgo-buildup-2026/index.md
+- [천탑: 유니티 모바일 탑 RPG](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/cheontap.json): 2026.10.08 ~ 진행 중, 프로젝트. 원본 content/experiences/cheontap/index.md
+- [우주 탄막 서바이벌](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/space-bullet-survival.json): 2026.05 ~ 06.08, 프로젝트. 원본 content/experiences/space-bullet-survival/index.md
+
+## 문서
+- [README.md](https://github.com/hangyul5753/potolio/blob/main/README.md)
+- [AGENTS.md](https://github.com/hangyul5753/potolio/blob/main/AGENTS.md)
+- [DATA_SCHEMA.md](https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md)
+- [DESIGN.md](https://github.com/hangyul5753/potolio/blob/main/DESIGN.md)

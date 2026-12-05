@@ -1,0 +1,68 @@
+---
+// 사진 갤러리: 공개 기록의 공개 사진만 표시
+import Base from '../layouts/Base.astro';
+import { allExperiences, mediaUrl, url } from '../lib/site';
+const all = await allExperiences();
+const photos = all.flatMap((e) => e.data.media.filter((m) => m.kind === 'image').map((m) => ({ e, m, src: mediaUrl(e.id, m.path) })));
+---
+<Base title="사진 갤러리" description="기록에 연결된 사진과 이미지">
+  <header class="wrap pt-16 pb-10">
+    <h1 class="display !text-[clamp(44px,7vw,88px)]">사진 갤러리</h1>
+    <p class="lead mt-4">사진 {photos.length}장</p>
+  </header>
+  <section class="wrap">
+    <ul class="columns-1 gap-4 sm:columns-2 lg:columns-3">
+      {photos.map(({ e, m, src }, i) => (
+        <li class="mb-4 break-inside-avoid">
+          <button type="button" class="group block w-full overflow-hidden rounded-[20px] bg-surface" data-photo={i} aria-label={`${m.caption ?? e.data.title} 크게 보기`}>
+            <img src={src} alt={m.caption ?? e.data.title} loading="lazy" class="w-full transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.04]" />
+          </button>
+          <p class="mt-2 text-[14px] text-ink-2"><a href={url(`archive/${e.id}/`)} class="hover:text-ink">{e.data.title}</a>{m.caption && ` · ${m.caption}`}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[94vw] bg-transparent p-0 backdrop:bg-black/85" aria-label="사진 크게 보기">
+    <figure class="flex flex-col items-center gap-3">
+      <img data-lb-img alt="" class="max-h-[80vh] max-w-[94vw] rounded-[16px] bg-white object-contain" />
+      <figcaption data-lb-cap class="text-center text-[15px] text-white/85"></figcaption>
+    </figure>
+    <div class="mt-3 flex justify-center gap-2">
+      <button type="button" class="pill bg-white/15 text-white" data-lb-prev>이전</button>
+      <button type="button" class="pill bg-white/15 text-white" data-lb-close>닫기</button>
+      <button type="button" class="pill bg-white/15 text-white" data-lb-next>다음</button>
+    </div>
+  </dialog>
+  <script>
+    import { gsap } from 'gsap';
+    import { motionAllowed } from '../scripts/motion';
+    document.addEventListener('astro:page-load', () => {
+      const dlg = document.getElementById('lightbox') as HTMLDialogElement | null;
+      if (!dlg) return;
+      const btns = [...document.querySelectorAll<HTMLButtonElement>('[data-photo]')];
+      const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
+      const cap = dlg.querySelector<HTMLElement>('[data-lb-cap]')!;
+      let i = 0;
+      const show = (n: number, from?: HTMLElement) => {
+        i = (n + btns.length) % btns.length;
+        const src = btns[i].querySelector('img')!;
+        img.src = src.src;
+        img.alt = src.alt;
+        cap.textContent = src.alt;
+        if (!dlg.open) dlg.showModal();
+        if (motionAllowed()) {
+          // 누른 사진 위치에서 커지는 확대 효과
+          const r = (from ?? btns[i]).getBoundingClientRect();
+          const t = img.getBoundingClientRect();
+          gsap.fromTo(img, { x: r.left + r.width / 2 - (t.left + t.width / 2), y: r.top + r.height / 2 - (t.top + t.height / 2), scale: Math.min(r.width / t.width, 1) }, { x: 0, y: 0, scale: 1, duration: 0.5, ease: 'expo.out' });
+        }
+      };
+      btns.forEach((b, n) => b.addEventListener('click', () => show(n, b)));
+      dlg.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(i - 1));
+      dlg.querySelector('[data-lb-next]')!.addEventListener('click', () => show(i + 1));
+      dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => e.target === dlg && dlg.close());
+      dlg.addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') show(i - 1); if (e.key === 'ArrowRight') show(i + 1); });
+    });
+  </script>
+</Base>

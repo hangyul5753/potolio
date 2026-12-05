@@ -1,0 +1,210 @@
+---
+// 기록 상세. 카테고리 layout(case-study / shelf / map / semester / list)에 따라 구성 차이
+import path from 'node:path';
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Metric from '../../components/Metric.astro';
+import ExpCard from '../../components/ExpCard.astro';
+import { allExperiences, categories, categoryName, formatPeriod, url, mediaUrl, cover, config, type Exp } from '../../lib/site';
+// @ts-ignore 공통 모듈 (JS)
+import { loadExperience } from '../../../lib/archive.mjs';
+
+export async function getStaticPaths() {
+  const list = await allExperiences();
+  return list.map((e, i) => ({ params: { id: e.id }, props: { e, prev: list[i + 1] ?? null, next: list[i - 1] ?? null } }));
+}
+interface Props { e: Exp; prev: Exp | null; next: Exp | null }
+const { e, prev, next } = Astro.props;
+const d = e.data;
+const { Content } = await render(e);
+const extra = loadExperience(path.join(process.cwd(), 'content', 'experiences', e.id)) as {
+  raw: { body: string; source_path: string; written_at?: string } | null;
+  ai: { body: string; source_path: string; generated_by: string; generated_at: string; reviewed: boolean; inferred_skills: { skill: string; evidence: string }[] } | null;
+};
+const cat = categories.find((c) => c.id === d.category);
+const layout = cat?.layout ?? 'list';
+const img = cover(e);
+const images = d.media.filter((m) => m.kind === 'image');
+const files = d.media.filter((m) => m.kind !== 'image');
+const related = (await allExperiences()).filter((x) => d.related.includes(x.id));
+const repoFile = `https://github.com/${config.repo}/blob/${config.branch}/content/experiences/${e.id}`;
+
+const facts = [
+  ['기간', formatPeriod(d.date)],
+  ['기관·대회', d.organization],
+  ['팀', d.team],
+  ['역할', d.role],
+  ['저자', d.book?.author],
+  ['장소', d.location?.name],
+  ['학기', d.course?.semester],
+].filter(([, v]) => v) as [string, string][];
+
+const toc = [
+  d.motivation && ['why', '왜 했는지'],
+  d.actions.length && ['did', '직접 한 일'],
+  (d.challenges.length || d.solutions.length) && ['solve', '어려웠던 점과 해결'],
+  d.cases.length && ['cases', '문제-해결-결과'],
+  d.results.length && ['result', '결과'],
+  d.learnings.length && ['learn', '느낀 점·배운 점'],
+  e.body?.trim() && ['detail', '상세 기록'],
+  d.media.length && ['files', '사진·자료'],
+  (extra.raw || extra.ai) && ['source', '원본·AI 가공'],
+].filter(Boolean) as [string, string][];
+---
+
+<Base title={d.title} description={d.summary} image={img?.src}>
+  <article>
+    <!-- 머리말 -->
+    <header class:list={['wrap pt-16 pb-12', layout === 'shelf' ? 'grid gap-10 md:grid-cols-[220px_minmax(0,1fr)] md:items-end' : '']}>
+      {layout === 'shelf' && (
+        <div class="aspect-[2/3] w-[180px] rounded-[6px_14px_14px_6px] p-5 text-invert-ink shadow-[var(--shadow)] md:w-[220px]" style="background:var(--invert-bg)">
+          <p class="text-[20px] font-extrabold leading-tight">{d.title}</p>
+          {d.book?.author && <p class="mt-2 text-[14px] opacity-70">{d.book.author}</p>}
+        </div>
+      )}
+      <div>
+        <nav aria-label="위치" class="flex flex-wrap gap-2 text-[15px] text-ink-2">
+          <a href={url('archive/')} class="hover:text-ink">아카이브</a><span aria-hidden="true">/</span>
+          <a href={url(`category/${d.category}/`)} class="hover:text-ink">{categoryName(d.category)}</a>
+        </nav>
+        <h1 class="display mt-4 max-w-[18ch] !text-[clamp(40px,6.4vw,80px)]" transition:name={`title-${e.id}`}>{d.title}</h1>
+        {d.summary && <p class="lead mt-6 max-w-[52ch]">{d.summary}</p>}
+        <dl class="mt-10 grid gap-x-10 gap-y-5 border-t border-line pt-6 sm:grid-cols-2 lg:grid-cols-4">
+          {facts.map(([k, v]) => (
+            <div><dt class="label">{k}</dt><dd class="mt-1 text-[16px] font-medium">{v}</dd></div>
+          ))}
+        </dl>
+        {d.tags.length > 0 && (
+          <ul class="mt-6 flex flex-wrap gap-2">{d.tags.map((t) => <li><a class="chip hover:bg-surface-2" href={url(`archive/?tag=${encodeURIComponent(t)}`)}>{t}</a></li>)}</ul>
+        )}
+      </div>
+    </header>
+
+    {d.metrics.length > 0 && (
+      <section class="wrap" aria-label="핵심 수치">
+        <div class="grid gap-8 rounded-[28px] bg-surface p-8 sm:grid-cols-2 md:p-12 lg:grid-cols-4">
+          {d.metrics.map((m, i) => <Metric value={m.value} label={m.label} size="lg" accent={i === 0} />)}
+        </div>
+      </section>
+    )}
+
+    {img && layout !== 'shelf' && (
+      <figure class="wrap mt-12">
+        <div class="overflow-hidden rounded-[28px] bg-surface will-change-transform" data-zoom>
+          <img src={img.src} alt={img.alt} class="max-h-[80vh] w-full object-contain" transition:name={`cover-${e.id}`} />
+        </div>
+        <figcaption class="mt-3 text-[15px] text-ink-2">{img.alt}</figcaption>
+      </figure>
+    )}
+
+    <!-- 본문: 왼쪽 목차 고정 -->
+    <div class="wrap mt-16 grid gap-12 lg:grid-cols-[200px_minmax(0,1fr)]">
+      <nav aria-label="목차" class="hidden lg:block">
+        <ol class="sticky top-24 flex flex-col gap-1 text-[15px] text-ink-2">
+          {toc.map(([id, label]) => <li><a href={`#${id}`} class="flex min-h-9 items-center hover:text-ink">{label}</a></li>)}
+        </ol>
+      </nav>
+      <div class="flex min-w-0 flex-col gap-16">
+        {d.motivation && (
+          <section id="why"><h2 class="h3">왜 했는지</h2><p class="mt-4 max-w-[62ch] text-[19px] leading-relaxed">{d.motivation}</p></section>
+        )}
+        {d.actions.length > 0 && (
+          <section id="did">
+            <h2 class="h3">직접 한 일</h2>
+            <ul class="mt-5 grid gap-3 md:grid-cols-2">{d.actions.map((a) => <li class="rounded-[20px] bg-surface p-5 text-[16px] leading-relaxed">{a}</li>)}</ul>
+          </section>
+        )}
+        {(d.challenges.length > 0 || d.solutions.length > 0) && (
+          <section id="solve" class="grid gap-8 md:grid-cols-2">
+            {d.challenges.length > 0 && <div><h2 class="h3">어려웠던 점</h2><ul class="mt-4 flex flex-col gap-3 text-[16px] leading-relaxed">{d.challenges.map((c) => <li class="border-l-2 border-line pl-4">{c}</li>)}</ul></div>}
+            {d.solutions.length > 0 && <div><h2 class="h3">해결한 방법</h2><ul class="mt-4 flex flex-col gap-3 text-[16px] leading-relaxed">{d.solutions.map((c) => <li class="border-l-2 border-accent pl-4">{c}</li>)}</ul></div>}
+          </section>
+        )}
+        {d.cases.length > 0 && (
+          <section id="cases" data-chapters>
+            <h2 class="h3">문제-해결-결과</h2>
+            <div class="mt-6 flex flex-col gap-4">
+              {d.cases.map((c) => (
+                <article class="rounded-[24px] bg-surface p-7 opacity-50 transition-opacity duration-500 data-[active]:opacity-100 md:p-9" data-chapter>
+                  <h3 class="text-[22px] font-bold tracking-[-0.02em]">{c.title}</h3>
+                  <dl class="mt-5 grid gap-5 text-[16px] leading-relaxed md:grid-cols-3">
+                    {c.problem && <div><dt class="label text-accent-ink">문제</dt><dd class="mt-1">{c.problem}</dd></div>}
+                    {c.solution && <div><dt class="label text-accent-ink">해결</dt><dd class="mt-1">{c.solution}</dd></div>}
+                    {c.result && <div><dt class="label text-accent-ink">결과</dt><dd class="mt-1 font-semibold">{c.result}</dd></div>}
+                  </dl>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+        {d.results.length > 0 && (
+          <section id="result" class="rounded-[28px] p-8 text-invert-ink md:p-12" style="background:var(--invert-bg)">
+            <h2 class="h3">결과</h2>
+            <ul class="mt-5 flex flex-col gap-3 text-[18px] leading-relaxed">{d.results.map((r) => <li>{r}</li>)}</ul>
+          </section>
+        )}
+        {d.learnings.length > 0 && (
+          <section id="learn">
+            <h2 class="h3">느낀 점·배운 점</h2>
+            <div class="mt-5 flex flex-col gap-4">{d.learnings.map((l) => <blockquote class="text-[clamp(20px,2.2vw,26px)] font-semibold leading-snug tracking-[-0.02em]">{l}</blockquote>)}</div>
+          </section>
+        )}
+        {d.notes && <section><h2 class="h3">추가 기억</h2><p class="mt-4 text-[16px] leading-relaxed text-ink-2">{d.notes}</p></section>}
+        {e.body?.trim() && (
+          <section id="detail"><h2 class="h3">상세 기록</h2><div class="prose mt-6"><Content /></div></section>
+        )}
+        {d.media.length > 0 && (
+          <section id="files">
+            <h2 class="h3">사진·자료</h2>
+            {images.length > 0 && (
+              <ul class="mt-6 grid gap-4 sm:grid-cols-2">
+                {images.map((m) => (
+                  <li><a href={mediaUrl(e.id, m.path)} class="group block overflow-hidden rounded-[20px] bg-surface" data-lightbox>
+                    <img src={mediaUrl(e.id, m.path)} alt={m.caption ?? ''} loading="lazy" class="aspect-[4/3] w-full object-contain p-3 transition-transform duration-700 group-hover:scale-[1.03]" />
+                  </a>{m.caption && <p class="mt-2 text-[14px] text-ink-2">{m.caption}</p>}</li>
+                ))}
+              </ul>
+            )}
+            {files.length > 0 && (
+              <ul class="mt-6 divide-y divide-line border-y border-line">
+                {files.map((m) => (
+                  <li><a href={mediaUrl(e.id, m.path)} class="flex min-h-14 items-center justify-between gap-4 py-3 hover:text-accent-ink" download>
+                    <span>{m.caption ?? m.path}</span><span class="text-[14px] text-ink-2">{m.path.split('.').pop()?.toUpperCase()} 받기</span>
+                  </a></li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+        {d.links.length > 0 && (
+          <section><h2 class="h3">링크</h2><ul class="mt-4 flex flex-wrap gap-2">{d.links.map((l) => <li><a href={l.url} class="pill pill-line">{l.label}</a></li>)}</ul></section>
+        )}
+        {(extra.raw || extra.ai) && (
+          <section id="source" class="flex flex-col gap-4">
+            <h2 class="h3">원본·AI 가공</h2>
+            {extra.raw && (
+              <details class="rounded-[20px] bg-surface p-6"><summary class="cursor-pointer font-semibold">원본 기록 ({extra.raw.source_path})</summary><pre class="mt-4 whitespace-pre-wrap font-sans text-[15px] leading-relaxed">{extra.raw.body}</pre></details>
+            )}
+            {extra.ai && (
+              <details class="rounded-[20px] border border-dashed border-line p-6">
+                <summary class="cursor-pointer font-semibold">AI 가공 내용 · {extra.ai.generated_by} · 사용자 검토 {extra.ai.reviewed ? '완료' : '전'}</summary>
+                {extra.ai.inferred_skills.length > 0 && <ul class="mt-4 flex flex-col gap-2 text-[15px]">{extra.ai.inferred_skills.map((s) => <li><strong>{s.skill}</strong> <span class="text-ink-2">근거: {s.evidence}</span></li>)}</ul>}
+                <pre class="mt-4 whitespace-pre-wrap font-sans text-[15px] leading-relaxed">{extra.ai.body}</pre>
+              </details>
+            )}
+          </section>
+        )}
+        <p class="text-[14px] text-ink-2">기록 ID <code>{e.id}</code> · 원본 <a href={`${repoFile}/index.md`} class="underline underline-offset-4">content/experiences/{e.id}/index.md</a>{d.updated && ` · 최종 수정 ${d.updated}`}</p>
+      </div>
+    </div>
+
+    {related.length > 0 && (
+      <section class="wrap mt-24"><h2 class="h2">관련 기록</h2><div class="mt-8 grid gap-4 md:grid-cols-2">{related.map((r) => <ExpCard e={r} variant="wide" />)}</div></section>
+    )}
+
+    <nav aria-label="이전·다음 기록" class="wrap mt-24 grid gap-4 border-t border-line pt-8 sm:grid-cols-2">
+      {prev ? <a href={url(`archive/${prev.id}/`)} class="group"><span class="label">이전 기록</span><span class="mt-1 block text-[19px] font-bold group-hover:text-accent-ink">{prev.data.title}</span></a> : <span />}
+      {next && <a href={url(`archive/${next.id}/`)} class="group sm:text-right"><span class="label">다음 기록</span><span class="mt-1 block text-[19px] font-bold group-hover:text-accent-ink">{next.data.title}</span></a>}
+    </nav>
+  </article>
+</Base>

@@ -1,0 +1,11 @@
+# 카테고리 목록. 새 카테고리는 여기에 한 줄 추가 (DATA_SCHEMA.md 참고)
+# layout: 상세·목록 화면 형태 (case-study 사례 연구 / shelf 서재 / map 지도·사진 / semester 학기별 / list 목록 / gallery 사진)
+categories:
+  - { id: project, name: 프로젝트, description: 대학·대외·개인 프로젝트, layout: case-study, order: 1 }
+  - { id: award, name: 대회·수상, description: 대회 참가와 수상, layout: case-study, order: 2 }
+  - { id: study, name: 대학 생활·학습, description: 학기별 수업과 배운 내용, layout: semester, order: 3 }
+  - { id: assignment, name: 과제·보고서, description: 학교에 제출한 과제와 보고서, layout: case-study, order: 4 }
+  - { id: reading, name: 독서, description: 읽은 책 요약과 소감, layout: shelf, order: 5 }
+  - { id: travel, name: 여행, description: 여행 기록과 사진, layout: map, order: 6 }
+  - { id: special, name: 특별한 경험, layout: list, order: 7 }
+  - { id: activity, name: 기타 활동, description: 동아리·봉사·개인 활동과 성장 과정, layout: list, order: 8 }

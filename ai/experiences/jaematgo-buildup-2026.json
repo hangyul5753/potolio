@@ -1,0 +1,89 @@
+{
+  "data_updated": "2026-12-05",
+  "schema": "https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md",
+  "rules": [
+    "기록에 없는 성과·수치·역할·활동을 만들지 않음",
+    "답변에는 근거 기록의 id와 source_path를 함께 표시",
+    "skills는 사용자가 확인한 역량, ai_generated.inferred_skills는 AI 추론 역량으로 구분"
+  ],
+  "experience": {
+    "id": "jaematgo-buildup-2026",
+    "title": "2026 재맞고 경진대회 빌드업 부문 우수상",
+    "category": "award",
+    "date": {
+      "start": "2026-10-12",
+      "end": "2026-11-24",
+      "ongoing": false
+    },
+    "visibility": "public",
+    "featured": true,
+    "featured_rank": 4,
+    "tags": [
+      "수상",
+      "교내 대회",
+      "발표"
+    ],
+    "skills": [
+      "발표",
+      "경력개발 로드맵"
+    ],
+    "organization": "동국대학교 WISE캠퍼스 대학일자리플러스센터 (고용노동부 지원)",
+    "role": "본선 발표",
+    "summary": "2026학년도 재맞고 경력개발로드맵 & IAP 우수활동 경진대회 빌드업 부문(1·2학년)에서 KoAltQ 활동으로 본선 발표, 우수상 수상",
+    "actions": [
+      "경력개발로드맵 작성 후 수립한 활동(KoAltQ 경진대회) 실행 및 참여수기 제출",
+      "본선 발표: 이미지와 문맥으로 판정하는 한국어 웹 대체텍스트 품질 AI"
+    ],
+    "challenges": [],
+    "solutions": [],
+    "results": [
+      "우수상 (부문별 6명 시상 중 대상 1, 최우수상 2, 우수상 3)"
+    ],
+    "learnings": [],
+    "notes": "일정: 참여수기 접수 2026.10.12 ~ 11.06, 본선 진출자 공지 11.16, 본선 발표회·시상식 11.24",
+    "metrics": [
+      {
+        "label": "결과",
+        "value": "우수상"
+      }
+    ],
+    "cases": [],
+    "media": [
+      {
+        "path": "files/poster.png",
+        "caption": "대회 포스터",
+        "kind": "image",
+        "cover": true,
+        "visibility": "public",
+        "url": "https://hangyul5753.github.io/potolio/media/jaematgo-buildup-2026/files/poster.png",
+        "repo_path": "content/experiences/jaematgo-buildup-2026/files/poster.png"
+      },
+      {
+        "path": "files/buildup-final-presentation.pptx",
+        "caption": "본선 발표 자료 (PPTX, 7장)",
+        "kind": "document",
+        "cover": false,
+        "visibility": "public",
+        "url": "https://hangyul5753.github.io/potolio/media/jaematgo-buildup-2026/files/buildup-final-presentation.pptx",
+        "repo_path": "content/experiences/jaematgo-buildup-2026/files/buildup-final-presentation.pptx"
+      }
+    ],
+    "links": [],
+    "related": [
+      "koaltq"
+    ],
+    "source": {
+      "type": "notion",
+      "ref": "Notion POTOLIO > Award, Academic Project",
+      "imported_at": "2026-12-05"
+    },
+    "updated": "2026-12-05",
+    "source_path": "content/experiences/jaematgo-buildup-2026/index.md",
+    "category_name": "대회·수상",
+    "period": "2026.10.12 ~ 11.24",
+    "url": "https://hangyul5753.github.io/potolio/archive/jaematgo-buildup-2026/",
+    "body_markdown": "## 발표 내용\n\n본선 발표 제목: **이미지와 문맥으로 판정하는 한국어 웹 대체텍스트 품질 AI** (팀 D-LAB · 발표 이한결, 컴퓨터공학과 1학년)\n\n1. **대회 소개:** KISTI 2026 DATA·AI 분석 경진대회 문제해결 부문에 3인 팀으로 참가. 웹 이미지의 대체텍스트(alt)가 적절한지, 어떤 유형으로 부적절한지 7가지로 판정하는 AI에 도전. 시각장애인은 화면낭독기로 alt를 듣고 이미지를 이해하기 때문에 중요한 문제\n2. **데이터 분석(EDA):** 7개 중 4개 라벨이 데이터의 3.8%뿐이라 희소 라벨이 핵심. 파일명형·무의미형은 간단한 규칙으로 정밀도 0.9 이상. 링크 썸네일은 이미지를 봐야 판정 가능\n3. **VLM 모델:** Qwen 4B(썸네일 사실 판독, 정확도 0.942), Qwen3-VL 8B(7가지 판정과 확률), Qwen 27B(무관형·장식오용형 판독, 무관형 구분 0.51 → 0.82)로 역할 분담\n4. **모델 구조:** 규칙 → VLM 판독 → 교정기 6개 결합의 세 단계. 15종 이상의 실험을 비교해 최종 구성 선택\n5. **결과:** 평가 리더보드 최종 1위 (종합 0.98, 33팀). 웹페이지 점검 도구로 확장, 확신 높은 73.1%는 자동 판정(정확도 94.2%), 누구나 재현 가능하게 정리\n\n관련 프로젝트: [KoAltQ 한국어 웹 대체텍스트 품질 판정 AI](../koaltq/)",
+    "raw": null,
+    "ai_generated": null
+  }
+}

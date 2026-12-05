@@ -1,35 +1,58 @@
-# ✅ KoAltQ 한국어 웹 대체텍스트 품질 판정 AI
-
-> **KISTI 2026 DATA·AI 분석 경진대회 · 문제해결 부문**
-
-| 항목 | 내용 |
-| --- | --- |
-| 주제 | 이미지·문맥 정보를 활용한 한국어 웹 대체텍스트 품질 판정 AI |
-| 팀 | D-LAB (3인) |
-| 담당 | EDA(데이터 분석), VLM 후보 모델 조사·선정 |
-| 기간 | 2026.10.14 ~ 2026.11.06 (11/6 제출) |
-| 결과 | 평가 리더보드 최종 **1위** · 종합 0.98 (33팀 참가), 본선 진출은 못 함 |
-| 후속 | 이 활동으로 교내 경진대회 본선 발표, 우수상 수상 → [2026 재맞고 경진대회 빌드업 부문 우수상](../../awards/2026-jaematgo-buildup/) |
-
-## 핵심 성과
-
-| 지표 | 결과 |
-| --- | --- |
-| 평가 리더보드 | 1위 (33팀 중). 최종 종합 0.98 = 이진 F1 0.9818 + 7범주 macro-F1 0.9782 (2위 0.9688). 본선 진출은 못 함 |
-| 자동 판정 비율 | 확신도 높은 73.1%를 자동 판정 (정확도 94.2%), 나머지 26.9%는 검수자에게 전달 |
-| 썸네일 사실 판독 (Qwen 4B) | 정확도 0.942 |
-| 무관형 구분 (Qwen 27B) | 0.51 → 0.82 |
-| 실험 규모 | 15종 이상의 구성을 비교해 최종 구성 선택 |
-| 산출물 | 웹페이지 이미지·alt를 모아 판정하고 보고서로 정리하는 점검 도구, 재현 가능한 실행 환경 |
-
-![최종 리더보드 (마감일 11/6, D-LAB 1위 · 종합 0.98)](images/leaderboard-final.png)
-
-<details>
-<summary>평가 리더보드 (중간 기준, D-LAB 1위)</summary>
-
-![평가 리더보드](images/leaderboard.png)
-
-</details>
+---
+id: koaltq
+title: KoAltQ 한국어 웹 대체텍스트 품질 판정 AI
+category: project
+date:
+  start: 2026-10-14
+  end: 2026-11-06
+visibility: public
+featured: true
+featured_rank: 1
+tags: [AI, 데이터 분석, 경진대회, 팀 프로젝트, 웹 접근성]
+skills: [Python, pandas, EDA, VLM, Qwen3-VL, 규칙 기반 분류, 모델 비교·선정]
+organization: KISTI 2026 DATA·AI 분석 경진대회 (문제해결 부문)
+team: D-LAB (3인)
+role: EDA(데이터 분석), VLM 후보 모델 조사·선정
+summary: 이미지·alt·페이지 문맥으로 웹 대체텍스트를 7가지 유형으로 판정하는 규칙 → VLM 판독 → 교정기 결합 파이프라인 개발
+actions:
+  - "EDA: 7개 라벨 중 4개 희소 라벨 비중이 3.8%임을 확인하고, 이 소수 클래스가 승부처라는 방향 제시"
+  - "EDA: 파일명형·무의미형은 규칙만으로 정밀도 0.9 이상이 나옴을 확인해 규칙/VLM 역할 분리 근거 제시"
+  - "EDA: 링크 썸네일은 이미지를 봐야 판정 가능하다는 점을 확인해 VLM 도입 필요성 제시"
+  - "VLM 후보 5종(Qwen3-VL 8B·2B/4B, HyperCLOVAX-SEED-Vision, VARCO-VISION, Gemma 3) 조사·비교"
+challenges:
+  - 7개 라벨 중 4개 희소 라벨이 전체의 3.8%뿐인 심한 불균형, 평가지표(macro-F1)에서는 각 유형이 1/7 비중
+  - 링크 썸네일은 텍스트 문맥만으로 아이콘 그래픽인지 실제 사진인지 구분 불가
+  - test 데이터는 train과 사이트 구성이 크게 다름
+solutions:
+  - 확실한 유형(파일명형·무의미형)은 정규식·휴리스틱 규칙으로 바로 판정
+  - VLM 3종에 역할 분담 (Qwen 4B 사실 판독, Qwen3-VL 8B 메인 판정, Qwen 27B 희소 라벨 판독)
+  - 교정기 6개 확률 평균으로 최종 판정, 확신도가 낮은 사례만 검수자에게 전달
+  - StratifiedGroupKFold로 같은 이미지·비슷한 페이지를 한쪽에만 두어 공정하게 검증
+results:
+  - "평가 리더보드 최종 1위 (33팀 참가), 종합 0.98 = 이진 F1 0.9818 + 7범주 macro-F1 0.9782 (2위 0.9688)"
+  - 확신도 높은 73.1% 자동 판정 (정확도 94.2%), 나머지 26.9%는 검수자에게 전달
+  - 썸네일 사실 판독(Qwen 4B) 정확도 0.942, 무관형 구분(Qwen 27B) 0.51 → 0.82
+  - 15종 이상의 구성을 비교해 최종 구성 선택
+  - 본선 진출은 못 함
+  - 이 활동으로 교내 재맞고 경진대회 본선 발표, 우수상 수상
+metrics:
+  - { label: 평가 리더보드, value: 1위 / 33팀 }
+  - { label: 최종 종합 점수, value: "0.98" }
+  - { label: 자동 판정 비율, value: 73.1% }
+  - { label: 자동 판정 정확도, value: 94.2% }
+media:
+  - { path: files/images/hybrid-pipeline.png, caption: "하이브리드 파이프라인: 규칙 → VLM 판독 → 교정기 결합", cover: true }
+  - { path: files/images/leaderboard-final.png, caption: "최종 리더보드 (마감일 11/6, D-LAB 1위 · 종합 0.98)" }
+  - { path: files/images/leaderboard.png, caption: "평가 리더보드 (중간 기준, D-LAB 1위)" }
+  - { path: files/images/stacking-draft.png, caption: "중간 설계안: 규칙 + LightGBM 특징 모델 + Qwen3-VL-8B 스태킹" }
+  - { path: files/images/harness.png, caption: 하네스 구조 }
+  - { path: files/code/eda1.py, kind: code, caption: "EDA 1: 기본 통계, train/test 비교" }
+  - { path: files/code/eda2.py, kind: code, caption: "EDA 2: 도메인 가설 검증, 이미지 형식·크기" }
+  - { path: files/code/eda3.py, kind: code, caption: "EDA 3: 규칙만으로 예측했을 때 train 성적" }
+related: [jaematgo-buildup-2026]
+source: { type: notion, ref: "Notion POTOLIO > Side project", imported_at: 2026-12-05 }
+updated: 2026-12-05
+---
 
 ## 문제 정의
 
@@ -52,7 +75,7 @@
 
 **규칙 → VLM 판독 → 교정기 결합**, 세 단계로 판정
 
-![하이브리드 파이프라인](images/hybrid-pipeline.png)
+![하이브리드 파이프라인](files/images/hybrid-pipeline.png)
 
 1. **규칙:** 파일명형·무의미형처럼 확실한 경우를 정규식·휴리스틱으로 바로 판정 (정밀도 0.9 이상)
 2. **VLM 판독:** 세 VLM이 이미지를 읽고 정보를 숫자(특징)로 변환
@@ -67,7 +90,7 @@
 <details>
 <summary>방식: 중간 설계안 (규칙 + LightGBM 특징 모델 + Qwen3-VL-8B 스태킹)</summary>
 
-![방식](images/stacking-draft.png)
+![방식](files/images/stacking-draft.png)
 
 </details>
 
@@ -95,7 +118,7 @@
 
 하네스(harness)는 모델을 감싸서 일을 시키고 결과를 검사하는 틀. 말에 채우는 마구처럼 모델 자체는 그대로 두고, 바깥에서 입력 정리·프롬프트·출력 형식 검사·재시도·채점을 코드로 자동화한 것.
 
-![하네스](images/harness.png)
+![하네스](files/images/harness.png)
 
 하네스가 VLM의 판단을 다시 검사하는 6가지 관점
 
@@ -143,14 +166,14 @@
 대회 데이터는 저장소에 포함하지 않았어요. `data_261014.zip`을 풀고, 안의 `koaltq_train.zip`과 `koaltq_test_public.zip`도 같은 폴더에 풀어 둔 뒤 실행합니다. 필요 패키지: pandas, pillow
 
 ```bash
-python eda/eda1.py "<공개_데이터셋_20260917 폴더 경로>"   # 기본 통계, train/test 비교 (tr.pkl, te.pkl 저장)
-python eda/eda2.py "<같은 경로>"                          # 도메인 가설 검증, 이미지 형식·크기
-python eda/eda3.py "<같은 경로>"                          # 규칙만으로 예측했을 때 train 성적
+python files/code/eda1.py "<공개_데이터셋_20260917 폴더 경로>"   # 기본 통계, train/test 비교 (tr.pkl, te.pkl 저장)
+python files/code/eda2.py "<같은 경로>"                          # 도메인 가설 검증, 이미지 형식·크기
+python files/code/eda3.py "<같은 경로>"                          # 규칙만으로 예측했을 때 train 성적
 ```
 
-- [`eda/eda1.py`](eda/eda1.py)
-- [`eda/eda2.py`](eda/eda2.py)
-- [`eda/eda3.py`](eda/eda3.py)
+- [`eda/eda1.py`](files/code/eda1.py)
+- [`eda/eda2.py`](files/code/eda2.py)
+- [`eda/eda3.py`](files/code/eda3.py)
 
 ## VLM 후보 모델 비교 (담당)
 
