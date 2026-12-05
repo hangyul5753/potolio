@@ -94,7 +94,7 @@ export function initGraph() {
 
   // 장식: 바깥 격자 (가장 가까운 점 3개끼리 연결)
   const shell = fib(small ? 150 : 240);
-  const shellSize = shell.map(() => (rnd() < 0.12 ? 2.6 : rnd() < 0.4 ? 1.7 : 1.1));
+  const shellSize = shell.map(() => (rnd() < 0.12 ? 1.3 : 0.8)); // 장식 점: 작게
   const shellEdges: [number, number][] = [];
   shell.forEach((p, i) => {
     const d = shell.map((q, j) => [j, (p[0] - q[0]) ** 2 + (p[1] - q[1]) ** 2 + (p[2] - q[2]) ** 2]).sort((a, b) => a[1] - b[1]);
@@ -154,7 +154,7 @@ export function initGraph() {
   const CX = () => W * (wide() ? 0.55 : 0.5);
   const CY = () => H * 0.52;
   const proj = (p: V3): V3 => {
-    const rr = rot + pmx * 0.3, tt = tilt + pmy * 0.18;
+    const rr = rot + pmx * 0.3, tt = tilt - pmy * 0.18; // 마우스가 아래로 가면 앞면도 아래로
     const c = Math.cos(rr), s = Math.sin(rr);
     const X = p[0] * c - p[2] * s, Z = p[0] * s + p[2] * c;
     const ct = Math.cos(tt), st = Math.sin(tt);
@@ -191,7 +191,7 @@ export function initGraph() {
       // 앞면이 손가락·마우스를 그대로 따라오도록 화면 1px = 1/R 라디안
       const k = 1 / Math.max(80, R());
       rot = drag[2] + (e.clientX - drag[0]) * k;
-      tilt = Math.max(-1, Math.min(1, drag[3] + (e.clientY - drag[1]) * k));
+      tilt = Math.max(-1, Math.min(1, drag[3] - (e.clientY - drag[1]) * k)); // 아래로 끌면 앞면도 아래로
       const now = performance.now();
       vel = ((e.clientX - lastX) * k) / Math.max(8, now - lastT);
       lastX = e.clientX;
@@ -367,7 +367,7 @@ export function initGraph() {
       const d0 = r0 * 0.95 + s.d * s.d * maxD;
       const len = 8 + s.d * 60 * s.v;
       const ca = Math.cos(s.a), sa = Math.sin(s.a);
-      cx.strokeStyle = ink((dark ? 0.26 : 0.14) * Math.sin(s.d * Math.PI) * intro);
+      cx.strokeStyle = ink((dark ? 0.15 : 0.08) * Math.sin(s.d * Math.PI) * intro);
       cx.lineWidth = s.w;
       cx.beginPath();
       cx.moveTo(CX() + ca * d0, CY() + sa * d0);
@@ -385,9 +385,9 @@ export function initGraph() {
     // 3) 바깥 격자
     const sp = shell.map((p, i) => proj(at(p, shellScatter[i])));
     const dim = 1 - litAmt * 0.4;
-    cx.lineWidth = 0.6;
+    cx.lineWidth = 0.5;
     for (const [a, b] of shellEdges) {
-      cx.strokeStyle = ink((dark ? 0.32 : 0.22) * depth((sp[a][2] + sp[b][2]) / 2) * dim);
+      cx.strokeStyle = ink((dark ? 0.14 : 0.09) * depth((sp[a][2] + sp[b][2]) / 2) * dim);
       cx.beginPath();
       cx.moveTo(sp[a][0], sp[a][1]);
       cx.lineTo(sp[b][0], sp[b][1]);
@@ -396,13 +396,7 @@ export function initGraph() {
     sp.forEach((p, i) => {
       const dz = depth(p[2]);
       const r = shellSize[i] * (3 / (3 + Math.max(-1.8, p[2])));
-      if (shellSize[i] > 2 && glowK > 0.4) {
-        const gs = r * 7;
-        cx.globalAlpha = dz * 0.5 * glowK * dim;
-        cx.drawImage(inkGlow, p[0] - gs / 2, p[1] - gs / 2, gs, gs);
-        cx.globalAlpha = 1;
-      }
-      cx.fillStyle = ink((dark ? 0.75 : 0.5) * dz * dim);
+      cx.fillStyle = ink((dark ? 0.4 : 0.28) * dz * dim);
       cx.beginPath();
       cx.arc(p[0], p[1], r, 0, Math.PI * 2);
       cx.fill();
@@ -415,8 +409,8 @@ export function initGraph() {
       const on = lit && (a === litFor || b === litFor);
       const pts = arcPts[k];
       const dz = depth((screen[a][2] + screen[b][2]) / 2);
-      cx.strokeStyle = on ? accA(0.35 + 0.65 * litAmt) : ink((0.65 - 0.45 * litAmt) * dz * intro);
-      cx.lineWidth = on ? 1 + litAmt * 0.8 : 1;
+      cx.strokeStyle = on ? accA(0.35 + 0.65 * litAmt) : ink((0.32 - 0.2 * litAmt) * dz * intro);
+      cx.lineWidth = on ? 1 + litAmt * 0.6 : 0.7;
       cx.beginPath();
       pts.forEach(([x, y], s) => (s ? cx.lineTo(x, y) : cx.moveTo(x, y)));
       cx.stroke();
