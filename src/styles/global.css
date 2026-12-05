@@ -355,7 +355,7 @@
   border-color: var(--accent);
 }
 
-/* 메인 무대 (점군 탑 + 패널). 1024px 이상: 한 화면 배치, 미만: 세로로 쌓기 */
+/* 메인 무대 (연결 그래프 + 패널). 1024px 이상: 한 화면 배치, 미만: 세로로 쌓기 */
 .hud {
   display: flex;
   flex-direction: column;
@@ -398,4 +398,15 @@
 }
 @media (min-width: 1024px) {
   [data-theme='blue'] .hud-title .display { font-size: clamp(44px, 4.6vw, 72px); }
+}
+.graph-tip {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 3;
+  pointer-events: none;
+  white-space: nowrap;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 2px 8px;
 }
