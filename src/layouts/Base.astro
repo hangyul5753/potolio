@@ -138,11 +138,11 @@ const isActive = (href: string) => path === href || (href !== url('') && path.st
     <script>
       import { initSite } from '../scripts/site';
       import { initMotion } from '../scripts/motion';
-      import { initTower } from '../scripts/tower';
+      import { initGraph } from '../scripts/graph';
       document.addEventListener('astro:page-load', () => {
         initSite();
         initMotion();
-        initTower();
+        initGraph();
       });
     </script>
   </body>

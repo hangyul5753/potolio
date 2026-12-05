@@ -17,9 +17,25 @@ const words = (profile.headline ?? profile.name).split(' ');
 const half = Math.ceil(words.length / 2);
 const heroLines = words.length > 2 ? [words.slice(0, half - 1).join(' '), words.slice(half - 1).join(' ')] : [words.join(' ')];
 
-// 첫 화면 지시선: 대표 기록 최대 4개, 탑 높이(0~1)에 연결
+// 첫 화면 지시선: 대표 기록 최대 4개, 그래프의 해당 기록 점에 연결
 const callouts = picks.slice(0, 4);
-const heights = [0.95, 0.7, 0.44, 0.16];
+// 연결 그래프: 기록 - 분야·태그·역량·관련 기록. 같은 이름의 태그·역량은 한 점
+const gNodes: { id: string; label: string; type: 'rec' | 'cat' | 'tag' | 'skill'; href?: string; pin?: number }[] = [];
+const gEdges: [number, number][] = [];
+const at = new Map<string, number>();
+const node = (key: string, n: (typeof gNodes)[number]) => {
+  if (!at.has(key)) at.set(key, gNodes.push(n) - 1);
+  return at.get(key)!;
+};
+const link = (a: number, b: number) => a !== b && !gEdges.some(([x, y]) => (x === a && y === b) || (x === b && y === a)) && gEdges.push([a, b]);
+for (const e of all) {
+  const r = node(`rec:${e.id}`, { id: e.id, label: e.data.title, type: 'rec', href: url(`archive/${e.id}/`), ...(callouts.some((c) => c.id === e.id) ? { pin: callouts.findIndex((c) => c.id === e.id) } : {}) });
+  link(r, node(`cat:${e.data.category}`, { id: `cat:${e.data.category}`, label: categoryName(e.data.category), type: 'cat', href: url(`category/${e.data.category}/`) }));
+  for (const t of e.data.tags) link(r, node(`k:${t.toLowerCase()}`, { id: `tag:${t}`, label: t, type: 'tag', href: url(`archive/?tag=${encodeURIComponent(t)}`) }));
+  for (const s of e.data.skills) link(r, node(`k:${s.toLowerCase()}`, { id: `skill:${s}`, label: s, type: 'skill' }));
+}
+for (const e of all) for (const rel of e.data.related) if (at.has(`rec:${rel}`)) link(at.get(`rec:${e.id}`)!, at.get(`rec:${rel}`)!);
+const graph = { nodes: gNodes, edges: gEdges };
 const coreCats = categories.map((c) => ({ ...c, n: all.filter((e) => e.data.category === c.id).length })).filter((c) => c.n > 0);
 const maxCat = Math.max(1, ...coreCats.map((c) => c.n));
 const affiliation = [profile.university, profile.campus, profile.major, profile.year].filter(Boolean).join(' ');
@@ -27,7 +43,7 @@ const recent = all.slice(0, config.home.recent_limit);
 ---
 
 <Base description={`${affiliation} ${profile.name}. ${profile.intro ?? ''}`}>
-  <!-- 첫 화면: 점군 탑 + 대표 기록 지시선 -->
+  <!-- 첫 화면: 연결 그래프 + 대표 기록 지시선 -->
   <section class="hud relative border-b border-frame" data-stage aria-labelledby="hero-title">
     <div class="hud-title">
       <p class="mono text-ink-2" data-hero-after>{affiliation}</p>
@@ -39,12 +55,14 @@ const recent = all.slice(0, config.home.recent_limit);
     </div>
     <p class="hud-clock mono text-right text-ink-2">현지 시각<b class="block font-medium text-ink" data-clock>--:-- KST</b></p>
     <div class="hud-obj">
-      <canvas data-tower aria-label="점군으로 그린 탑. 끌어서 회전"></canvas>
+      <canvas data-graph aria-label={`기록 ${all.length}건과 분야·태그·역량 ${gNodes.length - all.length}개의 연결 그래프. 끌어서 회전, 점을 누르면 해당 기록으로 이동`}></canvas>
+      <p class="graph-tip mono" data-graph-tip hidden></p>
     </div>
-    <svg class="hud-lines" data-tower-lines aria-hidden="true"></svg>
+    <svg class="hud-lines" data-graph-lines aria-hidden="true"></svg>
+    <script type="application/json" data-graph-data set:html={JSON.stringify(graph)} />
     <div class="hud-calls">
       {callouts.map((e, i) => (
-        <a href={url(`archive/${e.id}/`)} class={`hud-call c${i + 1} tile block px-3 py-2`} data-callout data-h={heights[i]}>
+        <a href={url(`archive/${e.id}/`)} class={`hud-call c${i + 1} tile block px-3 py-2`} data-callout data-node={e.id}>
           <span class="mono flex justify-between gap-2 text-ink-2"><span class="truncate">{categoryName(e.data.category)} · {formatPeriod(e.data.date).split(' ~')[0]}</span><span>{String(i + 1).padStart(2, '0')}</span></span>
           <span class="mt-1 block text-[14px] font-bold leading-snug">{e.data.title}</span>
           {e.data.metrics[0] && <span class="mono mt-1 block text-accent-ink">{e.data.metrics[0].label} {e.data.metrics[0].value}</span>}
@@ -73,7 +91,7 @@ const recent = all.slice(0, config.home.recent_limit);
         </div>
       </div>
     </section>
-    <p class="hud-hint mono text-ink-2" aria-hidden="true">끌어서 회전</p>
+    <p class="hud-hint mono text-ink-2" aria-hidden="true">끌어서 회전 · 점 위에 마우스를 올리면 이름</p>
   </section>
 
   <!-- 대표 경험 -->
