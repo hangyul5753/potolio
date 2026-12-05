@@ -102,6 +102,27 @@ export function initGraph() {
   });
   // 장식: 가운데에서 바깥으로 퍼지는 빛줄기 (화면 좌표, 극좌표)
   const streaks = Array.from({ length: small ? 70 : 150 }, () => ({ a: rnd() * Math.PI * 2, d: rnd(), v: 0.6 + rnd() * 1.4, w: 0.5 + rnd() * 1.2 }));
+  // 장식: 행성 주변 별자리 (화면 기준, 행성 반지름 R 단위). 별 4~7개를 이어 그린 무리
+  const constel = Array.from({ length: small ? 5 : 8 }, (_, ci, arr = small ? 5 : 8) => {
+    const a = (ci / arr) * Math.PI * 2 + (rnd() - 0.5) * 0.5;
+    const d = small ? 1.1 + rnd() * 0.25 : 1.45 + rnd() * 0.9;
+    const k = 0.35 + rnd() * 0.5; // 깊이: 클수록 마우스·회전에 많이 움직임
+    const n = 4 + Math.floor(rnd() * 4);
+    const stars: { x: number; y: number; m: number; tw: number }[] = [];
+    let x = 0, y = 0, dir = rnd() * Math.PI * 2;
+    for (let i = 0; i < n; i++) {
+      stars.push({ x, y, m: rnd() < 0.3 ? 1 : 0.55 + rnd() * 0.3, tw: rnd() * Math.PI * 2 });
+      dir += (rnd() - 0.5) * 1.6;
+      const step = 0.1 + rnd() * 0.16;
+      x += Math.cos(dir) * step;
+      y += Math.sin(dir) * step;
+    }
+    const lines: [number, number][] = stars.slice(1).map((_, i) => [i, i + 1]);
+    if (n > 4 && rnd() < 0.6) lines.push([Math.floor(n / 2), n - 1]);
+    return { a, d, k, stars, lines, delay: 600 + ci * 260 };
+  });
+  // 장식: 먼 별
+  const far = Array.from({ length: small ? 90 : 200 }, () => ({ x: rnd(), y: rnd(), m: 0.3 + rnd() * 0.7, tw: rnd() * Math.PI * 2, k: 0.1 + rnd() * 0.2 }));
   // 첫 등장: 흩어진 위치에서 모여듦
   const scatter: V3[] = g.nodes.map(() => norm([rnd() - 0.5, rnd() - 0.5, rnd() - 0.5], 1.6 + rnd() * 0.9));
   const shellScatter: V3[] = shell.map(() => norm([rnd() - 0.5, rnd() - 0.5, rnd() - 0.5], 1.5 + rnd() * 1.2));
@@ -115,6 +136,7 @@ export function initGraph() {
   let vel = 0; // 끌기를 놓은 뒤 남는 회전 관성
   let drag: number[] | null = null;
   let hover = -1, tapped = -1;
+  let mx = 0, my = 0, pmx = 0, pmy = 0; // 마우스 위치 (-1~1)와 부드럽게 따라가는 값
   let last = performance.now();
   const born = performance.now();
   const size = () => {
@@ -132,9 +154,10 @@ export function initGraph() {
   const CX = () => W * (wide() ? 0.55 : 0.5);
   const CY = () => H * 0.52;
   const proj = (p: V3): V3 => {
-    const c = Math.cos(rot), s = Math.sin(rot);
+    const rr = rot + pmx * 0.3, tt = tilt + pmy * 0.18;
+    const c = Math.cos(rr), s = Math.sin(rr);
     const X = p[0] * c - p[2] * s, Z = p[0] * s + p[2] * c;
-    const ct = Math.cos(tilt), st = Math.sin(tilt);
+    const ct = Math.cos(tt), st = Math.sin(tt);
     const Y = p[1] * ct - Z * st, Z2 = p[1] * st + Z * ct;
     const f = 3 / (3 + Math.max(-1.8, Z2));
     return [CX() + X * R() * f, CY() - Y * R() * f, Z2];
@@ -165,10 +188,12 @@ export function initGraph() {
   const move = (e: PointerEvent) => {
     if (drag) {
       drag[4] = Math.max(drag[4], Math.abs(e.clientX - drag[0]) + Math.abs(e.clientY - drag[1]));
-      rot = drag[2] + (e.clientX - drag[0]) * 0.008;
-      tilt = Math.max(-1, Math.min(1, drag[3] + (e.clientY - drag[1]) * 0.006));
+      // 앞면이 손가락·마우스를 그대로 따라오도록 화면 1px = 1/R 라디안
+      const k = 1 / Math.max(80, R());
+      rot = drag[2] + (e.clientX - drag[0]) * k;
+      tilt = Math.max(-1, Math.min(1, drag[3] + (e.clientY - drag[1]) * k));
       const now = performance.now();
-      vel = ((e.clientX - lastX) * 0.008) / Math.max(8, now - lastT);
+      vel = ((e.clientX - lastX) * k) / Math.max(8, now - lastT);
       lastX = e.clientX;
       lastT = now;
     }
@@ -202,6 +227,16 @@ export function initGraph() {
   cv.addEventListener('pointermove', move);
   cv.addEventListener('pointerup', up);
   cv.addEventListener('pointerleave', leave);
+  // 마우스 위치에 따라 행성·별자리가 살짝 기울어짐 (무대 전체에서 감지, 마우스만)
+  const look = (e: PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    const r = stage.getBoundingClientRect();
+    mx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+    my = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+  };
+  const unlook = () => ((mx = 0), (my = 0));
+  stage.addEventListener('pointermove', look);
+  stage.addEventListener('pointerleave', unlook);
 
   const callIdx = [...stage.querySelectorAll<HTMLElement>('[data-callout]')].map((el) => [el, g.nodes.findIndex((n) => n.id === el.dataset.node)] as const);
   callIdx.forEach(([el, i]) => {
@@ -230,6 +265,9 @@ export function initGraph() {
     // 움직임: 마우스를 올리면 감속, 떼면 재가속 (위치는 그대로 이어짐)
     const target = hover >= 0 || !moving ? 0 : 1;
     spd += (target - spd) * Math.min(1, dt * 0.004);
+    const ease = Math.min(1, dt * 0.004);
+    pmx += ((moving ? mx : 0) - pmx) * ease;
+    pmy += ((moving ? my : 0) - pmy) * ease;
     if (!drag) {
       phase += (dt / 5200) * spd;
       base += vel * dt;
@@ -265,6 +303,61 @@ export function initGraph() {
     cx.setTransform(dpr, 0, 0, dpr, 0, 0);
     cx.clearRect(0, 0, W, H);
     const r0 = R();
+
+    // 0) 먼 별 + 별자리
+    cx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
+    const starA = dark ? 1 : mode === 'blue' ? 0.75 : 0.6;
+    for (const f2 of far) {
+      const x = f2.x * W - pmx * 40 * f2.k, y = f2.y * H - pmy * 30 * f2.k;
+      const tw = moving ? 0.55 + 0.45 * Math.sin(now / 900 + f2.tw) : 0.8;
+      cx.fillStyle = ink(0.35 * f2.m * tw * starA * intro);
+      cx.fillRect(x, y, f2.m * 1.6, f2.m * 1.6);
+    }
+    const rotOff = (rot - base) * 0.25 + pmx * 0.12;
+    for (const c of constel) {
+      const ang = c.a + rotOff * c.k;
+      const ox = CX() + Math.cos(ang) * c.d * r0 - pmx * 60 * c.k;
+      const oy = CY() + Math.sin(ang) * c.d * r0 * 0.82 - pmy * 40 * c.k;
+      const show = moving ? easeOut((now - born - c.delay) / 1400) : 1;
+      if (show <= 0) continue;
+      const pts = c.stars.map((st2) => [ox + st2.x * r0, oy + st2.y * r0] as const);
+      // 선: 하나씩 그려짐
+      cx.lineWidth = 0.8;
+      cx.strokeStyle = ink((dark ? 0.4 : 0.32) * starA);
+      c.lines.forEach(([a, b], li) => {
+        const t = Math.min(1, Math.max(0, show * c.lines.length - li));
+        if (t <= 0) return;
+        const [x1, y1] = pts[a], [x2, y2] = pts[b];
+        cx.beginPath();
+        cx.moveTo(x1, y1);
+        cx.lineTo(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t);
+        cx.stroke();
+      });
+      // 별: 반짝임 + 밝은 별은 십자 빛
+      c.stars.forEach((st2, si) => {
+        const [x, y] = pts[si];
+        const tw = moving ? 0.6 + 0.4 * Math.sin(now / 700 + st2.tw) : 0.85;
+        const a = Math.min(1, show * 2) * tw * starA;
+        const rs = 1.4 + st2.m * 1.4;
+        const gs = rs * 8;
+        cx.globalAlpha = a * (dark ? 0.8 : 0.5);
+        cx.drawImage(inkGlow, x - gs / 2, y - gs / 2, gs, gs);
+        cx.globalAlpha = 1;
+        cx.fillStyle = ink(a);
+        cx.beginPath();
+        cx.arc(x, y, rs, 0, Math.PI * 2);
+        cx.fill();
+        if (st2.m === 1) {
+          const L = 7 + 3 * tw;
+          cx.strokeStyle = ink(a * 0.7);
+          cx.lineWidth = 0.8;
+          cx.beginPath();
+          cx.moveTo(x - L, y); cx.lineTo(x + L, y);
+          cx.moveTo(x, y - L); cx.lineTo(x, y + L);
+          cx.stroke();
+        }
+      });
+    }
 
     // 1) 빛줄기
     cx.globalCompositeOperation = dark ? 'lighter' : 'source-over';
@@ -442,6 +535,8 @@ export function initGraph() {
     clearInterval(iv);
     ro.disconnect();
     io.disconnect();
+    stage.removeEventListener('pointermove', look);
+    stage.removeEventListener('pointerleave', unlook);
     cleanup = null;
   };
 }
