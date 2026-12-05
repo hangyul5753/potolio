@@ -1,0 +1,48 @@
+---
+// 기록 카드. 목록·Bento 공용. 카테고리 색은 --tint-<카테고리>
+import type { Exp } from '../lib/site';
+import { url, categoryName, formatPeriod, cover } from '../lib/site';
+interface Props { e: Exp; variant?: 'large' | 'wide' | 'small' | 'dark' | 'list'; showImage?: boolean }
+const { e, variant = 'small', showImage = false } = Astro.props;
+const d = e.data;
+const img = showImage ? cover(e) : null;
+const metric = d.metrics[0];
+const bg = variant === 'dark' ? 'var(--invert-bg)' : `var(--tint-${d.category}, var(--surface))`;
+---
+<a
+  href={url(`archive/${e.id}/`)}
+  class:list={[
+    'group tile flex flex-col justify-between gap-6 transition-transform duration-500 ease-[var(--ease)] hover:scale-[0.985]',
+    variant === 'large' ? 'p-8 md:p-10' : 'p-7',
+    variant === 'dark' && 'text-invert-ink',
+    variant === 'list' && 'min-h-[260px]',
+  ]}
+  style={`background:${bg}`}
+  data-card
+  data-category={d.category}
+  data-tags={d.tags.join('|')}
+>
+  <div>
+    <p class:list={['text-[14px] font-medium', variant === 'dark' ? 'opacity-70' : 'text-ink-2']}>{d.organization ?? categoryName(d.category)}</p>
+    <h3 class:list={[variant === 'large' ? 'text-[clamp(28px,3.2vw,40px)] leading-[1.1] font-extrabold tracking-[-0.035em]' : 'h3', 'mt-2']} transition:name={`title-${e.id}`}>{d.title}</h3>
+    {variant !== 'small' && d.summary && <p class:list={['mt-3 text-[16px] leading-relaxed', variant === 'dark' ? 'opacity-80' : 'text-ink-2', 'line-clamp-3 max-w-[46ch]']}>{d.summary}</p>}
+  </div>
+  {img && (
+    <div class="overflow-hidden rounded-[16px] bg-bg">
+      <img src={img.src} alt={img.alt} loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.03]" transition:name={`cover-${e.id}`} />
+    </div>
+  )}
+  <div class="flex items-end justify-between gap-4">
+    {metric && variant === 'large' ? (
+      <p class="flex items-end gap-4">
+        <span class="text-[clamp(72px,9vw,120px)] font-black leading-[0.8] tracking-[-0.06em] text-accent">{metric.value.split(' ')[0]}</span>
+        <span class="pb-1 text-[16px] leading-snug">{metric.label}<br />{metric.value.split(' ').slice(1).join(' ')}</span>
+      </p>
+    ) : (
+      <p class:list={['text-[14px]', variant === 'dark' ? 'opacity-70' : 'text-ink-2']}>{metric ? `${metric.label} ${metric.value}` : formatPeriod(d.date)}</p>
+    )}
+    <span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-full bg-bg/70 text-ink opacity-0 transition-opacity group-hover:opacity-100">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+    </span>
+  </div>
+</a>

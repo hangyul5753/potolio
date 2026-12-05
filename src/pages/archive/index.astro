@@ -1,0 +1,80 @@
+---
+// 전체 경험 아카이브: 검색, 카테고리·태그 필터
+import Base from '../../layouts/Base.astro';
+import ExpCard from '../../components/ExpCard.astro';
+import { allExperiences, categories } from '../../lib/site';
+const all = await allExperiences();
+const tagCount = new Map<string, number>();
+all.forEach((e) => e.data.tags.forEach((t) => tagCount.set(t, (tagCount.get(t) ?? 0) + 1)));
+const tags = [...tagCount].sort((a, b) => b[1] - a[1]);
+const used = categories.filter((c) => all.some((e) => e.data.category === c.id));
+---
+<Base title="전체 아카이브" description="모든 공개 기록 검색과 분류">
+  <section class="wrap pt-16">
+    <h1 class="display !text-[clamp(44px,7vw,88px)]">전체 아카이브</h1>
+    <p class="lead mt-4">공개 기록 {all.length}건</p>
+    <div class="mt-10 flex flex-col gap-4" data-filter-ui>
+      <label class="relative block max-w-xl">
+        <span class="sr-only">기록 검색</span>
+        <input type="search" data-q placeholder="제목, 태그, 역량, 기관 검색" class="h-14 w-full rounded-full bg-surface px-6 text-[17px] outline-none focus:ring-2 focus:ring-accent-ink" />
+      </label>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="카테고리">
+        <button type="button" class="chip" data-cat="" aria-pressed="true">전체</button>
+        {used.map((c) => <button type="button" class="chip" data-cat={c.id} aria-pressed="false">{c.name}</button>)}
+      </div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="태그">
+        {tags.map(([t, n]) => <button type="button" class="chip !min-h-8 !text-[13px]" data-tag={t} aria-pressed="false">#{t} <span class="ml-1 opacity-60">{n}</span></button>)}
+      </div>
+    </div>
+  </section>
+  <section class="wrap mt-10">
+    <p class="mb-4 text-[15px] text-ink-2" data-count-label aria-live="polite"></p>
+    <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-grid>
+      {all.map((e) => <div class="grid" data-item data-text={[e.data.title, e.data.summary, e.data.organization, e.data.role, ...e.data.tags, ...e.data.skills].filter(Boolean).join(' ').toLowerCase()}><ExpCard e={e} variant="list" showImage /></div>)}
+    </div>
+    <p hidden data-empty class="rounded-[20px] bg-surface p-10 text-center text-ink-2">조건에 맞는 기록 없음</p>
+  </section>
+  <script>
+    import { gsap } from 'gsap';
+    import { Flip } from 'gsap/Flip';
+    import { motionAllowed } from '../../scripts/motion';
+    gsap.registerPlugin(Flip);
+    document.addEventListener('astro:page-load', () => {
+      const ui = document.querySelector('[data-filter-ui]');
+      if (!ui) return;
+      const items = [...document.querySelectorAll<HTMLElement>('[data-item]')];
+      const q = ui.querySelector<HTMLInputElement>('[data-q]')!;
+      const params = new URLSearchParams(location.search);
+      let cat = params.get('cat') ?? '';
+      const tags = new Set(params.getAll('tag'));
+      const apply = (animate = true) => {
+        const state = animate && motionAllowed() ? Flip.getState(items) : null;
+        const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        let n = 0;
+        items.forEach((el) => {
+          const card = el.querySelector<HTMLElement>('[data-card]')!;
+          const ok =
+            (!cat || card.dataset.category === cat) &&
+            [...tags].every((t) => card.dataset.tags!.split('|').includes(t)) &&
+            words.every((w) => el.dataset.text!.includes(w));
+          el.hidden = !ok;
+          if (ok) n++;
+        });
+        ui.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
+        ui.querySelectorAll<HTMLButtonElement>('[data-tag]').forEach((b) => b.setAttribute('aria-pressed', String(tags.has(b.dataset.tag!))));
+        document.querySelector<HTMLElement>('[data-empty]')!.hidden = n > 0;
+        document.querySelector('[data-count-label]')!.textContent = `${n}건`;
+        if (state) Flip.from(state, { duration: 0.55, ease: 'power3.inOut', absolute: true, onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4 }), onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.96, duration: 0.3 }) });
+        const u = new URL(location.href);
+        u.search = '';
+        if (cat) u.searchParams.set('cat', cat);
+        tags.forEach((t) => u.searchParams.append('tag', t));
+        history.replaceState(history.state, '', u);
+      };
+      ui.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((b) => b.addEventListener('click', () => { cat = b.dataset.cat!; apply(); }));
+      ui.querySelectorAll<HTMLButtonElement>('[data-tag]').forEach((b) => b.addEventListener('click', () => { const t = b.dataset.tag!; tags.has(t) ? tags.delete(t) : tags.add(t); apply(); }));
+      q.addEventListener('input', () => apply(false));
+      apply(false);
+    });
+  </script>
+</Base>

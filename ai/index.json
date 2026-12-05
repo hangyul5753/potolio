@@ -1,0 +1,199 @@
+{
+  "data_updated": "2026-12-05",
+  "schema": "https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md",
+  "rules": [
+    "기록에 없는 성과·수치·역할·활동을 만들지 않음",
+    "답변에는 근거 기록의 id와 source_path를 함께 표시",
+    "skills는 사용자가 확인한 역량, ai_generated.inferred_skills는 AI 추론 역량으로 구분"
+  ],
+  "count": 4,
+  "categories": [
+    {
+      "id": "project",
+      "name": "프로젝트",
+      "description": "대학·대외·개인 프로젝트",
+      "layout": "case-study",
+      "order": 1,
+      "show_in_nav": true
+    },
+    {
+      "id": "award",
+      "name": "대회·수상",
+      "description": "대회 참가와 수상",
+      "layout": "case-study",
+      "order": 2,
+      "show_in_nav": true
+    },
+    {
+      "id": "study",
+      "name": "대학 생활·학습",
+      "description": "학기별 수업과 배운 내용",
+      "layout": "semester",
+      "order": 3,
+      "show_in_nav": true
+    },
+    {
+      "id": "assignment",
+      "name": "과제·보고서",
+      "description": "학교에 제출한 과제와 보고서",
+      "layout": "case-study",
+      "order": 4,
+      "show_in_nav": true
+    },
+    {
+      "id": "reading",
+      "name": "독서",
+      "description": "읽은 책 요약과 소감",
+      "layout": "shelf",
+      "order": 5,
+      "show_in_nav": true
+    },
+    {
+      "id": "travel",
+      "name": "여행",
+      "description": "여행 기록과 사진",
+      "layout": "map",
+      "order": 6,
+      "show_in_nav": true
+    },
+    {
+      "id": "special",
+      "name": "특별한 경험",
+      "layout": "list",
+      "order": 7,
+      "show_in_nav": true
+    },
+    {
+      "id": "activity",
+      "name": "기타 활동",
+      "description": "동아리·봉사·개인 활동과 성장 과정",
+      "layout": "list",
+      "order": 8,
+      "show_in_nav": true
+    }
+  ],
+  "experiences": [
+    {
+      "id": "koaltq",
+      "title": "KoAltQ 한국어 웹 대체텍스트 품질 판정 AI",
+      "category": "project",
+      "category_name": "프로젝트",
+      "period": "2026.10.14 ~ 11.06",
+      "date": {
+        "start": "2026-10-14",
+        "end": "2026-11-06",
+        "ongoing": false
+      },
+      "featured": true,
+      "tags": [
+        "AI",
+        "데이터 분석",
+        "경진대회",
+        "팀 프로젝트",
+        "웹 접근성"
+      ],
+      "skills": [
+        "Python",
+        "pandas",
+        "EDA",
+        "VLM",
+        "Qwen3-VL",
+        "규칙 기반 분류",
+        "모델 비교·선정"
+      ],
+      "summary": "이미지·alt·페이지 문맥으로 웹 대체텍스트를 7가지 유형으로 판정하는 규칙 → VLM 판독 → 교정기 결합 파이프라인 개발",
+      "source_path": "content/experiences/koaltq/index.md",
+      "json": "ai/experiences/koaltq.json",
+      "url": "https://hangyul5753.github.io/potolio/archive/koaltq/"
+    },
+    {
+      "id": "jaematgo-buildup-2026",
+      "title": "2026 재맞고 경진대회 빌드업 부문 우수상",
+      "category": "award",
+      "category_name": "대회·수상",
+      "period": "2026.10.12 ~ 11.24",
+      "date": {
+        "start": "2026-10-12",
+        "end": "2026-11-24",
+        "ongoing": false
+      },
+      "featured": true,
+      "tags": [
+        "수상",
+        "교내 대회",
+        "발표"
+      ],
+      "skills": [
+        "발표",
+        "경력개발 로드맵"
+      ],
+      "summary": "2026학년도 재맞고 경력개발로드맵 & IAP 우수활동 경진대회 빌드업 부문(1·2학년)에서 KoAltQ 활동으로 본선 발표, 우수상 수상",
+      "source_path": "content/experiences/jaematgo-buildup-2026/index.md",
+      "json": "ai/experiences/jaematgo-buildup-2026.json",
+      "url": "https://hangyul5753.github.io/potolio/archive/jaematgo-buildup-2026/"
+    },
+    {
+      "id": "cheontap",
+      "title": "천탑: 유니티 모바일 탑 RPG",
+      "category": "project",
+      "category_name": "프로젝트",
+      "period": "2026.10.08 ~ 진행 중",
+      "date": {
+        "start": "2026-10-08",
+        "ongoing": true
+      },
+      "featured": true,
+      "tags": [
+        "게임 개발",
+        "1인 개발",
+        "모바일",
+        "Unity",
+        "사이드 프로젝트"
+      ],
+      "skills": [
+        "Unity",
+        "C#",
+        "UI Toolkit",
+        "Live2D",
+        "BACKND",
+        "자동 테스트",
+        "성능 최적화",
+        "밸런스 설계"
+      ],
+      "summary": "캐릭터를 모아 파티를 꾸리고, 자동 전투로 1000층 탑을 오르는 모바일 수집형 RPG를 기획부터 개발·서버·밸런스·최적화까지 혼자 개발",
+      "source_path": "content/experiences/cheontap/index.md",
+      "json": "ai/experiences/cheontap.json",
+      "url": "https://hangyul5753.github.io/potolio/archive/cheontap/"
+    },
+    {
+      "id": "space-bullet-survival",
+      "title": "우주 탄막 서바이벌",
+      "category": "project",
+      "category_name": "프로젝트",
+      "period": "2026.05 ~ 06.08",
+      "date": {
+        "start": "2026-05",
+        "end": "2026-06-08",
+        "ongoing": false
+      },
+      "featured": true,
+      "tags": [
+        "게임 개발",
+        "해커톤",
+        "웹 게임",
+        "팀 프로젝트",
+        "경진대회"
+      ],
+      "skills": [
+        "JavaScript",
+        "Phaser 3",
+        "HTML5 Canvas",
+        "게임 로직 설계"
+      ],
+      "summary": "Phaser 3 기반 우주 배경 탄막 서바이벌 웹 게임을 2인 팀으로 개발, 게임 코드 전체 담당",
+      "source_path": "content/experiences/space-bullet-survival/index.md",
+      "json": "ai/experiences/space-bullet-survival.json",
+      "url": "https://hangyul5753.github.io/potolio/archive/space-bullet-survival/"
+    }
+  ]
+}

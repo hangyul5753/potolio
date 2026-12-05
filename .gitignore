@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.astro/
+public/ai/
+public/media/
+public/llms.txt
+# 관리 프로그램의 개인 보관함 (비공개 기록·사진 원본). 기본 위치는 저장소 밖이지만 안전장치로 제외
+private/
+.potolio-private/
+manager/.local/
+.env
+.DS_Store
+Thumbs.db

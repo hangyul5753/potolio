@@ -1,0 +1,63 @@
+---
+// 전체 활동 타임라인: 연도별 고정 제목, 스크롤 진행 선, 카테고리 필터
+import Base from '../layouts/Base.astro';
+import { allExperiences, categories, categoryName, formatPeriod, url } from '../lib/site';
+const all = await allExperiences();
+const years = [...new Set(all.map((e) => e.data.date.start.slice(0, 4)))];
+const used = categories.filter((c) => all.some((e) => e.data.category === c.id));
+---
+<Base title="타임라인" description="전체 활동을 시간 순서로 정리">
+  <header class="wrap pt-16 pb-10">
+    <h1 class="display !text-[clamp(44px,7vw,88px)]">타임라인</h1>
+    <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="카테고리" data-tl-filter>
+      <button type="button" class="chip" data-cat="" aria-pressed="true">전체</button>
+      {used.map((c) => <button type="button" class="chip" data-cat={c.id} aria-pressed="false">{c.name}</button>)}
+    </div>
+  </header>
+  <section class="wrap relative" data-timeline>
+    <div class="absolute top-0 bottom-0 left-[calc(clamp(20px,4vw,40px)+7px)] w-[2px] bg-line md:left-[calc(clamp(20px,4vw,40px)+207px)]" aria-hidden="true">
+      <div class="h-full w-full origin-top scale-y-0 bg-accent" data-tl-progress></div>
+    </div>
+    {years.map((y) => (
+      <div class="grid gap-x-10 md:grid-cols-[160px_minmax(0,1fr)]" data-year>
+        <h2 class="mb-4 pl-8 text-[clamp(40px,5vw,64px)] font-black leading-none tracking-[-0.05em] md:sticky md:top-24 md:mb-0 md:self-start md:pl-0">{y}</h2>
+        <ol class="flex flex-col gap-4 pb-16">
+          {all.filter((e) => e.data.date.start.startsWith(y)).map((e) => (
+            <li class="relative pl-8 md:pl-10" data-tl-item data-category={e.data.category}>
+              <span class="absolute top-7 left-0 size-4 rounded-full border-[3px] border-bg bg-ink md:-left-[1px]" aria-hidden="true"></span>
+              <a href={url(`archive/${e.id}/`)} class="group block rounded-[24px] bg-surface p-6 transition-colors hover:bg-surface-2 md:p-8">
+                <p class="text-[15px] text-ink-2"><time datetime={e.data.date.start}>{formatPeriod(e.data.date)}</time> · {categoryName(e.data.category)}</p>
+                <h3 class="h3 mt-1 group-hover:text-accent-ink">{e.data.title}</h3>
+                {e.data.summary && <p class="mt-2 max-w-[62ch] text-[16px] leading-relaxed text-ink-2">{e.data.summary}</p>}
+                {e.data.metrics[0] && <p class="mt-4 text-[28px] font-black tracking-[-0.04em]">{e.data.metrics[0].value} <span class="text-[15px] font-medium tracking-normal text-ink-2">{e.data.metrics[0].label}</span></p>}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    ))}
+  </section>
+  <script>
+    import { gsap } from 'gsap';
+    import { ScrollTrigger } from 'gsap/ScrollTrigger';
+    import { motionAllowed } from '../scripts/motion';
+    gsap.registerPlugin(ScrollTrigger);
+    let st: ScrollTrigger | null = null;
+    document.addEventListener('astro:before-swap', () => { st?.kill(); st = null; });
+    document.addEventListener('astro:page-load', () => {
+      const root = document.querySelector<HTMLElement>('[data-timeline]');
+      if (!root) return;
+      const bar = root.querySelector<HTMLElement>('[data-tl-progress]')!;
+      if (motionAllowed()) st = ScrollTrigger.create({ trigger: root, start: 'top 60%', end: 'bottom 60%', scrub: true, animation: gsap.to(bar, { scaleY: 1, ease: 'none' }) });
+      else bar.style.transform = 'scaleY(1)';
+      const f = document.querySelector('[data-tl-filter]')!;
+      f.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((b) => b.addEventListener('click', () => {
+        const c = b.dataset.cat;
+        f.querySelectorAll('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+        root.querySelectorAll<HTMLElement>('[data-tl-item]').forEach((li) => (li.hidden = !!c && li.dataset.category !== c));
+        root.querySelectorAll<HTMLElement>('[data-year]').forEach((y) => (y.hidden = !y.querySelector('[data-tl-item]:not([hidden])')));
+        ScrollTrigger.refresh();
+      }));
+    });
+  </script>
+</Base>

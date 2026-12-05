@@ -1,0 +1,114 @@
+---
+// 카테고리 페이지. categories.yaml의 layout에 따라 표현 방식 차이
+//  case-study·list: 카드 목록 / shelf: 서재 / map: 지도와 사진 / semester: 학기별 / gallery: 사진
+import Base from '../../layouts/Base.astro';
+import ExpCard from '../../components/ExpCard.astro';
+import { allExperiences, categories, url, mediaUrl, cover, formatPeriod, type Category, type Exp } from '../../lib/site';
+
+export async function getStaticPaths() {
+  const all = await allExperiences();
+  return categories.map((c) => ({ params: { id: c.id }, props: { c, list: all.filter((e) => e.data.category === c.id) } }));
+}
+interface Props { c: Category; list: Exp[] }
+const { c, list } = Astro.props;
+const spineColors = ['#1D1D1F', '#F26B1D', '#3A5A44', '#44506B', '#8A4B1F', '#6E6E73'];
+const places = list.filter((e) => e.data.location?.lat != null && e.data.location?.lng != null).map((e) => ({
+  name: e.data.location!.name, lat: e.data.location!.lat, lng: e.data.location!.lng, title: e.data.title, href: url(`archive/${e.id}/`),
+}));
+const photos = list.flatMap((e) => e.data.media.filter((m) => m.kind === 'image').map((m) => ({ e, m })));
+const semesters = [...new Set(list.map((e) => e.data.course?.semester ?? formatPeriod(e.data.date).slice(0, 4)))];
+---
+<Base title={c.name} description={c.description}>
+  <header class="wrap pt-16 pb-10">
+    <a href={url('archive/')} class="text-[15px] text-ink-2 hover:text-ink">전체 아카이브</a>
+    <h1 class="display mt-3 !text-[clamp(44px,7vw,88px)]">{c.name}</h1>
+    <p class="lead mt-4">{c.description ? `${c.description} · ` : ''}{list.length}건</p>
+  </header>
+
+  {list.length === 0 && (
+    <section class="wrap">
+      <div class="tile grid min-h-[320px] place-items-center p-10 text-center" style={`background:var(--tint-${c.id}, var(--surface))`}>
+        <div>
+          <p class="h3">첫 기록 대기 중</p>
+          <p class="mt-2 text-ink-2">관리 프로그램의 ‘새 기록’에서 카테고리 ‘{c.name}’ 선택</p>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {list.length > 0 && c.layout === 'shelf' && (
+    <section class="wrap" aria-label="책장">
+      <div class="flex flex-wrap items-end gap-2 border-b-[6px] border-ink px-4 pt-8">
+        {list.map((e, i) => (
+          <a href={url(`archive/${e.id}/`)} class="group flex h-[260px] w-[54px] items-start justify-center rounded-t-[4px] pt-4 text-white transition-transform duration-300 ease-[var(--ease)] hover:-translate-y-4 sm:w-[64px]" style={`background:${spineColors[i % spineColors.length]};height:${220 + ((i * 37) % 70)}px`} title={e.data.title}>
+            <span class="[writing-mode:vertical-rl] text-[15px] font-bold tracking-[-0.01em]">{e.data.title}</span>
+          </a>
+        ))}
+      </div>
+      <ul class="mt-12 grid gap-4 md:grid-cols-2">
+        {list.map((e) => (
+          <li class="rounded-[20px] bg-surface p-6"><a href={url(`archive/${e.id}/`)} class="block">
+            <p class="label">{e.data.book?.author ?? ''} {formatPeriod(e.data.date)}</p>
+            <h2 class="h3 mt-1">{e.data.title}</h2>
+            {e.data.learnings[0] && <p class="mt-3 text-[16px] leading-relaxed">“{e.data.learnings[0]}”</p>}
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {list.length > 0 && c.layout === 'map' && (
+    <section class="wrap flex flex-col gap-10">
+      {places.length > 0 && <div id="travel-map" class="h-[min(70vh,560px)] overflow-hidden rounded-[28px] bg-surface" data-places={JSON.stringify(places)} role="region" aria-label="여행 지도"></div>}
+      <ul class="columns-1 gap-4 sm:columns-2 lg:columns-3">
+        {photos.map(({ e, m }) => (
+          <li class="mb-4 break-inside-avoid"><a href={url(`archive/${e.id}/`)} class="group block overflow-hidden rounded-[20px]">
+            <img src={mediaUrl(e.id, m.path)} alt={m.caption ?? e.data.title} loading="lazy" class="w-full transition-transform duration-700 group-hover:scale-[1.04]" />
+          </a><p class="mt-2 text-[14px] text-ink-2">{e.data.title} · {e.data.location?.name}</p></li>
+        ))}
+      </ul>
+      <div class="grid gap-4 md:grid-cols-2">{list.map((e) => <ExpCard e={e} variant="wide" />)}</div>
+    </section>
+  )}
+
+  {list.length > 0 && c.layout === 'semester' && (
+    <section class="wrap flex flex-col gap-12">
+      {semesters.map((s) => (
+        <div class="grid gap-6 md:grid-cols-[200px_minmax(0,1fr)]">
+          <h2 class="h3 md:sticky md:top-24 md:self-start">{s}</h2>
+          <ul class="divide-y divide-line border-y border-line">
+            {list.filter((e) => (e.data.course?.semester ?? formatPeriod(e.data.date).slice(0, 4)) === s).map((e) => (
+              <li><a href={url(`archive/${e.id}/`)} class="block py-5 hover:text-accent-ink"><p class="text-[19px] font-bold">{e.data.title}</p>{e.data.summary && <p class="mt-1 text-ink-2">{e.data.summary}</p>}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
+  )}
+
+  {list.length > 0 && !['shelf', 'map', 'semester'].includes(c.layout) && (
+    <section class="wrap grid gap-4 md:grid-cols-2">
+      {list.map((e, i) => <div class={i === 0 && list.length > 2 ? 'md:col-span-2 grid' : 'grid'}><ExpCard e={e} variant={i === 0 && list.length > 2 ? 'large' : 'list'} showImage={!!cover(e)} /></div>)}
+    </section>
+  )}
+
+  <script>
+    // 여행 지도 (기록에 위도·경도가 있을 때만 Leaflet 불러옴)
+    document.addEventListener('astro:page-load', async () => {
+      const el = document.getElementById('travel-map');
+      if (!el) return;
+      const places = JSON.parse(el.dataset.places || '[]');
+      const L = (await import('leaflet')).default;
+      await import('leaflet/dist/leaflet.css');
+      const map = L.map(el, { scrollWheelZoom: false });
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { attribution: '&copy; OpenStreetMap' }).addTo(map);
+      const pts = places.map((p: any) => {
+        L.circleMarker([p.lat, p.lng], { radius: 9, color: '#F26B1D', fillColor: '#F26B1D', fillOpacity: 0.9 })
+          .addTo(map)
+          .bindPopup(`<a href="${p.href}">${String(p.title).replace(/</g, '&lt;')}</a><br>${String(p.name).replace(/</g, '&lt;')}`);
+        return [p.lat, p.lng];
+      });
+      map.fitBounds(pts, { padding: [40, 40], maxZoom: 12 });
+    });
+  </script>
+</Base>

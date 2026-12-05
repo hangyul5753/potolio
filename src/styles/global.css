@@ -1,0 +1,298 @@
+/* 디자인 토큰과 기본 스타일. 규칙: DESIGN.md */
+@import 'tailwindcss';
+@import 'pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css';
+
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+:root {
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --surface-2: #e8e8ed;
+  --ink: #1d1d1f;
+  --ink-2: #6e6e73;
+  --line: #d2d2d7;
+  --accent: #f26b1d; /* 귤색: 큰 숫자·장식 전용 */
+  --accent-ink: #b84a0c; /* 귤색 글자 (작은 글씨용, 대비 4.5 이상) */
+  --accent-soft: #fff1e6;
+  --invert-bg: #1d1d1f;
+  --invert-ink: #f5f5f7;
+  --tint-project: #f5f5f7;
+  --tint-award: #fff1e6;
+  --tint-study: #e9edf5;
+  --tint-assignment: #eef0f2;
+  --tint-reading: #f1ece4;
+  --tint-travel: #e8f0ea;
+  --tint-special: #f3ecf3;
+  --tint-activity: #edf1ef;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 32px -12px rgb(0 0 0 / 0.12);
+  --ease: cubic-bezier(0.2, 0.7, 0.1, 1);
+  color-scheme: light;
+}
+[data-theme='dark'] {
+  --bg: #000000;
+  --surface: #161617;
+  --surface-2: #232325;
+  --ink: #f5f5f7;
+  --ink-2: #a1a1a6;
+  --line: #38383a;
+  --accent: #ff8a3d;
+  --accent-ink: #ff9a57;
+  --accent-soft: #2a1a0f;
+  --invert-bg: #f5f5f7;
+  --invert-ink: #1d1d1f;
+  --tint-project: #161617;
+  --tint-award: #24170e;
+  --tint-study: #141a26;
+  --tint-assignment: #18191b;
+  --tint-reading: #1f1b15;
+  --tint-travel: #131c16;
+  --tint-special: #1e161e;
+  --tint-activity: #151a18;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 32px -12px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+@theme {
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-invert: var(--invert-bg);
+  --color-invert-ink: var(--invert-ink);
+  --radius-tile: 28px;
+  --radius-card: 20px;
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 72px;
+  }
+  body {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.6;
+    overflow-x: clip;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 40px);
+  }
+  .display {
+    font-size: clamp(44px, 8vw, 104px);
+    line-height: 1.02;
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+  .h2 {
+    font-size: clamp(32px, 4.6vw, 56px);
+    line-height: 1.06;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .h3 {
+    font-size: clamp(21px, 2.2vw, 26px);
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .lead {
+    font-size: clamp(18px, 1.8vw, 21px);
+    line-height: 1.55;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 980px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s, border-color 0.2s;
+  }
+  .pill-solid {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .pill-solid:hover {
+    background: var(--accent-ink);
+    color: #fff;
+  }
+  .pill-line {
+    border: 1px solid var(--line);
+  }
+  .pill-line:hover {
+    border-color: var(--ink);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 980px;
+    font-size: 14px;
+    background: var(--surface);
+    color: var(--ink);
+    transition: background 0.2s, color 0.2s;
+  }
+  .chip[aria-pressed='true'],
+  .chip[aria-current='page'] {
+    background: var(--ink);
+    color: var(--bg);
+  }
+  .bg-surface .chip:not([aria-pressed='true']) {
+    background: var(--bg);
+  }
+  .tile {
+    border-radius: var(--radius-tile);
+    background: var(--surface);
+    overflow: hidden;
+    position: relative;
+  }
+  .label {
+    font-size: 14px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  /* 기록 본문 (Markdown) */
+  .prose {
+    font-size: 17px;
+    line-height: 1.75;
+    max-width: 720px;
+  }
+  .prose > * + * {
+    margin-top: 1em;
+  }
+  .prose h2 {
+    font-size: 24px;
+    line-height: 1.2;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin-top: 2.2em;
+  }
+  .prose h3 {
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-top: 1.8em;
+  }
+  .prose a {
+    color: var(--accent-ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .prose ul {
+    list-style: disc;
+    padding-left: 1.3em;
+  }
+  .prose ol {
+    list-style: decimal;
+    padding-left: 1.3em;
+  }
+  .prose li + li {
+    margin-top: 0.35em;
+  }
+  .prose strong {
+    font-weight: 700;
+  }
+  .prose blockquote {
+    border-radius: 16px;
+    background: var(--surface);
+    padding: 20px 24px;
+  }
+  .prose img {
+    border-radius: 16px;
+    background: var(--surface);
+  }
+  .prose code {
+    font-size: 0.9em;
+    background: var(--surface);
+    padding: 0.1em 0.35em;
+    border-radius: 6px;
+  }
+  .prose pre {
+    background: var(--surface);
+    padding: 16px 20px;
+    border-radius: 16px;
+    overflow-x: auto;
+    font-size: 14px;
+  }
+  .prose pre code {
+    background: none;
+    padding: 0;
+  }
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .prose th,
+  .prose td {
+    border-bottom: 1px solid var(--line);
+    padding: 10px 14px 10px 0;
+    text-align: left;
+    vertical-align: top;
+    min-width: 7em;
+  }
+  .prose th {
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .prose details {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+  }
+  .prose summary {
+    cursor: pointer;
+    font-weight: 600;
+    min-height: 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
