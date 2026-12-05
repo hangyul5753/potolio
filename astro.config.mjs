@@ -1,4 +1,4 @@
-// @ts-check
+// 웹사이트 빌드 설정
 import fs from 'node:fs';
 import path from 'node:path';
 import { defineConfig } from 'astro/config';

@@ -52,12 +52,17 @@ const isActive = (href: string) => path === href || (href !== url('') && path.st
     <script is:inline>
       // 테마: 저장된 값 → 설정 기본값 → 시스템
       (function () {
-        const d = document.documentElement;
-        let t = null;
-        try { t = localStorage.getItem('theme'); } catch (e) {}
-        const def = d.dataset.themeDefault;
-        if (!t) t = def === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : def;
-        d.dataset.theme = t;
+        const apply = () => {
+          const d = document.documentElement;
+          let t = null;
+          try { t = localStorage.getItem('theme'); } catch (e) {}
+          const def = d.dataset.themeDefault;
+          if (!t) t = def === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : def;
+          d.dataset.theme = t;
+        };
+        apply();
+        // 페이지 전환 후에도 유지
+        document.addEventListener('astro:after-swap', apply);
       })();
     </script>
     <ClientRouter />
