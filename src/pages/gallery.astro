@@ -14,7 +14,7 @@ const photos = all.flatMap((e) => e.data.media.filter((m) => m.kind === 'image')
     <ul class="columns-1 gap-4 sm:columns-2 lg:columns-3">
       {photos.map(({ e, m, src }, i) => (
         <li class="mb-4 break-inside-avoid">
-          <button type="button" class="group block w-full overflow-hidden rounded-[20px] bg-surface" data-photo={i} aria-label={`${m.caption ?? e.data.title} 크게 보기`}>
+          <button type="button" class="group block w-full overflow-hidden border border-line bg-surface" data-photo={i} aria-label={`${m.caption ?? e.data.title} 크게 보기`}>
             <img src={src} alt={m.caption ?? e.data.title} loading="lazy" class="w-full transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.04]" />
           </button>
           <p class="mt-2 text-[14px] text-ink-2"><a href={url(`archive/${e.id}/`)} class="hover:text-ink">{e.data.title}</a>{m.caption && ` · ${m.caption}`}</p>
@@ -24,7 +24,7 @@ const photos = all.flatMap((e) => e.data.media.filter((m) => m.kind === 'image')
   </section>
   <dialog id="lightbox" class="m-auto max-h-[92vh] max-w-[94vw] bg-transparent p-0 backdrop:bg-black/85" aria-label="사진 크게 보기">
     <figure class="flex flex-col items-center gap-3">
-      <img data-lb-img alt="" class="max-h-[80vh] max-w-[94vw] rounded-[16px] bg-white object-contain" />
+      <img data-lb-img alt="" class="max-h-[80vh] max-w-[94vw] bg-white object-contain" />
       <figcaption data-lb-cap class="text-center text-[15px] text-white/85"></figcaption>
     </figure>
     <div class="mt-3 flex justify-center gap-2">

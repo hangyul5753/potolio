@@ -17,37 +17,73 @@ const words = (profile.headline ?? profile.name).split(' ');
 const half = Math.ceil(words.length / 2);
 const heroLines = words.length > 2 ? [words.slice(0, half - 1).join(' '), words.slice(half - 1).join(' ')] : [words.join(' ')];
 
-// Bento 크기 순서
-const sizes = ['large', 'dark', 'small', 'small', 'wide', 'small'] as const;
-const span = { large: 'md:col-span-2 md:row-span-2', dark: 'md:col-span-2', wide: 'md:col-span-2', small: '', list: '' };
+// 첫 화면 지시선: 대표 기록 최대 4개, 탑 높이(0~1)에 연결
+const callouts = picks.slice(0, 4);
+const heights = [0.95, 0.7, 0.44, 0.16];
+const coreCats = categories.map((c) => ({ ...c, n: all.filter((e) => e.data.category === c.id).length })).filter((c) => c.n > 0);
+const maxCat = Math.max(1, ...coreCats.map((c) => c.n));
 const affiliation = [profile.university, profile.campus, profile.major, profile.year].filter(Boolean).join(' ');
 const recent = all.slice(0, config.home.recent_limit);
 ---
 
 <Base description={`${affiliation} ${profile.name}. ${profile.intro ?? ''}`}>
-  <!-- 첫 화면 -->
-  <section class="wrap pt-[clamp(64px,12vh,128px)] pb-16 text-center">
-    <p class="lead" data-hero-after>{affiliation}</p>
-    <h1 class="display mt-4">
-      {heroLines.map((l) => (
-        <span class="block overflow-hidden pb-[0.06em]"><span class="block" data-hero-line>{l}</span></span>
-      ))}
-    </h1>
-    {profile.intro && <p class="lead mx-auto mt-6 max-w-[40ch]" data-hero-after>{profile.intro}</p>}
-    <div class="mt-9 flex flex-wrap justify-center gap-3" data-hero-after>
-      <a href="#featured" class="pill pill-solid">대표 경험</a>
-      <a href={url('archive/')} class="pill pill-line">전체 아카이브</a>
+  <!-- 첫 화면: 점군 탑 + 대표 기록 지시선 -->
+  <section class="hud relative border-b border-frame" data-stage aria-labelledby="hero-title">
+    <div class="hud-title">
+      <p class="mono text-ink-2" data-hero-after>{affiliation}</p>
+      <h1 id="hero-title" class="display mt-3">
+        {heroLines.map((l) => (
+          <span class="block overflow-hidden pb-[0.06em]"><span class="block" data-hero-line>{l}</span></span>
+        ))}
+      </h1>
     </div>
+    <p class="hud-clock mono text-right text-ink-2">현지 시각<b class="block font-medium text-ink" data-clock>--:-- KST</b></p>
+    <div class="hud-obj">
+      <canvas data-tower aria-label="점군으로 그린 탑. 끌어서 회전"></canvas>
+    </div>
+    <svg class="hud-lines" data-tower-lines aria-hidden="true"></svg>
+    <div class="hud-calls">
+      {callouts.map((e, i) => (
+        <a href={url(`archive/${e.id}/`)} class={`hud-call c${i + 1} tile block px-3 py-2`} data-callout data-h={heights[i]}>
+          <span class="mono flex justify-between gap-2 text-ink-2"><span class="truncate">{categoryName(e.data.category)} · {formatPeriod(e.data.date).split(' ~')[0]}</span><span>{String(i + 1).padStart(2, '0')}</span></span>
+          <span class="mt-1 block text-[14px] font-bold leading-snug">{e.data.title}</span>
+          {e.data.metrics[0] && <span class="mono mt-1 block text-accent-ink">{e.data.metrics[0].label} {e.data.metrics[0].value}</span>}
+        </a>
+      ))}
+    </div>
+    <section class="hud-core panel" aria-label="분야별 기록 수">
+      <h2 class="panel-h"><span>분야별 기록</span><span>[{all.length}]</span></h2>
+      <ul class="mono px-3 py-2">
+        {coreCats.map((c) => (
+          <li class="border-b border-line py-1.5 last:border-0">
+            <a href={url(`category/${c.id}/`)} class="flex justify-between gap-3 hover:text-accent-ink"><span>{c.name}</span><span>{c.n}건</span></a>
+            <span class="mt-1 block h-1 bg-surface-2"><i class="block h-full bg-accent" style={`width:${(c.n / maxCat) * 100}%`}></i></span>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="hud-me panel" aria-label="소개">
+      <h2 class="panel-h"><span>프로필</span><span>{profile.name}</span></h2>
+      <div class="p-3">
+        {profile.intro && <p class="text-[15px] leading-relaxed">{profile.intro}</p>}
+        <div class="mono mt-3 flex flex-wrap gap-1.5">
+          <a href={url('archive/')} class="pill !min-h-8 !px-2.5 !text-[13px]">아카이브</a>
+          <a href={url('timeline/')} class="pill !min-h-8 !px-2.5 !text-[13px]">타임라인</a>
+          {profile.links.map((l) => <a href={l.url} class="pill !min-h-8 !px-2.5 !text-[13px]">{l.label}</a>)}
+        </div>
+      </div>
+    </section>
+    <p class="hud-hint mono text-ink-2" aria-hidden="true">끌어서 회전</p>
   </section>
 
-  <!-- 대표 경험 Bento -->
-  <section id="featured" class="wrap pb-24" aria-labelledby="featured-title">
-    <h2 id="featured-title" class="sr-only">대표 경험</h2>
-    <div class="grid grid-cols-1 gap-4 md:auto-rows-[220px] md:grid-cols-4">
-      {picks.map((e, i) => {
-        const v = sizes[i % sizes.length];
-        return <div class={`${span[v]} grid`}><ExpCard e={e} variant={v} /></div>;
-      })}
+  <!-- 대표 경험 -->
+  <section id="featured" class="wrap py-20" aria-labelledby="featured-title">
+    <div class="flex items-end justify-between gap-4">
+      <h2 id="featured-title" class="h2">대표 경험</h2>
+      <a href={url('archive/')} class="mono hover:text-accent-ink">전체 아카이브 →</a>
+    </div>
+    <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {picks.map((e, i) => <div class:list={['grid', i === 0 && 'md:col-span-2']}><ExpCard e={e} variant={i === 0 ? 'large' : 'wide'} index={i} /></div>)}
     </div>
   </section>
 
@@ -56,7 +92,7 @@ const recent = all.slice(0, config.home.recent_limit);
     <section class="pb-24">
       <div class="wrap">
         <figure>
-          <a href={url(`archive/${lead.id}/`)} class="block overflow-hidden rounded-[28px] bg-surface will-change-transform" data-zoom>
+          <a href={url(`archive/${lead.id}/`)} class="block overflow-hidden border border-frame bg-surface will-change-transform" data-zoom>
             <img src={leadCover.src} alt={leadCover.alt} class="aspect-[16/9] w-full object-contain p-[4%]" loading="lazy" />
           </a>
           <figcaption class="mt-4 flex flex-wrap justify-between gap-2 text-[15px] text-ink-2">
@@ -70,7 +106,7 @@ const recent = all.slice(0, config.home.recent_limit);
 
   <!-- 사례 연구 미리보기 (Sticky) -->
   {study && (
-    <section class="bg-surface py-24" data-chapters>
+    <section class="border-y border-frame bg-surface py-24" data-chapters>
       <div class="wrap grid gap-12 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
         <div class="md:sticky md:top-24 md:self-start">
           <p class="label">{study.data.title}</p>
@@ -84,7 +120,7 @@ const recent = all.slice(0, config.home.recent_limit);
         </div>
         <div class="flex flex-col gap-4">
           {study.data.cases.map((c) => (
-            <article class="rounded-[24px] bg-bg p-8 opacity-40 transition-opacity duration-500 data-[active]:opacity-100" data-chapter>
+            <article class="panel p-8 opacity-40 transition-opacity duration-500 data-[active]:opacity-100" data-chapter>
               <h3 class="h3">{c.title}</h3>
               <dl class="mt-5 grid gap-4 text-[16px] leading-relaxed">
                 {c.problem && <div><dt class="label text-accent-ink">문제</dt><dd class="mt-1">{c.problem}</dd></div>}
@@ -102,14 +138,14 @@ const recent = all.slice(0, config.home.recent_limit);
   <section class="py-24" aria-labelledby="cat-title">
     <div class="wrap flex items-end justify-between gap-4">
       <h2 id="cat-title" class="h2">카테고리</h2>
-      <a href={url('archive/')} class="text-[15px] font-semibold hover:text-accent-ink">전체 보기</a>
+      <a href={url('archive/')} class="mono hover:text-accent-ink">전체 보기 →</a>
     </div>
     <div class="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[max(20px,calc((100vw-1200px)/2+40px))] px-[max(20px,calc((100vw-1200px)/2+40px))] pb-4">
       {categories.map((c) => {
         const list = all.filter((e) => e.data.category === c.id);
         return (
-          <a href={url(`category/${c.id}/`)} class="tile flex h-[320px] w-[260px] shrink-0 snap-start flex-col justify-between p-6 transition-transform duration-500 hover:scale-[0.98]" style={`background:var(--tint-${c.id}, var(--surface))`}>
-            <p class="text-[56px] font-black leading-none tracking-[-0.05em]">{list.length}</p>
+          <a href={url(`category/${c.id}/`)} class="tile flex h-[320px] w-[260px] shrink-0 snap-start flex-col justify-between p-6">
+            <p class="flex justify-between"><span class="text-[56px] font-bold leading-none tracking-[-0.05em] text-accent">{list.length}</span><span class="mono text-ink-2">{c.layout}</span></p>
             <div>
               <h3 class="h3">{c.name}</h3>
               <p class="mt-1 line-clamp-2 text-[14px] text-ink-2">{list.length ? list.map((e) => e.data.title).join(', ') : '기록 추가 예정'}</p>
@@ -121,7 +157,7 @@ const recent = all.slice(0, config.home.recent_limit);
   </section>
 
   <!-- 프로필 -->
-  <section class="wrap grid gap-12 border-t border-line pt-24 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" aria-labelledby="profile-title">
+  <section class="wrap grid gap-12 border-t border-frame pt-24 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]" aria-labelledby="profile-title">
     <div>
       <h2 id="profile-title" class="h2">{profile.name}</h2>
       <p class="lead mt-3">{affiliation}</p>
@@ -145,14 +181,14 @@ const recent = all.slice(0, config.home.recent_limit);
   <section class="wrap pt-24" aria-labelledby="recent-title">
     <div class="flex items-end justify-between gap-4">
       <h2 id="recent-title" class="h2">최근 기록</h2>
-      <a href={url('timeline/')} class="text-[15px] font-semibold hover:text-accent-ink">타임라인</a>
+      <a href={url('timeline/')} class="mono hover:text-accent-ink">타임라인 →</a>
     </div>
-    <ul class="mt-8 divide-y divide-line border-y border-line">
+    <ul class="mt-8 divide-y divide-line border-y border-frame">
       {recent.map((e) => (
         <li>
           <a href={url(`archive/${e.id}/`)} class="grid min-h-16 grid-cols-[7.5em_minmax(0,1fr)] items-center gap-4 py-4 hover:text-accent-ink sm:grid-cols-[9em_8em_minmax(0,1fr)]">
-            <span class="text-[15px] tabular-nums text-ink-2">{formatPeriod(e.data.date).split(' ~')[0]}</span>
-            <span class="hidden text-[15px] text-ink-2 sm:block">{categoryName(e.data.category)}</span>
+            <span class="mono tabular-nums text-ink-2">{formatPeriod(e.data.date).split(' ~')[0]}</span>
+            <span class="mono hidden text-ink-2 sm:block">{categoryName(e.data.category)}</span>
             <span class="font-semibold">{e.data.title}</span>
           </a>
         </li>

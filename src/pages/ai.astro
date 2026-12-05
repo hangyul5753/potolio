@@ -23,7 +23,7 @@ const prompts = [
   <header class="wrap pt-16 pb-12">
     <h1 class="display !text-[clamp(44px,7vw,88px)]">AI 데이터</h1>
     <p class="lead mt-4 max-w-[52ch]">AI에게 저장소 주소만 전달해도 llms.txt와 AGENTS.md로 전체 구조 파악 가능. 아래에서 필요한 기록만 골라 복사·다운로드</p>
-    <div class="mt-8 flex flex-wrap items-center gap-3 rounded-[20px] bg-surface p-4">
+    <div class="mt-8 flex flex-wrap items-center gap-3 panel p-4">
       <code id="repo-url" class="px-2 text-[15px]">{repo}</code>
       <button type="button" class="pill pill-solid" data-copy="repo-url">저장소 주소 복사</button>
     </div>
@@ -42,7 +42,7 @@ const prompts = [
     <p class="mt-4 text-[15px] text-ink-2">카테고리별: {used.map((c, i) => <>{i > 0 && ', '}<a class="underline underline-offset-4 hover:text-ink" href={url(`ai/categories/${c.id}.json`)}>{c.name}</a></>)} · 기록별: <code>ai/experiences/&lt;ID&gt;.json</code></p>
   </section>
 
-  <section class="mt-24 bg-surface py-20" aria-labelledby="export-title" data-export>
+  <section class="mt-24 border-y border-frame bg-surface py-20" aria-labelledby="export-title" data-export>
     <div class="wrap grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
       <div>
         <h2 id="export-title" class="h2">골라서 내보내기</h2>
@@ -51,15 +51,15 @@ const prompts = [
           {used.map((c) => <button type="button" class="chip" data-x-cat={c.id} aria-pressed="false">{c.name}</button>)}
         </div>
         <div class="mt-4 flex flex-wrap items-center gap-2 text-[15px]">
-          <label class="flex items-center gap-2">시작 <input type="month" data-x-from class="h-11 rounded-xl bg-bg px-3" /></label>
-          <label class="flex items-center gap-2">끝 <input type="month" data-x-to class="h-11 rounded-xl bg-bg px-3" /></label>
+          <label class="flex items-center gap-2">시작 <input type="month" data-x-from class="h-11 bg-bg px-3" /></label>
+          <label class="flex items-center gap-2">끝 <input type="month" data-x-to class="h-11 bg-bg px-3" /></label>
         </div>
         <fieldset class="mt-6">
           <legend class="label">기록 선택</legend>
           <ul class="mt-2 flex flex-col gap-1">
             {all.map((e) => (
               <li data-x-item data-category={e.data.category} data-start={e.data.date.start}>
-                <label class="flex min-h-11 items-center gap-3 rounded-xl px-2 hover:bg-bg">
+                <label class="flex min-h-11 items-center gap-3 px-2 hover:bg-bg">
                   <input type="checkbox" value={e.id} checked class="size-5 accent-[var(--accent-ink)]" />
                   <span><span class="font-semibold">{e.data.title}</span> <span class="text-[14px] text-ink-2">{categoryName(e.data.category)} · {formatPeriod(e.data.date)}</span></span>
                 </label>
@@ -82,7 +82,7 @@ const prompts = [
           <button type="button" class="pill pill-line" data-x-dl="json">JSON 다운로드</button>
         </div>
         <label for="x-out" class="sr-only">내보낼 내용</label>
-        <textarea id="x-out" readonly class="h-[640px] w-full resize-y rounded-[20px] bg-bg p-5 font-mono text-[13px] leading-relaxed"></textarea>
+        <textarea id="x-out" readonly class="h-[640px] w-full resize-y bg-bg p-5 font-mono text-[13px] leading-relaxed"></textarea>
         <p class="text-[14px] text-ink-2" data-x-status aria-live="polite"></p>
       </div>
     </div>

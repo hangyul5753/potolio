@@ -26,7 +26,7 @@
 | `scripts/build-data.mjs` | `ai/`, `llms.txt`, README 목록 생성 | |
 | `scripts/query.mjs` | 기록 조회 도구 | |
 | `ai/`, `llms.txt` | 자동 생성 결과 | 직접 수정 금지 (`npm run data`) |
-| `config/site.yaml` | 사이트 설정 (주소, 테마, 모션, 메인 표시 수) | |
+| `config/site.yaml` | 사이트 설정 (주소, 첫 방문 모드 light·dark·blue, 모션, 메인 표시 수) | |
 | `src/` | 웹사이트 디자인 (Astro + Tailwind + GSAP) | 디자인 변경 시, DESIGN.md 따름 |
 | `manager/` | 로컬 기록 관리 프로그램 | |
 | `.github/workflows/deploy.yml` | 빌드·배포 | |

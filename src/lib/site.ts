@@ -10,7 +10,7 @@ export type ExpData = Exp['data'];
 
 export const config = YAML.parse(fs.readFileSync('./config/site.yaml', 'utf8')) as {
   title: string; description: string; lang: string; site: string; base: string; repo: string; branch: string;
-  theme: 'system' | 'light' | 'dark'; motion: boolean; home: { featured_limit: number; recent_limit: number };
+  theme: 'system' | 'light' | 'dark' | 'blue'; motion: boolean; home: { featured_limit: number; recent_limit: number };
 };
 
 export const profile = loadProfile() as {

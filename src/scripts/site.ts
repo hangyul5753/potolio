@@ -1,4 +1,4 @@
-// 공통 기능: 테마 전환, 전체 메뉴, 검색(Ctrl+K), 복사 버튼
+// 공통 기능: 모드 전환(light·dark·blue), 전체 메뉴, 검색(Ctrl+K), 복사 버튼
 type Item = { t: string; c: string; p: string; k: string; u: string };
 
 let keyBound = false;
@@ -8,7 +8,8 @@ export function initSite() {
   const d = document.documentElement;
 
   document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
-    const next = d.dataset.theme === 'dark' ? 'light' : 'dark';
+    const modes = ['light', 'dark', 'blue'];
+    const next = modes[(modes.indexOf(d.dataset.theme || 'light') + 1) % modes.length];
     const apply = () => {
       d.dataset.theme = next;
       try { localStorage.setItem('theme', next); } catch {}
@@ -40,7 +41,7 @@ export function initSite() {
       ? list
           .map(
             (x) =>
-              `<li><a href="${esc(x.u)}" class="flex min-h-14 flex-col justify-center rounded-xl px-4 py-2 hover:bg-surface focus:bg-surface"><span class="font-semibold">${esc(x.t)}</span><span class="text-[14px] text-ink-2">${esc(x.c)} · ${esc(x.p)}</span></a></li>`,
+              `<li><a href="${esc(x.u)}" class="flex min-h-14 flex-col justify-center px-4 py-2 hover:bg-surface focus:bg-surface"><span class="font-semibold">${esc(x.t)}</span><span class="text-[14px] text-ink-2">${esc(x.c)} · ${esc(x.p)}</span></a></li>`,
           )
           .join('')
       : `<li class="px-4 py-6 text-ink-2">‘${esc(input!.value)}’ 검색 결과 없음</li>`;
