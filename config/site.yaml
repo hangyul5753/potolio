@@ -6,7 +6,7 @@ site: https://hangyul5753.github.io   # GitHub Pages 주소
 base: /potolio                        # 저장소 이름. 사용자 도메인을 쓰면 /
 repo: hangyul5753/potolio
 branch: main
-theme: system                         # system | light | dark (첫 방문 기본값)
+theme: system                         # system | light | dark | blue (첫 방문 기본값. system은 기기 설정에 따라 light·dark)
 motion: true                          # false면 스크롤·전환 애니메이션 끔
 home:
   featured_limit: 6                   # 메인에 보여줄 대표 경험 수

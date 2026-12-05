@@ -16,7 +16,7 @@ const used = categories.filter((c) => all.some((e) => e.data.category === c.id))
     <div class="mt-10 flex flex-col gap-4" data-filter-ui>
       <label class="relative block max-w-xl">
         <span class="sr-only">기록 검색</span>
-        <input type="search" data-q placeholder="제목, 태그, 역량, 기관 검색" class="h-14 w-full rounded-full bg-surface px-6 text-[17px] outline-none focus:ring-2 focus:ring-accent-ink" />
+        <input type="search" data-q placeholder="제목, 태그, 역량, 기관 검색" class="h-12 w-full border border-frame bg-bg px-4 text-[16px] outline-none focus:shadow-[var(--shadow)]" />
       </label>
       <div class="flex flex-wrap gap-2" role="group" aria-label="카테고리">
         <button type="button" class="chip" data-cat="" aria-pressed="true">전체</button>
@@ -32,7 +32,7 @@ const used = categories.filter((c) => all.some((e) => e.data.category === c.id))
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-grid>
       {all.map((e) => <div class="grid" data-item data-text={[e.data.title, e.data.summary, e.data.organization, e.data.role, ...e.data.tags, ...e.data.skills].filter(Boolean).join(' ').toLowerCase()}><ExpCard e={e} variant="list" showImage /></div>)}
     </div>
-    <p hidden data-empty class="rounded-[20px] bg-surface p-10 text-center text-ink-2">조건에 맞는 기록 없음</p>
+    <p hidden data-empty class="panel p-10 text-center text-ink-2">조건에 맞는 기록 없음</p>
   </section>
   <script>
     import { gsap } from 'gsap';

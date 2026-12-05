@@ -57,7 +57,7 @@ const toc = [
     <!-- 머리말 -->
     <header class:list={['wrap pt-16 pb-12', layout === 'shelf' ? 'grid gap-10 md:grid-cols-[220px_minmax(0,1fr)] md:items-end' : '']}>
       {layout === 'shelf' && (
-        <div class="aspect-[2/3] w-[180px] rounded-[6px_14px_14px_6px] p-5 text-invert-ink shadow-[var(--shadow)] md:w-[220px]" style="background:var(--invert-bg)">
+        <div class="aspect-[2/3] w-[180px] p-5 text-invert-ink shadow-[var(--shadow)] border border-frame md:w-[220px]" style="background:var(--invert-bg)">
           <p class="text-[20px] font-extrabold leading-tight">{d.title}</p>
           {d.book?.author && <p class="mt-2 text-[14px] opacity-70">{d.book.author}</p>}
         </div>
@@ -82,7 +82,7 @@ const toc = [
 
     {d.metrics.length > 0 && (
       <section class="wrap" aria-label="핵심 수치">
-        <div class="grid gap-8 rounded-[28px] bg-surface p-8 sm:grid-cols-2 md:p-12 lg:grid-cols-4">
+        <div class="grid gap-8 panel p-8 sm:grid-cols-2 md:p-12 lg:grid-cols-4">
           {d.metrics.map((m, i) => <Metric value={m.value} label={m.label} size="lg" accent={i === 0} />)}
         </div>
       </section>
@@ -90,7 +90,7 @@ const toc = [
 
     {img && layout !== 'shelf' && (
       <figure class="wrap mt-12">
-        <div class="overflow-hidden rounded-[28px] bg-surface will-change-transform" data-zoom>
+        <div class="overflow-hidden border border-frame bg-surface will-change-transform" data-zoom>
           <img src={img.src} alt={img.alt} class="max-h-[80vh] w-full object-contain" transition:name={`cover-${e.id}`} />
         </div>
         <figcaption class="mt-3 text-[15px] text-ink-2">{img.alt}</figcaption>
@@ -111,7 +111,7 @@ const toc = [
         {d.actions.length > 0 && (
           <section id="did">
             <h2 class="h3">직접 한 일</h2>
-            <ul class="mt-5 grid gap-3 md:grid-cols-2">{d.actions.map((a) => <li class="rounded-[20px] bg-surface p-5 text-[16px] leading-relaxed">{a}</li>)}</ul>
+            <ul class="mt-5 grid gap-3 md:grid-cols-2">{d.actions.map((a) => <li class="panel p-5 text-[16px] leading-relaxed">{a}</li>)}</ul>
           </section>
         )}
         {(d.challenges.length > 0 || d.solutions.length > 0) && (
@@ -125,7 +125,7 @@ const toc = [
             <h2 class="h3">문제-해결-결과</h2>
             <div class="mt-6 flex flex-col gap-4">
               {d.cases.map((c) => (
-                <article class="rounded-[24px] bg-surface p-7 opacity-50 transition-opacity duration-500 data-[active]:opacity-100 md:p-9" data-chapter>
+                <article class="panel p-7 opacity-50 transition-opacity duration-500 data-[active]:opacity-100 md:p-9" data-chapter>
                   <h3 class="text-[22px] font-bold tracking-[-0.02em]">{c.title}</h3>
                   <dl class="mt-5 grid gap-5 text-[16px] leading-relaxed md:grid-cols-3">
                     {c.problem && <div><dt class="label text-accent-ink">문제</dt><dd class="mt-1">{c.problem}</dd></div>}
@@ -138,7 +138,7 @@ const toc = [
           </section>
         )}
         {d.results.length > 0 && (
-          <section id="result" class="rounded-[28px] p-8 text-invert-ink md:p-12" style="background:var(--invert-bg)">
+          <section id="result" class="p-8 text-invert-ink md:p-12" style="background:var(--invert-bg)">
             <h2 class="h3">결과</h2>
             <ul class="mt-5 flex flex-col gap-3 text-[18px] leading-relaxed">{d.results.map((r) => <li>{r}</li>)}</ul>
           </section>
@@ -159,7 +159,7 @@ const toc = [
             {images.length > 0 && (
               <ul class="mt-6 grid gap-4 sm:grid-cols-2">
                 {images.map((m) => (
-                  <li><a href={mediaUrl(e.id, m.path)} class="group block overflow-hidden rounded-[20px] bg-surface" data-lightbox>
+                  <li><a href={mediaUrl(e.id, m.path)} class="group block overflow-hidden border border-line bg-surface" data-lightbox>
                     <img src={mediaUrl(e.id, m.path)} alt={m.caption ?? ''} loading="lazy" class="aspect-[4/3] w-full object-contain p-3 transition-transform duration-700 group-hover:scale-[1.03]" />
                   </a>{m.caption && <p class="mt-2 text-[14px] text-ink-2">{m.caption}</p>}</li>
                 ))}
@@ -183,10 +183,10 @@ const toc = [
           <section id="source" class="flex flex-col gap-4">
             <h2 class="h3">원본·AI 가공</h2>
             {extra.raw && (
-              <details class="rounded-[20px] bg-surface p-6"><summary class="cursor-pointer font-semibold">원본 기록 ({extra.raw.source_path})</summary><pre class="mt-4 whitespace-pre-wrap font-sans text-[15px] leading-relaxed">{extra.raw.body}</pre></details>
+              <details class="panel p-6"><summary class="cursor-pointer font-semibold">원본 기록 ({extra.raw.source_path})</summary><pre class="mt-4 whitespace-pre-wrap font-sans text-[15px] leading-relaxed">{extra.raw.body}</pre></details>
             )}
             {extra.ai && (
-              <details class="rounded-[20px] border border-dashed border-line p-6">
+              <details class="border border-dashed border-line p-6">
                 <summary class="cursor-pointer font-semibold">AI 가공 내용 · {extra.ai.generated_by} · 사용자 검토 {extra.ai.reviewed ? '완료' : '전'}</summary>
                 {extra.ai.inferred_skills.length > 0 && <ul class="mt-4 flex flex-col gap-2 text-[15px]">{extra.ai.inferred_skills.map((s) => <li><strong>{s.skill}</strong> <span class="text-ink-2">근거: {s.evidence}</span></li>)}</ul>}
                 <pre class="mt-4 whitespace-pre-wrap font-sans text-[15px] leading-relaxed">{extra.ai.body}</pre>

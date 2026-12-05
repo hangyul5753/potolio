@@ -33,8 +33,8 @@ export function initMotion() {
     gsap.utils.toArray<HTMLElement>('[data-zoom]').forEach((el) => {
       gsap.fromTo(
         el,
-        { scale: 0.88, borderRadius: 48 },
-        { scale: 1, borderRadius: 28, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'center center', scrub: 0.6 } },
+        { scale: 0.88 },
+        { scale: 1, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'center center', scrub: 0.6 } },
       );
     });
 

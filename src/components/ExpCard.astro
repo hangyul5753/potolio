@@ -1,48 +1,45 @@
 ---
-// 기록 카드. 목록·Bento 공용. 카테고리 색은 --tint-<카테고리>
+// 기록 카드 (HUD 패널). 목록·메인 공용
 import type { Exp } from '../lib/site';
 import { url, categoryName, formatPeriod, cover } from '../lib/site';
-interface Props { e: Exp; variant?: 'large' | 'wide' | 'small' | 'dark' | 'list'; showImage?: boolean }
-const { e, variant = 'small', showImage = false } = Astro.props;
+interface Props { e: Exp; variant?: 'large' | 'wide' | 'small' | 'dark' | 'list'; showImage?: boolean; index?: number }
+const { e, variant = 'small', showImage = false, index } = Astro.props;
 const d = e.data;
 const img = showImage ? cover(e) : null;
 const metric = d.metrics[0];
-const bg = variant === 'dark' ? 'var(--invert-bg)' : `var(--tint-${d.category}, var(--surface))`;
+const big = variant === 'large';
 ---
 <a
   href={url(`archive/${e.id}/`)}
-  class:list={[
-    'group tile flex flex-col justify-between gap-6 transition-transform duration-500 ease-[var(--ease)] hover:scale-[0.985]',
-    variant === 'large' ? 'p-8 md:p-10' : 'p-7',
-    variant === 'dark' && 'text-invert-ink',
-    variant === 'list' && 'min-h-[260px]',
-  ]}
-  style={`background:${bg}`}
+  class:list={['group tile flex flex-col', variant === 'list' && 'min-h-[260px]']}
   data-card
   data-category={d.category}
   data-tags={d.tags.join('|')}
 >
-  <div>
-    <p class:list={['text-[14px] font-medium', variant === 'dark' ? 'opacity-70' : 'text-ink-2']}>{d.organization ?? categoryName(d.category)}</p>
-    <h3 class:list={[variant === 'large' ? 'text-[clamp(28px,3.2vw,40px)] leading-[1.1] font-extrabold tracking-[-0.035em]' : 'h3', 'mt-2']} transition:name={`title-${e.id}`}>{d.title}</h3>
-    {variant !== 'small' && d.summary && <p class:list={['mt-3 text-[16px] leading-relaxed', variant === 'dark' ? 'opacity-80' : 'text-ink-2', 'line-clamp-3 max-w-[46ch]']}>{d.summary}</p>}
+  <div class="flex justify-between gap-3 border-b border-line px-4 py-2 text-ink-2 mono">
+    <span class="truncate">{categoryName(d.category)} · {formatPeriod(d.date)}</span>
+    {index !== undefined && <span>{String(index + 1).padStart(2, '0')}</span>}
   </div>
-  {img && (
-    <div class="overflow-hidden rounded-[16px] bg-bg">
-      <img src={img.src} alt={img.alt} loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.03]" transition:name={`cover-${e.id}`} />
+  <div class:list={['flex flex-1 flex-col justify-between gap-5', big ? 'p-6 md:p-8' : 'p-4 md:p-5']}>
+    <div>
+      {d.organization && <p class="label">{d.organization}</p>}
+      <h3 class:list={[big ? 'h2 !text-[clamp(26px,3vw,38px)]' : 'h3', 'mt-1.5']} transition:name={`title-${e.id}`}>{d.title}</h3>
+      {variant !== 'small' && d.summary && <p class="mt-3 line-clamp-3 max-w-[52ch] text-[15px] leading-relaxed text-ink-2">{d.summary}</p>}
     </div>
-  )}
-  <div class="flex items-end justify-between gap-4">
-    {metric && variant === 'large' ? (
-      <p class="flex items-end gap-4">
-        <span class="text-[clamp(72px,9vw,120px)] font-black leading-[0.8] tracking-[-0.06em] text-accent">{metric.value.split(' ')[0]}</span>
-        <span class="pb-1 text-[16px] leading-snug">{metric.label}<br />{metric.value.split(' ').slice(1).join(' ')}</span>
-      </p>
-    ) : (
-      <p class:list={['text-[14px]', variant === 'dark' ? 'opacity-70' : 'text-ink-2']}>{metric ? `${metric.label} ${metric.value}` : formatPeriod(d.date)}</p>
+    {img && (
+      <div class="overflow-hidden border border-line bg-surface">
+        <img src={img.src} alt={img.alt} loading="lazy" class="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.03]" transition:name={`cover-${e.id}`} />
+      </div>
     )}
-    <span aria-hidden="true" class="grid size-9 shrink-0 place-items-center rounded-full bg-bg/70 text-ink opacity-0 transition-opacity group-hover:opacity-100">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
-    </span>
+    {metric && (
+      big ? (
+        <p class="flex flex-wrap items-end gap-x-4 gap-y-1">
+          <span class="text-[clamp(56px,7vw,96px)] font-bold leading-[0.85] tracking-[-0.05em] text-accent">{metric.value.split(' ')[0]}</span>
+          <span class="mono pb-1 text-ink-2">{metric.label}<br />{metric.value.split(' ').slice(1).join(' ')}</span>
+        </p>
+      ) : (
+        <p class="mono text-accent-ink">{metric.label} {metric.value}</p>
+      )
+    )}
   </div>
 </a>
