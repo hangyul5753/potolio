@@ -35,7 +35,7 @@ links:
   - { label: 게임 플레이, url: "https://tovic-chai.github.io/Web_mini_game/" }
   - { label: 대회 페이지, url: "https://daker.ai/public/hackathons/monthly-hackathon-web-minigame-challenge" }
   - { label: GitHub 코드, url: "https://github.com/Tovic-Chai/Web_mini_game" }
-play: { url: "https://tovic-chai.github.io/Web_mini_game/", note: "WASD·방향키 이동, Shift 저속 이동, Q/E/C 스킬. 키보드 필요 (PC 권장)" }
+play: { url: "https://tovic-chai.github.io/Web_mini_game/", ratio: "3/2", note: "WASD·방향키 이동, Shift 저속 이동, Q/E/C 스킬. 키보드 필요 (PC 권장)" }
 notes: 아트(픽셀아트 스프라이트 60장 이상)는 팀원 담당
 source: { type: notion, ref: "Notion POTOLIO > Side project", imported_at: 2026-12-05 }
 updated: 2026-12-06
