@@ -1,5 +1,5 @@
 {
-  "data_updated": "2026-12-05",
+  "data_updated": "2026-12-06",
   "schema": "https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md",
   "rules": [
     "기록에 없는 성과·수치·역할·활동을 만들지 않음",
@@ -464,6 +464,10 @@
       ],
       "links": [
         {
+          "label": "게임 플레이",
+          "url": "https://tovic-chai.github.io/Web_mini_game/"
+        },
+        {
           "label": "대회 페이지",
           "url": "https://daker.ai/public/hackathons/monthly-hackathon-web-minigame-challenge"
         },
@@ -478,7 +482,7 @@
         "ref": "Notion POTOLIO > Side project",
         "imported_at": "2026-12-05"
       },
-      "updated": "2026-12-05",
+      "updated": "2026-12-06",
       "source_path": "content/experiences/space-bullet-survival/index.md",
       "category_name": "프로젝트",
       "period": "2026.05 ~ 06.08",

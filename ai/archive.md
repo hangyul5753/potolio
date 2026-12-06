@@ -1,6 +1,6 @@
 # 이한결 경험 아카이브
 
-> 최종 수정 2026-12-05. 원본은 `content/`, 이 파일은 `npm run data`로 자동 생성
+> 최종 수정 2026-12-06. 원본은 `content/`, 이 파일은 `npm run data`로 자동 생성
 
 ## 이용 규칙
 
@@ -441,6 +441,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
   - 리더보드 (team_뉴비 #15) (`content/experiences/space-bullet-survival/files/images/leaderboard.png`)
   - 제출 내역 (기획서 5/26, 웹 링크·시연영상 6/8) (`content/experiences/space-bullet-survival/files/images/submission.png`)
 - 링크:
+  - 게임 플레이: https://tovic-chai.github.io/Web_mini_game/
   - 대회 페이지: https://daker.ai/public/hackathons/monthly-hackathon-web-minigame-challenge
   - GitHub 코드: https://github.com/Tovic-Chai/Web_mini_game
 
