@@ -58,7 +58,7 @@ export const experienceObject = z
     links: z.array(z.object({ label: text, url: z.string().url() })).default([]),
     related: textList, // 관련 기록 id
     play: z
-      .object({ url: z.string().url(), ratio: z.string().regex(/^\d+(\.\d+)?\/\d+(\.\d+)?$/).default('16/9'), note: z.string().optional() })
+      .object({ url: z.string().url(), ratio: z.string().regex(/^\d+(\.\d+)?\/\d+(\.\d+)?$/).default('16/9'), size: z.string().regex(/^\d+x\d+$/).optional(), note: z.string().optional() })
       .optional(), // 페이지 안에서 바로 실행 (웹 게임·데모 주소)
 
     // 카테고리별 추가 정보 (해당할 때만)

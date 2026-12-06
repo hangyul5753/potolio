@@ -7,6 +7,12 @@ const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&
 export function initSite() {
   const d = document.documentElement;
 
+  // 가로 목록 이전·다음 버튼 (스크롤바 숨김 대신)
+  const row = document.querySelector<HTMLElement>('[data-row]');
+  const step = (dir: number) => row?.scrollBy({ left: dir * row.clientWidth * 0.8, behavior: 'smooth' });
+  document.querySelector('[data-row-prev]')?.addEventListener('click', () => step(-1));
+  document.querySelector('[data-row-next]')?.addEventListener('click', () => step(1));
+
   document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
     const modes = ['light', 'dark', 'blue'];
     const next = modes[(modes.indexOf(d.dataset.theme || 'light') + 1) % modes.length];
