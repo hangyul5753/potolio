@@ -40,6 +40,7 @@ const facts = [
 ].filter(([, v]) => v) as [string, string][];
 
 const toc = [
+  d.play && ['play', '바로 플레이'],
   d.motivation && ['why', '왜 했는지'],
   d.actions.length && ['did', '직접 한 일'],
   (d.challenges.length || d.solutions.length) && ['solve', '어려웠던 점과 해결'],
@@ -84,6 +85,27 @@ const toc = [
       <section class="wrap" aria-label="핵심 수치">
         <div class="grid gap-8 panel p-8 sm:grid-cols-2 md:p-12 lg:grid-cols-4">
           {d.metrics.map((m, i) => <Metric value={m.value} label={m.label} size="lg" accent={i === 0} />)}
+        </div>
+      </section>
+    )}
+
+    {d.play && (
+      <section id="play" class="wrap mt-12" aria-label="바로 플레이" data-play>
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 class="h3">바로 플레이</h2>
+            {d.play.note && <p class="mt-2 text-[15px] text-ink-2">{d.play.note}</p>}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" class="pill pill-line" data-play-full hidden>전체 화면</button>
+            <a href={d.play.url} class="pill pill-line" target="_blank" rel="noopener">새 탭에서 열기</a>
+          </div>
+        </div>
+        <div class="relative mx-auto mt-5 max-w-full overflow-hidden border border-frame bg-black" style={`aspect-ratio:${d.play.ratio};width:min(100%, calc(80vh * ${d.play.ratio}))`} data-play-box>
+          <button type="button" class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white" data-play-start data-src={d.play.url} data-title={d.title}>
+            <span class="flex h-20 w-20 items-center justify-center rounded-full border border-white/70 text-[28px]" aria-hidden="true">▶</span>
+            <span class="text-[18px] font-semibold">게임 시작</span>
+          </button>
         </div>
       </section>
     )}
@@ -208,3 +230,27 @@ const toc = [
     </nav>
   </article>
 </Base>
+
+<script>
+  // 바로 플레이: 누를 때만 불러옴 (소리·키 입력이 페이지를 미리 차지하지 않도록)
+  document.addEventListener('astro:page-load', () => {
+    const root = document.querySelector<HTMLElement>('[data-play]');
+    if (!root) return;
+    const box = root.querySelector<HTMLElement>('[data-play-box]')!;
+    const start = root.querySelector<HTMLButtonElement>('[data-play-start]')!;
+    const full = root.querySelector<HTMLButtonElement>('[data-play-full]')!;
+    start.addEventListener('click', () => {
+      const f = document.createElement('iframe');
+      f.src = start.dataset.src!;
+      f.title = `${start.dataset.title} 게임`;
+      f.className = 'absolute inset-0 h-full w-full border-0';
+      f.allow = 'fullscreen; autoplay; gamepad';
+      f.allowFullscreen = true;
+      f.addEventListener('load', () => f.focus());
+      start.replaceWith(f);
+      full.hidden = !box.requestFullscreen;
+    });
+    full.addEventListener('click', () => box.requestFullscreen?.());
+  });
+</script>
+

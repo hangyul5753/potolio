@@ -119,6 +119,11 @@ function renderEdit(rec) {
         ${t('metrics', '핵심 수치', (d.metrics ?? []).map((m) => `${m.label} | ${m.value}`).join('\n'), '“설명 | 값” 한 줄에 하나. 기록에 있는 값만')}
         ${t('links', '링크', (d.links ?? []).map((l) => `${l.label} | ${l.url}`).join('\n'), '“이름 | https://…” 한 줄에 하나')}
       </div>
+      <div class="grid3" style="margin-top:16px">
+        ${f('play_url', '바로 플레이 주소', d.play?.url, '웹 게임·데모 주소. 상세 페이지 안에서 실행')}
+        ${f('play_ratio', '화면 비율', d.play?.ratio, '예: 16/9 (비우면 16/9)')}
+        ${f('play_note', '플레이 안내', d.play?.note, '조작법 등')}
+      </div>
       <label class="f" style="margin-top:16px">관련 기록 <small>Ctrl(⌘) 누른 채 여러 개 선택</small>
         <select name="related" multiple size="4">${state.records.filter((r) => r.id !== rec.id).map((r) => `<option value="${r.id}" ${(d.related ?? []).includes(r.id) ? 'selected' : ''}>${esc(r.data.title)}</option>`).join('')}</select>
       </label>
@@ -237,6 +242,7 @@ function renderEdit(rec) {
       metrics: pairs(F.metrics).filter((p) => p[0] && p[1]).map(([label, value]) => ({ label, value })),
       links: pairs(F.links).filter((p) => p[0] && p[1]).map(([label, url]) => ({ label, url })),
       related: $$('[name=related] option:checked').map((o) => o.value),
+      ...(F.play_url.trim() ? { play: { url: F.play_url.trim(), ...(F.play_ratio.trim() ? { ratio: F.play_ratio.trim() } : {}), ...(F.play_note.trim() ? { note: F.play_note.trim() } : {}) } } : {}),
       cases: $$('#cases .case').map((c) => ({ title: $('[data-c=title]', c).value.trim(), problem: $('[data-c=problem]', c).value.trim() || undefined, solution: $('[data-c=solution]', c).value.trim() || undefined, result: $('[data-c=result]', c).value.trim() || undefined })).filter((c) => c.title),
       media: media.map((m) => ({ path: m.path, ...(m.caption ? { caption: m.caption } : {}), kind: m.kind ?? 'image', cover: !!m.cover, visibility: m.visibility ?? 'public' })),
       ...(F.loc_name.trim() ? { location: { name: F.loc_name.trim(), ...(num(F.loc_lat) != null ? { lat: num(F.loc_lat) } : {}), ...(num(F.loc_lng) != null ? { lng: num(F.loc_lng) } : {}) } } : {}),
