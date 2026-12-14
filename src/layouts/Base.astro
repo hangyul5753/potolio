@@ -17,6 +17,7 @@ const nav = [
   { href: url('category/project/'), label: '프로젝트' },
   { href: url('timeline/'), label: '타임라인' },
   { href: url('gallery/'), label: '갤러리' },
+  { href: url('3d/'), label: '3D' },
   { href: url('ai/'), label: 'AI 데이터' },
 ];
 const pages = [
@@ -25,6 +26,7 @@ const pages = [
   ...categories.map((c) => ({ href: url(`category/${c.id}/`), label: c.name })),
   { href: url('timeline/'), label: '타임라인' },
   { href: url('gallery/'), label: '사진 갤러리' },
+  { href: url('3d/'), label: '3D 보기' },
   { href: url('ai/'), label: 'AI 데이터' },
 ];
 const search = (await allExperiences()).map((e) => ({
