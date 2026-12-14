@@ -156,9 +156,13 @@ const recent = all.slice(0, config.home.recent_limit);
   <section class="py-24" aria-labelledby="cat-title">
     <div class="wrap flex items-end justify-between gap-4">
       <h2 id="cat-title" class="h2">카테고리</h2>
-      <a href={url('archive/')} class="mono hover:text-accent-ink">전체 보기 →</a>
+      <div class="flex items-center gap-2">
+        <button type="button" class="pill pill-line !min-h-9 !px-3" data-row-prev aria-label="카테고리 이전">←</button>
+        <button type="button" class="pill pill-line !min-h-9 !px-3" data-row-next aria-label="카테고리 다음">→</button>
+        <a href={url('archive/')} class="mono ml-2 hover:text-accent-ink">전체 보기 →</a>
+      </div>
     </div>
-    <div class="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[max(20px,calc((100vw-1200px)/2+40px))] px-[max(20px,calc((100vw-1200px)/2+40px))] pb-4">
+    <div data-row class="mt-8 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-[max(20px,calc((100vw-1200px)/2+40px))] px-[max(20px,calc((100vw-1200px)/2+40px))] pb-4">
       {categories.map((c) => {
         const list = all.filter((e) => e.data.category === c.id);
         return (

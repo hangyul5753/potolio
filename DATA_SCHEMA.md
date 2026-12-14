@@ -50,7 +50,7 @@ llms.txt                       자동 생성 저장소 안내
 | `media` | 관련 사진·자료 | `{path, caption, kind, cover, visibility}` 목록. `kind`: image, document, code, video, other |
 | `links` | 링크 | `{label, url}` 목록 |
 | `related` | 관련 기록 ID | 목록 |
-| `play` | 페이지 안에서 바로 실행 (웹 게임·데모) | `{url, ratio, note}`. `ratio` 화면 비율, 기본 `16/9`. `note` 조작법 등 짧은 안내 |
+| `play` | 페이지 안에서 바로 실행 (웹 게임·데모) | `{url, ratio, size, note}`. `ratio` 화면 비율, 기본 `16/9`. `size` 게임 원래 크기(예: `960x640`): 적으면 창 크기에 맞춰 축소·확대해 잘림·스크롤바 없음. `note` 조작법 등 짧은 안내 |
 | `location` | 여행 장소 (지도 표시) | `{name, lat, lng}` |
 | `book` | 책 정보 | `{author, publisher, isbn}` |
 | `course` | 수업·과제 정보 | `{semester, credits, professor}` |

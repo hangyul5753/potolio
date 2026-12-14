@@ -102,7 +102,7 @@ const toc = [
           </div>
         </div>
         <div class="relative mx-auto mt-5 max-w-full overflow-hidden border border-frame bg-black" style={`aspect-ratio:${d.play.ratio};width:min(100%, calc(80vh * ${d.play.ratio}))`} data-play-box>
-          <button type="button" class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white" data-play-start data-src={d.play.url} data-title={d.title}>
+          <button type="button" class="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white" data-play-start data-src={d.play.url} data-title={d.title} data-size={d.play.size}>
             <span class="flex h-20 w-20 items-center justify-center rounded-full border border-white/70 text-[28px]" aria-hidden="true">▶</span>
             <span class="text-[18px] font-semibold">게임 시작</span>
           </button>
@@ -246,8 +246,20 @@ const toc = [
       f.className = 'absolute inset-0 h-full w-full border-0';
       f.allow = 'fullscreen; autoplay; gamepad';
       f.allowFullscreen = true;
+      f.setAttribute('scrolling', 'no');
       f.addEventListener('load', () => f.focus());
       start.replaceWith(f);
+      // 원래 크기(size)가 있으면 그 크기로 띄운 뒤 창에 맞게 축소·확대 (잘림·스크롤바 방지)
+      const [w, h] = (start.dataset.size ?? '').split('x').map(Number);
+      if (w && h) {
+        Object.assign(f.style, { width: `${w}px`, height: `${h}px`, right: 'auto', bottom: 'auto', transformOrigin: '0 0' });
+        const fit = () => {
+          const s = Math.min(box.clientWidth / w, box.clientHeight / h);
+          f.style.transform = `translate(${(box.clientWidth - w * s) / 2}px, ${(box.clientHeight - h * s) / 2}px) scale(${s})`;
+        };
+        fit();
+        new ResizeObserver(fit).observe(box);
+      }
       full.hidden = !box.requestFullscreen;
     });
     full.addEventListener('click', () => box.requestFullscreen?.());
