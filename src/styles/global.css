@@ -406,6 +406,20 @@
 @media (min-width: 1024px) {
   [data-theme='blue'] .hud-title .display { font-size: clamp(44px, 4.6vw, 72px); }
 }
+.hud-lines path.on { stroke: var(--accent); stroke-width: 1.5; }
+/* 메인 한 화면 고정: 스크롤 없음, 3D가 화면을 채움 */
+body.is-fixed { height: 100svh; overflow: hidden; }
+.hud-fixed { height: calc(100svh - 57px); overflow: clip; }
+@media (max-width: 1023px) {
+  .hud-fixed { display: block; padding: 0; }
+  .hud-fixed .hud-title { position: absolute; z-index: 2; left: 16px; top: 16px; right: 16px; }
+  .hud-fixed .hud-title .display { font-size: clamp(30px, 8vw, 48px); }
+  .hud-fixed .hud-obj { position: absolute; inset: 0; height: auto; }
+  .hud-fixed .hud-calls, .hud-fixed .hud-core, .hud-fixed .hud-me { display: none; }
+  .hud-fixed .hud-hint { display: block; position: absolute; z-index: 2; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; }
+}
+.core-nogl-msg { display: none; }
+.core-nogl .core-nogl-msg { display: block; position: absolute; inset: auto 0 45% 0; text-align: center; color: var(--ink-2); }
 .graph-tip {
   position: absolute;
   left: 0;
