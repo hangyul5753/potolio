@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>웹프로그래밍 기말 정리</title>
+<meta name="claude:search" content="웹프로그래밍 기말고사 범위(8장 박스 모델부터 18장 자바스크립트 객체까지)를 장별로 정리한 공부 노트. CSS 박스 모델, 배경과 그러데이션, 반응형 웹과 미디어 쿼리, 플렉스박스, 그리드, 고급 선택자, 자바스크립트 기본 문법, 함수와 이벤트, 배열·Date·Math·window 객체를 코드 예시와 시험 포인트로 정리했다. 플렉스박스 정렬을 직접 눌러 보는 미니 놀이터와 자가점검 문제가 있다. HTML CSS JS 치트시트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e6efe9);--mut:light-dark(#555b66,#9fb3a8);--acc:light-dark(#00a862,#3ddc97);--mist:light-dark(#eafaf2,#0f2219);--line:light-dark(#dde4e0,#1f3a2d);--code:light-dark(#f4f6f5,#0c1d15)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font:14.5px/1.5 "JetBrains Mono",ui-monospace,monospace}
+header{background:#00a862;color:#04130b}
+.hero{max-width:1240px;margin:auto;padding:36px 20px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+h1{font:600 clamp(32px,5vw,50px)/1.05 "Space Grotesk","Noto Sans KR",sans-serif;margin:0 0 14px}
+.hero p{margin:0 0 10px;max-width:34em}
+.play{background:#04130b;color:#e6efe9;border-radius:16px;padding:16px}
+.play .row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.play button{font:14px "JetBrains Mono",monospace;min-height:40px;padding:0 10px;border-radius:8px;border:1px solid #2f5a45;background:transparent;color:#cfe9db;cursor:pointer}
+.play button[aria-pressed=true]{background:#3ddc97;color:#04130b;border-color:#3ddc97}
+.play button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#stage{display:flex;gap:8px;height:150px;border:1px dashed #3ddc97;border-radius:10px;padding:8px;transition:all .3s}
+#stage div{width:54px;border-radius:8px;background:#3ddc97;color:#04130b;display:grid;place-items:center;font-weight:700}
+#stage div:nth-child(2){height:60%}#stage div:nth-child(3){height:80%}
+#css{margin:10px 0 0;color:#9fe8c4}
+.lab{font-size:13px;color:#9fb3a8;margin:4px 0}
+@media(prefers-reduced-motion:reduce){#stage{transition:none}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:auto;padding:8px 16px;white-space:nowrap}
+nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--mist);outline:none}
+@media(max-width:900px){nav{position:static}.hero{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1240px;margin:auto;padding:8px 20px 60px}
+section{padding:36px 0 14px;border-bottom:1px solid var(--line)}
+h2{font:600 clamp(26px,3.4vw,36px)/1.15 "Space Grotesk","Noto Sans KR",sans-serif;margin:0 0 6px}
+h2 small{display:block;font:400 15px/1.4 "Noto Sans KR",sans-serif;color:var(--mut);margin-top:6px}
+h3{font-size:18px;margin:24px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 36px}
+pre{background:var(--code);border-radius:10px;padding:12px 14px;margin:8px 0}
+pre code{overflow-wrap:normal}
+.exam{border-left:4px solid var(--acc);background:var(--mist);padding:12px 18px;margin:18px 0;border-radius:0 12px 12px 0}
+.exam b{color:var(--acc)}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+td:first-child code{white-space:nowrap}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.note{color:var(--mut);font-size:14px}
+mark{background:light-dark(#fff1a8,#4a3d00);color:inherit;padding:0 3px;border-radius:3px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="hero">
+<div>
+<h1>웹프로그래밍 기말 정리</h1>
+<p>8장 박스 모델부터 18장 자바스크립트 객체까지, 속성표와 코드 예시, 시험 포인트로 묶었습니다.</p>
+<p>오른쪽 상자에서 플렉스박스 정렬을 직접 바꿔 보세요. 시험에 가장 자주 나오는 부분입니다.</p>
+</div>
+<div class="play">
+<p class="lab">justify-content (주축)</p>
+<div class="row" id="jc"></div>
+<p class="lab">align-items (교차축)</p>
+<div class="row" id="ai"></div>
+<p class="lab">flex-direction</p>
+<div class="row" id="fd"></div>
+<div id="stage"><div>1</div><div>2</div><div>3</div></div>
+<pre id="css"></pre>
+</div>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#c08">8 박스 모델</a><a href="#c09">9 배경</a><a href="#c10">10 반응형</a><a href="#c11">11 플렉스</a><a href="#c12">12 그리드</a><a href="#c13">13 선택자</a><a href="#c15">15 JS 시작</a><a href="#c16">16 기본 문법</a><a href="#c17">17 함수·이벤트</a><a href="#c18">18 객체</a><a href="#quiz">자가점검</a>
+</div></nav>
+
+<main>
+
+<section id="c08">
+<h2>8장 CSS 박스 모델<small>블록·인라인, 박스 모델, 테두리, 마진·패딩, display, float, position</small></h2>
+<div class="grid">
+<div>
+<h3>블록 vs 인라인</h3>
+<ul>
+<li>블록 레벨: 혼자 한 줄 차지, 너비 100% (<code>div, p, h1</code>)</li>
+<li>인라인 레벨: 콘텐츠만큼만 차지 (<code>img, strong, span</code>)</li>
+</ul>
+<h3>박스 모델</h3>
+<ul>
+<li>안쪽부터 <b>콘텐츠 → padding → border → margin</b></li>
+<li><code>width/height</code>는 기본적으로 콘텐츠 영역 크기</li>
+<li><code>box-sizing: content-box</code>(기본, 패딩·테두리 별도) / <code>border-box</code>(패딩·테두리까지 포함한 너비)</li>
+<li><code>box-shadow: 수평 수직 [흐림 번짐 색 inset]</code>, 수평·수직 거리만 필수</li>
+<li>개발자 도구(F12) → Computed 탭에서 박스 모델 확인</li>
+</ul>
+<h3>값 지정 방향</h3>
+<ul>
+<li>4개 값: <b>top → right → bottom → left</b> (시계 방향)</li>
+<li>2개: 위아래 / 좌우, 3개: 위 / 좌우 / 아래</li>
+<li>예: <code>border-width: thick thin thin</code> → 위 thick, 좌우 thin, 아래 thin</li>
+</ul>
+</div>
+<div>
+<h3>테두리</h3>
+<ul>
+<li><code>border-style</code> 기본값 none이라 스타일부터 지정해야 보임 (solid, dotted, dashed, double 등)</li>
+<li><code>border-width</code>: thin &lt; medium &lt; thick 또는 px</li>
+<li><code>border: 3px dotted blue</code> 축약, 순서 무관</li>
+<li><code>border-radius</code>: 꼭짓점을 반지름 r인 원으로 둥글게. 꼭짓점별 <code>border-top-left-radius</code> 등</li>
+</ul>
+<h3>마진·패딩</h3>
+<ul>
+<li>가운데 정렬: 너비를 정하고 <code>margin: 0 auto</code></li>
+<li><mark>마진 중첩</mark>: 세로로 놓인 요소의 위·아래 마진은 더해지지 않고 <b>큰 값 하나</b>로 겹침 (가로는 해당 없음). 30px씩 주면 간격 30px</li>
+<li>padding: 콘텐츠와 테두리 사이, 지정 방법은 margin과 같음</li>
+<li>표 테두리 한 줄로: <code>border-collapse: collapse</code></li>
+</ul>
+</div>
+</div>
+<h3>배치 속성</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>속성</th><th>값</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><code>display</code></td><td>block, inline, inline-block, none</td><td>inline-block은 한 줄에 놓이면서 너비·높이·마진 지정 가능. none은 화면에서 감춤</td></tr>
+<tr><td><code>float</code></td><td>left, right, none</td><td>요소를 왼쪽·오른쪽에 띄우고 나머지 내용이 그 주위를 흐름</td></tr>
+<tr><td><code>clear</code></td><td>left, right, both</td><td>float 효과를 끊음 (both를 주로 씀)</td></tr>
+<tr><td><code>position</code></td><td>static</td><td>기본값, 문서 흐름대로</td></tr>
+<tr><td></td><td>relative</td><td>원래 자리 기준으로 이동</td></tr>
+<tr><td></td><td>absolute</td><td>position이 지정된 가장 가까운 부모 기준</td></tr>
+<tr><td></td><td>fixed</td><td>브라우저 창 기준, 스크롤해도 고정</td></tr>
+<tr><td></td><td>sticky</td><td>스크롤하다 지정 위치에서 고정</td></tr>
+</tbody></table></div>
+<p class="note">좌표는 <code>left, right, top, bottom</code>으로 지정. 값 목록 일부는 슬라이드에서 그림 표라 교재 기준으로 보충했습니다.</p>
+<div class="exam"><b>시험 포인트</b> 박스 모델 순서, 4방향 값 순서(top-right-bottom-left), 마진 중첩, box-sizing 차이, <mark>absolute를 부모 기준으로 쓰려면 부모에 <code>position: relative</code></mark>, float 해제는 clear.</div>
+</section>
+
+<section id="c09">
+<h2>9장 배경과 그러데이션<small>배경색, 배경 이미지, 선형·원형 그러데이션</small></h2>
+<div class="grid">
+<div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>속성</th><th>값</th></tr></thead>
+<tbody>
+<tr><td><code>background-color</code></td><td>16진수, rgb, rgba, 색 이름. <b>상속되지 않음</b></td></tr>
+<tr><td><code>background-clip</code></td><td>border-box(기본), padding-box, content-box: 배경 적용 범위</td></tr>
+<tr><td><code>background-image</code></td><td><code>url('images/bg1.jpg')</code></td></tr>
+<tr><td><code>background-repeat</code></td><td>repeat(기본), repeat-x, repeat-y, no-repeat</td></tr>
+<tr><td><code>background-position</code></td><td>% (<code>30% 60%</code>), 길이 (<code>30px 20px</code>), 키워드 (<code>center bottom</code>)</td></tr>
+<tr><td><code>background-origin</code></td><td>배경 이미지 배치 기준(시작 위치): border-box, padding-box(기본), content-box</td></tr>
+<tr><td><code>background-attachment</code></td><td>scroll(기본), fixed(배경 고정)</td></tr>
+<tr><td><code>background-size</code></td><td>auto, contain(전체가 보이게), cover(영역을 가득 채움, 잘릴 수 있음), 크기값</td></tr>
+</tbody></table></div>
+<p class="note"><code>background</code> 축약형은 값의 종류가 달라 순서 무관.</p>
+</div>
+<div>
+<h3>선형 그러데이션</h3>
+<pre><code>background: blue; /* 미지원 브라우저용 */
+background: linear-gradient(to right bottom, blue, white);
+background: linear-gradient(45deg, #f00, #ff0);
+background: linear-gradient(to right, red 10%, yellow 50%, green 90%);</code></pre>
+<ul>
+<li>방향: <code>to</code> + 끝 지점, 또는 각도(deg)</li>
+<li>색상 중지점: 색이 바뀌는 위치(%)를 함께 지정 가능</li>
+</ul>
+<h3>원형 그러데이션</h3>
+<pre><code>background: radial-gradient(circle at 20% 30%, white, blue);</code></pre>
+<ul>
+<li>모양 circle / ellipse(<b>기본</b>), 위치는 <code>at</code> 뒤에 키워드나 %</li>
+<li>반복 패턴: <code>repeating-linear-gradient</code>, <code>repeating-radial-gradient</code></li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> cover vs contain, attachment: fixed, 그러데이션의 to 키워드와 각도, 원형 기본 모양은 ellipse.</div>
+</section>
+
+<section id="c10">
+<h2>10장 반응형 웹과 미디어 쿼리<small>뷰포트, em·rem, 반응형 이미지, object-fit, 미디어 쿼리</small></h2>
+<div class="grid">
+<div>
+<h3>뷰포트</h3>
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></pre>
+<p>뷰포트 너비를 기기 화면 너비에 맞추고 초기 배율 1.</p>
+<h3>em vs rem</h3>
+<ul>
+<li><b>em</b>: <b>부모</b> 글자 크기 기준. 부모가 1.5em이면 16×1.5 = 24px</li>
+<li><b>rem</b>: <b>루트(html)</b> 글자 크기 기준</li>
+</ul>
+<h3>반응형 이미지</h3>
+<ul>
+<li><code>width:100%</code>는 원본보다 커져 화질 저하 가능</li>
+<li><code>max-width:100%; height:auto</code>는 원본 크기까지만 커짐</li>
+</ul>
+<div class="scroll"><table class="stack">
+<thead><tr><th>object-fit</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td>fill</td><td>비율 무시하고 꽉 채움 (기본)</td></tr>
+<tr><td>contain</td><td>비율 유지, 전체가 보이게 (빈 곳 생길 수 있음)</td></tr>
+<tr><td>cover</td><td>비율 유지, 영역을 다 채움 (잘릴 수 있음)</td></tr>
+<tr><td>none</td><td>원래 크기</td></tr>
+<tr><td>scale-down</td><td>none과 contain 중 더 작은 쪽</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>미디어 쿼리</h3>
+<pre><code>@media screen and (min-width: 768px) and (max-width: 1439px) {
+  /* 태블릿용 CSS */
+}
+@media screen and (min-width: 1440px) { ... }</code></pre>
+<ul>
+<li>미디어 유형: all, screen, print 등</li>
+<li>조건: width/height(뷰포트), orientation: portrait | landscape</li>
+<li>중단점 예: 스마트폰은 기본 CSS, 태블릿 768px 이상, 데스크톱 1024px 이상</li>
+<li><b>모바일 퍼스트</b>: 모바일 레이아웃을 기본으로 쓰고 min-width로 넓은 화면 추가</li>
+</ul>
+<h3>적용 방법 4가지</h3>
+<ul>
+<li>외부 파일: <code>&lt;link rel="stylesheet" media="print" href="css/print.css"&gt;</code></li>
+<li>외부 파일: <code>@import url("css/tablet.css") only screen and (min-width:321px) and (max-width:768px);</code></li>
+<li>문서 안: <code>&lt;style media="screen and (max-width:320px)"&gt;</code></li>
+<li>문서 안: <code>@media</code> 문</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> em과 rem 계산, max-width:100% 이유, object-fit 값 구분, 미디어 쿼리 문법(and, 괄호), 모바일 퍼스트.</div>
+</section>
+
+<section id="c11">
+<h2>11장 플렉스박스 레이아웃<small>1차원 배치: 주축과 교차축</small></h2>
+<div class="grid">
+<div>
+<h3>컨테이너 속성</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>속성</th><th>값·뜻</th></tr></thead>
+<tbody>
+<tr><td><code>display:flex</code></td><td>부모를 플렉스 컨테이너로</td></tr>
+<tr><td><code>flex-direction</code></td><td>row(기본), row-reverse, column, column-reverse. 주축 결정</td></tr>
+<tr><td><code>flex-wrap</code></td><td>nowrap(기본), wrap, wrap-reverse</td></tr>
+<tr><td><code>flex-flow</code></td><td>방향+줄바꿈 한꺼번에, 기본 <code>row nowrap</code></td></tr>
+<tr><td><code>justify-content</code></td><td><b>주축</b> 정렬: flex-start(기본), flex-end, center, space-between, space-around, space-evenly</td></tr>
+<tr><td><code>align-items</code></td><td><b>교차축</b> 정렬: stretch(기본), flex-start, flex-end, center, baseline</td></tr>
+<tr><td><code>align-content</code></td><td>여러 줄일 때 교차축 정렬</td></tr>
+<tr><td><code>gap</code></td><td>항목 사이 간격. 인접 항목 사이에만 생김(margin과 차이)</td></tr>
+</tbody></table></div>
+<ul>
+<li>space-between: 양 끝 붙이고 나머지 같은 간격</li>
+<li>space-around: 각 항목 양쪽 여백 같음 (가장자리는 절반)</li>
+<li>space-evenly: 모든 여백 동일</li>
+<li>항목 하나만 따로: <code>align-self</code> (기본 auto = 부모의 align-items)</li>
+<li>justify-content + margin: <code>#box1{margin-right:auto}</code>로 하나만 반대쪽에</li>
+</ul>
+</div>
+<div>
+<h3>화면 정중앙 배치 (가장 많이 씀)</h3>
+<pre><code>body {
+  display: flex;
+  justify-content: center; /* 주축 */
+  align-items: center;     /* 교차축 */
+  min-height: 100vh;
+}</code></pre>
+<h3>항목 크기: basis · grow · shrink</h3>
+<ul>
+<li><code>flex-basis</code>: 기본 크기 (auto면 width, 없으면 내용 크기)</li>
+<li><code>flex-grow</code>: 남는 공간 나누는 비율, 기본 0</li>
+<li><code>flex-shrink</code>: 부족할 때 줄어드는 비율, 기본 1</li>
+</ul>
+<div class="exam"><b>계산 예 (grow)</b> 컨테이너 800px, gap 10px, basis 150px × 4, grow 1·1·0·2<br>남는 공간 = 800 − 600 − 30 = 170 → 1/4씩 42.5<br>box1·2 = 192.5px, box3 = 150px, box4 = 150 + 85 = 235px</div>
+<div class="exam"><b>계산 예 (shrink)</b> basis 300px × 4, shrink 1·0·1·2<br>필요 1,230 − 800 = 430 부족 → 1/4씩 107.5<br>box1·3 = 192.5px, box2 = 300px, box4 = 300 − 215 = 85px</div>
+</div>
+</div>
+<h3>flex 축약형</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>쓰는 법</th><th>grow</th><th>shrink</th><th>basis</th></tr></thead>
+<tbody>
+<tr><td><code>flex: 1</code></td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td><code>flex: 3</code></td><td>3</td><td>1</td><td>0</td></tr>
+<tr><td><code>flex: 1 300px</code></td><td>1</td><td>1</td><td>300px</td></tr>
+<tr><td><code>flex: 0 1 auto</code></td><td>0</td><td>1</td><td>auto</td></tr>
+<tr><td><code>flex: none</code></td><td>0</td><td>0</td><td>auto</td></tr>
+<tr><td><code>flex: auto</code></td><td>1</td><td>1</td><td>auto</td></tr>
+</tbody></table></div>
+<p class="note">두 번째 값에 단위가 있으면 basis, 없으면 shrink.</p>
+<div class="exam"><b>시험 포인트</b> 주축/교차축과 어떤 속성이 어느 축인지, justify-content 값 6개 구분, grow·shrink 너비 계산, flex 축약형 해석, 화면 중앙 배치 코드.</div>
+</section>
+
+<section id="c12">
+<h2>12장 CSS 그리드 레이아웃<small>2차원 배치: 행과 열</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>플렉스박스는 1차원, 그리드는 2차원</li>
+<li><code>grid-template-columns: 100px 200px 300px</code> 열 개수와 너비</li>
+<li><code>grid-template-rows</code> 행, <code>grid-auto-rows</code> 동적으로 추가되는 행 높이 (더 많이 씀)</li>
+<li><code>fr</code>: 비율 단위. <code>2fr 1fr 2fr</code></li>
+<li><code>repeat(3, 1fr)</code>, <code>minmax(100px, auto)</code></li>
+<li><b>auto-fit</b>: 남는 공간 없이 꽉 채움 / <b>auto-fill</b>: 최소 너비만큼 칸을 만들고 남는 공간은 그대로</li>
+<li><code>gap: 20px 30px</code> → 행 간격 20, 열 간격 30 (값 1개면 둘 다)</li>
+</ul>
+<pre><code>grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));</code></pre>
+</div>
+<div>
+<h3>그리드 라인으로 배치</h3>
+<pre><code>.box1 { grid-column: 1 / -1; }  /* 1번 선부터 마지막 선까지 */
+.box2 { grid-row: 2 / 4; }
+.box3 { grid-column-start: 2; grid-column-end: 4; }</code></pre>
+<p>열 3개면 세로 라인은 1~4번, <code>-1</code>은 마지막 라인.</p>
+<h3>템플릿 영역으로 배치</h3>
+<pre><code>.box1 { grid-area: box1; } ...
+.container {
+  grid-template-areas:
+    "box1 box1 box1"
+    "box2 box3 box3"
+    "box2 box4 box5";
+}</code></pre>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> fr·repeat·minmax 읽기, auto-fit vs auto-fill, gap 값 순서(행 → 열), 라인 번호로 항목이 차지하는 칸 계산, grid-template-areas 그림 그리기.</div>
+</section>
+
+<section id="c13">
+<h2>13장 CSS 고급 선택자<small>연결 선택자, 속성 선택자, 가상 클래스·가상 요소, CSS 함수</small></h2>
+<div class="grid">
+<div>
+<h3>연결 선택자</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>형태</th><th>이름</th><th>대상</th></tr></thead>
+<tbody>
+<tr><td><code>section p</code></td><td>하위</td><td>안의 <b>모든</b> 자손 p</td></tr>
+<tr><td><code>section &gt; p</code></td><td>자식</td><td>바로 아래 자식 p만</td></tr>
+<tr><td><code>h1 + p</code></td><td>인접 형제</td><td>h1 바로 다음 <b>첫 번째</b> p 하나</td></tr>
+<tr><td><code>h1 ~ p</code></td><td>형제</td><td>h1 뒤의 <b>모든</b> 형제 p</td></tr>
+</tbody></table></div>
+<h3>속성 선택자</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>형태</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><code>[href]</code></td><td>속성이 있으면</td></tr>
+<tr><td><code>[target=_blank]</code></td><td>값이 정확히 일치</td></tr>
+<tr><td><code>[class~=button]</code></td><td>공백으로 구분된 값 중 하나가 일치</td></tr>
+<tr><td><code>[lang|=en]</code></td><td>en 또는 en-으로 시작하는 하이픈 단어</td></tr>
+<tr><td><code>[href^=https]</code></td><td>~로 시작</td></tr>
+<tr><td><code>[href$=pdf]</code></td><td>~로 끝남</td></tr>
+<tr><td><code>[href*=w3]</code></td><td>일부 포함</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>가상 클래스</h3>
+<ul>
+<li>사용자 동작: <code>:link → :visited → :hover → :active</code> <mark>순서 중요</mark>, <code>:focus</code></li>
+<li>상태: <code>:target, :enabled, :disabled, :checked</code><br>예: <code>input:checked + label { color:red }</code></li>
+<li>구조: <code>:first-child, :last-child, :only-child</code></li>
+<li><code>:nth-child(2n+1)</code>, odd/even, <code>n+4</code>(4번째부터 끝), <code>-n+4</code>(처음~4번째). n은 0부터</li>
+<li><code>:nth-of-type(1)</code>: 같은 태그끼리 순서 셈</li>
+<li><code>:not(...)</code> 제외, <code>A:has(B)</code> B를 가진 A</li>
+</ul>
+<pre><code>nav:has(a:hover) a:not(:hover) { opacity: .3; }</code></pre>
+<h3>가상 요소 (콜론 2개)</h3>
+<ul>
+<li><code>::first-line, ::first-letter</code></li>
+<li><code>::before, ::after</code>: <b>content 속성 필수</b> (내용 없으면 <code>content:" "</code>)</li>
+</ul>
+</div>
+</div>
+<h3>CSS 변수와 함수</h3>
+<div class="grid">
+<pre><code>:root { --main-bg-color: #222; }
+body { background-color: var(--main-bg-color); }</code></pre>
+<pre><code>width: calc(100% - 80px);   /* +, - 앞뒤 공백 필수 */
+width: min(100%, 700px);
+font-size: max(3vw, 2em);
+font-size: clamp(1rem, 2vw, 2rem); /* 최소, 적정, 최대 */</code></pre>
+</div>
+<p><code>filter</code>: blur(), brightness(), contrast(), drop-shadow(), grayscale(), invert(), sepia(), opacity(), hue-rotate(), saturate()</p>
+<div class="exam"><b>시험 포인트</b> <code>+</code>와 <code>~</code> 차이, 자식(&gt;)과 하위(공백) 차이, 속성 선택자 기호(^ $ * ~ |), nth-child 식 해석, 링크 가상 클래스 순서, ::before/::after의 content.</div>
+</section>
+
+<section id="c15">
+<h2>15장 자바스크립트와 첫 만남<small>쓰임, 스크립트 위치, 입출력, 스타일 가이드</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>할 수 있는 일: 웹 요소 제어, 웹 애플리케이션, 라이브러리·프레임워크(jQuery, React, Vue, d3.js), 서버(node.js)</li>
+<li>문서 안 <code>&lt;script&gt;</code> (주로 <code>&lt;/body&gt;</code> 앞) 또는 외부 파일 <code>&lt;script src="js/a.js"&gt;&lt;/script&gt;</code></li>
+<li>브라우저 해석 순서: DOCTYPE 인식 → HTML 구조 분석 → CSS 분석 → script를 만나면 JS 해석기로 → 화면 표시 → 사용자 동작에 JS 실행</li>
+<li>식: 값을 만들어 내는 것 / 문: 세미콜론으로 끝나는 명령</li>
+</ul>
+</div>
+<div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>입출력</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><code>alert("...")</code></td><td>확인 버튼만 있는 알림 창</td></tr>
+<tr><td><code>confirm("...")</code></td><td>확인 true / 취소 false</td></tr>
+<tr><td><code>prompt("...", "기본값")</code></td><td>입력값(문자열), 취소하면 null</td></tr>
+<tr><td><code>document.write()</code></td><td>문서에 출력, HTML 태그 사용 가능</td></tr>
+<tr><td><code>console.log()</code></td><td>콘솔(Ctrl+Shift+J) 출력, 태그는 해석 안 됨</td></tr>
+</tbody></table></div>
+<p>스타일 규칙: 들여쓰기(공백 2칸), 세미콜론, 공백, 주석(<code>//</code>, <code>/* */</code>, 중첩 불가), 식별자는 영문자·_·$로 시작, 예약어 불가.</p>
+</div>
+</div>
+</section>
+
+<section id="c16">
+<h2>16장 자바스크립트 기본 문법<small>변수, 자료형, 형 변환, 연산자, 조건문, 반복문</small></h2>
+<div class="grid">
+<div>
+<h3>변수와 자료형</h3>
+<ul>
+<li><code>let</code> 변수, <code>const</code> 상수(재할당 불가)</li>
+<li>이름: 영문자·_·$로 시작, 숫자 시작·공백·기호 불가 (<code>25now</code> ✗), 대소문자 구분</li>
+<li>자료형: number, string, boolean, undefined(선언만 하고 값 없음), null(유효하지 않은 값), 배열, 객체</li>
+<li>템플릿 리터럴: <code>`${name}님, ${classRoom}호`</code> (백틱)</li>
+<li>실수 계산은 정밀하지 않음 (0.1 + 0.2)</li>
+</ul>
+<h3>형 변환</h3>
+<ul>
+<li>자동: <code>'20' + 10 = '2010'</code>(문자열 연결), <code>'5' * 10 = 50</code>(숫자로)</li>
+</ul>
+<div class="scroll"><table class="stack">
+<thead><tr><th>식</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td><code>Number('123ABC')</code></td><td>NaN</td></tr>
+<tr><td><code>parseInt('123.45')</code></td><td>123</td></tr>
+<tr><td><code>parseInt('123ABC')</code></td><td>123</td></tr>
+<tr><td><code>parseFloat('123.45')</code></td><td>123.45</td></tr>
+<tr><td><code>Boolean(0)</code>, <code>Boolean('')</code></td><td>false</td></tr>
+<tr><td><code>Boolean('ABC')</code>, <code>Boolean(1)</code></td><td>true</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>연산자</h3>
+<ul>
+<li><code>15 / 2</code> → 7.5, <code>15 % 2</code> → 1 <span class="note">(슬라이드에는 15/2가 7로 적혀 있지만 JS에서는 7.5)</span></li>
+<li><code>3 == "3"</code> true (형 변환 후 비교), <code>3 === "3"</code> false (형까지 비교)</li>
+<li>문자열 비교는 앞 글자부터 ASCII 값</li>
+<li>논리: <code>&&</code> 하나라도 false면 false, <code>||</code> 하나라도 true면 true, <code>!</code> 뒤집기</li>
+<li>삼항: <code>조건 ? 참일때 : 거짓일때</code></li>
+</ul>
+<h3>조건문</h3>
+<pre><code>let a = prompt('숫자를 입력하세요.');
+if (a !== null) {
+  (parseInt(a) % 3 === 0) ? alert('3의 배수') : alert('아님');
+} else alert('입력이 취소됐습니다.');</code></pre>
+<p>switch: case 값과 일치해야 하고 <code>break</code>로 빠져나옴, 일치 없으면 <code>default</code>.</p>
+</div>
+</div>
+<h3>반복문</h3>
+<div class="grid">
+<div>
+<ul>
+<li><code>for(초깃값; 조건; 증가식)</code>: 초깃값 → 조건 → 명령 → 증가식 → 조건 …</li>
+<li>중첩 for: 안쪽을 다 돈 뒤 바깥 한 번 (구구단)</li>
+<li><code>while</code>: 조건이 false면 한 번도 실행 안 될 수 있음</li>
+<li><code>do…while</code>: <b>최소 한 번</b> 실행 (stars=0이면 while은 0개, do…while은 별 1개)</li>
+<li><code>break</code> 반복 탈출, <code>continue</code> 이번 회차만 건너뜀</li>
+</ul>
+</div>
+<pre><code>let sum = 0;
+for (let i = 1; i &lt;= 10; i++) {
+  if (i % 2 === 1) continue; // 홀수 건너뜀
+  sum += i;                  // 짝수 합 30
+}</code></pre>
+</div>
+<div class="exam"><b>시험 포인트</b> == vs ===, 형 변환 결과(특히 '20'+10), parseInt vs Number, prompt 취소 시 null, while vs do…while, break vs continue, 점수 등급 if-else if 작성, 반복문 출력 결과 추적.</div>
+</section>
+
+<section id="c17">
+<h2>17장 함수와 이벤트<small>함수 선언·호출, 스코프, var·let·const, 매개변수, 이벤트 처리기</small></h2>
+<div class="grid">
+<div>
+<pre><code>function addNumber(num1, num2) {  // 매개변수
+  let sum = num1 + num2;
+  return sum;
+}
+let result = addNumber(2, 3);      // 인수 → 5</code></pre>
+<ul>
+<li>매개변수 기본값(ES6): <code>function multiple(a, b = 5, c = 10)</code><br><code>multiple(30)</code> → 30×5+10 = 160</li>
+<li>스코프: 변수가 적용되는 범위. 지역 변수 / 전역 변수</li>
+<li>함수 안에서 <code>var</code> 없이 대입하면 전역 변수가 됨</li>
+</ul>
+</div>
+<div class="scroll"><table class="stack">
+<thead><tr><th></th><th>var</th><th>let</th><th>const</th></tr></thead>
+<tbody>
+<tr><td>스코프</td><td>함수</td><td>블록 { }</td><td>블록 { }</td></tr>
+<tr><td>재선언</td><td>가능</td><td>불가</td><td>불가</td></tr>
+<tr><td>재할당</td><td>가능</td><td>가능</td><td>불가</td></tr>
+<tr><td>호이스팅</td><td>있음 (undefined)</td><td colspan="2">사용 전 접근 시 오류</td></tr>
+</tbody></table></div>
+</div>
+<ul>
+<li>호이스팅: 뒤에서 선언한 var 변수·함수를 앞에서 선언한 것처럼 끌어올림. 값은 끌어올리지 않아 <code>undefined</code></li>
+<li>권장: 전역 변수 최소화, for 카운터는 let, var보다 let</li>
+<li>이벤트: 브라우저·사용자 동작(click 등). 이벤트 처리기(핸들러)를 태그에 직접 연결:</li>
+</ul>
+<pre><code>&lt;a href="#" onclick="changeBg('green')"&gt;Green&lt;/a&gt;
+function changeBg(color) {
+  document.querySelector('#result').style.backgroundColor = color;
+}</code></pre>
+<div class="exam"><b>시험 포인트</b> var/let/const 비교표, 호이스팅 결과(undefined), 블록 밖 let 접근 시 ReferenceError, 기본값 매개변수 계산, onclick 연결.</div>
+</section>
+
+<section id="c18">
+<h2>18장 자바스크립트와 객체<small>객체·인스턴스, Array·Date·Math, window 객체</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>객체 종류: 문서 객체(DOM), 브라우저 객체, 내장 객체, 사용자 정의 객체</li>
+<li>인스턴스: <code>let now = new Date();</code></li>
+<li>프로퍼티(속성) / 메서드(동작), <code>인스턴스.이름</code>으로 접근</li>
+<li>Math는 인스턴스 없이 사용: <code>Math.random(), Math.round(), Math.floor(), Math.ceil(), Math.max(), Math.PI</code></li>
+<li>Date 입력: <code>"2024-02-25"</code>, <code>"2024-02-25T18:00:00"</code>, <code>"02/25/2024"</code>. 메서드는 get…/set…/to…String 계열, <code>getMonth()</code>는 0부터</li>
+</ul>
+<h3>window 객체</h3>
+<ul>
+<li><code>window.</code>는 생략 가능</li>
+<li><code>window.open("notice.html", "pop", "width=500, height=400, left=100, top=200")</code>: 경로, 창 이름, 옵션</li>
+<li>팝업 차단되면 <code>open()</code>이 <code>null</code> 반환 → 확인 후 알림</li>
+<li><code>window.close()</code></li>
+</ul>
+</div>
+<div>
+<h3>Array 메서드</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>메서드</th><th>하는 일</th><th>반환 / 원본</th></tr></thead>
+<tbody>
+<tr><td><code>length</code></td><td>요소 개수</td><td>프로퍼티</td></tr>
+<tr><td><code>concat()</code></td><td>배열 합치기</td><td>새 배열 / 원본 그대로</td></tr>
+<tr><td><code>join('/')</code></td><td>요소를 문자열로 (기본 쉼표)</td><td>문자열</td></tr>
+<tr><td><code>push()</code></td><td>끝에 추가</td><td>새 길이 / 원본 변경</td></tr>
+<tr><td><code>unshift()</code></td><td>앞에 추가</td><td>새 길이 / 원본 변경</td></tr>
+<tr><td><code>pop()</code></td><td>끝에서 꺼냄</td><td>꺼낸 요소 / 원본 변경</td></tr>
+<tr><td><code>shift()</code></td><td>앞에서 꺼냄</td><td>꺼낸 요소 / 원본 변경</td></tr>
+<tr><td><code>splice()</code></td><td>중간 삭제·추가</td><td>삭제된 배열 / <mark>원본 변경</mark></td></tr>
+<tr><td><code>slice()</code></td><td>일부 추출</td><td>새 배열 / <mark>원본 그대로</mark></td></tr>
+</tbody></table></div>
+<pre><code>let s = ['html','css','javascript','jquery','react','nodejs'];
+let js = s.splice(2);      // js=['javascript',...,'nodejs'], s=['html','css']
+js.splice(1, 1);           // 'jquery' 삭제
+js.splice(1, 0, 'typescript'); // 1번 자리에 삽입, 반환 []
+["red","green","blue","white","black"].slice(2, 4); // ['blue','white']</code></pre>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> push/pop/shift/unshift가 반환하는 것, splice 인수 1·2·3개일 때 동작, slice의 끝 인덱스는 포함 안 됨, splice는 원본을 바꾸고 slice는 안 바꿈, Math는 new 없이, window.open 인수 3개.</div>
+</section>
+
+<section id="quiz">
+<h2>자가점검 12문항<small>풀고 나서 펼쳐 확인하세요.</small></h2>
+<div id="qs"></div>
+</section>
+</main>
+
+<script>
+{
+const Q=[
+["div 두 개에 각각 margin: 30px을 주고 세로로 쌓으면 두 박스 사이 간격은?","30px. 세로 마진은 더해지지 않고 큰 값 하나로 겹친다(마진 중첩)."],
+["position: absolute인 요소를 특정 부모 안에서 배치하려면 부모에 무엇을 줘야 하나?","position: relative"],
+["부모 font-size가 20px일 때 자식에 1.5em과 1.5rem(html은 16px)을 주면 각각 몇 px?","em = 30px, rem = 24px"],
+["컨테이너 600px, gap 0, 항목 3개 flex-basis 100px, flex-grow 1·1·2이면 각 너비는?","남는 300px을 1:1:2로 → 175px, 175px, 250px"],
+["flex: 1 200px 을 풀어 쓰면?","flex-grow: 1, flex-shrink: 1, flex-basis: 200px"],
+["grid-template-columns: repeat(auto-fill, minmax(100px,1fr))와 auto-fit의 차이는?","auto-fill은 빈 칸을 남겨 두고, auto-fit은 빈 칸을 없애 항목을 늘려 꽉 채운다."],
+["h1 + p 와 h1 ~ p 의 차이는?","+ 는 바로 다음 형제 p 하나, ~ 는 뒤에 오는 모든 형제 p"],
+["li:nth-child(-n+3) 이 선택하는 것은?","처음부터 3번째 li까지"],
+["'20' + 10 과 '20' * 10 의 결과는?","'2010'(문자열), 200(숫자)"],
+["let stars = 0일 때 while(stars>0)과 do…while(stars>0)로 별을 찍으면?","while은 0개, do…while은 1개"],
+["함수 안에서 console.log(y); var y = 20; 을 실행하면 출력은?","undefined (호이스팅으로 선언만 끌어올려짐). let이면 ReferenceError"],
+["let a=[1,2,3]; let r=a.push(4,5); 이후 r과 a는?","r = 5(새 길이), a = [1,2,3,4,5]"]
+];
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.getElementById('qs').innerHTML=Q.map((q,i)=>`<details><summary>${i+1}. ${esc(q[0])}</summary>${esc(q[1])}</details>`).join('');
+
+const st={jc:'flex-start',ai:'stretch',fd:'row'};
+const opts={jc:['flex-start','center','flex-end','space-between','space-around','space-evenly'],ai:['stretch','flex-start','center','flex-end'],fd:['row','row-reverse','column']};
+const names={jc:'justify-content',ai:'align-items',fd:'flex-direction'};
+const stage=document.getElementById('stage'),css=document.getElementById('css');
+const draw=()=>{
+  stage.style.justifyContent=st.jc;stage.style.alignItems=st.ai;stage.style.flexDirection=st.fd;
+  const col=st.fd==='column';
+  [...stage.children].forEach((d,i)=>{d.style.width=col?'':'54px';d.style.height=col?'28px':(i===0?'':['','60%','80%'][i])});
+  css.textContent=`.box {\n  display: flex;\n  flex-direction: ${st.fd};\n  justify-content: ${st.jc};\n  align-items: ${st.ai};\n}`;
+  for(const k in opts)for(const b of document.querySelectorAll('#'+k+' button'))b.setAttribute('aria-pressed',b.dataset.v===st[k]);
+};
+for(const k in opts){
+  const row=document.getElementById(k);
+  row.innerHTML=opts[k].map(v=>`<button type="button" data-v="${v}">${v}</button>`).join('');
+  row.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;draw();});
+}
+draw();
+}
+</script>
+</body>
+</html>

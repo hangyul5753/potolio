@@ -1,0 +1,115 @@
+// 공부정리 저장소(hangyul5753/-)의 과목 정리 페이지 → '대학 생활·학습'(study) 기록
+// 사용: node scripts/sync-study.mjs <공부정리 저장소 폴더>
+// - <폴더>/study/*.html 하나 = 기록 하나 (content/experiences/study-<파일 이름>/index.md)
+// - 정리 페이지 원본은 public/study/ 로 복사 → 사이트 주소 /study/<파일>.html 에서 그대로 열림
+// - 이 스크립트가 만든 기록(source.type: import, ref가 공부정리 저장소)만 다시 씀. 직접 만든 기록은 건드리지 않음
+// - 공부정리에서 지운 페이지는 기록·복사본도 지움
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import YAML from 'yaml';
+import { ROOT, EXP_DIR, splitFrontmatter, stringifyFrontmatter } from '../lib/archive.mjs';
+
+const REPO = 'hangyul5753/-';
+const src = process.argv[2];
+if (!src || !fs.existsSync(path.join(src, 'study'))) {
+  console.error('공부정리 저장소 폴더를 지정하세요 (study/ 폴더가 있어야 함)');
+  process.exit(1);
+}
+const site = YAML.parse(fs.readFileSync(path.join(ROOT, 'config', 'site.yaml'), 'utf8'));
+const pageUrl = (f) => `${site.site.replace(/\/$/, '')}${site.base === '/' ? '' : site.base}/study/${f}`;
+const PUB = path.join(ROOT, 'public', 'study');
+
+const decode = (s) =>
+  s
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim();
+const first = (re, html) => {
+  const m = re.exec(html);
+  return m ? decode(m[1]) : '';
+};
+// 파일이 공부정리 저장소에 처음 올라온 날 (저장소 기록이 없으면 오늘)
+const addedOn = (file) => {
+  try {
+    const out = execFileSync('git', ['-C', src, 'log', '--diff-filter=A', '--follow', '--format=%ad', '--date=short', '--', file], { encoding: 'utf8' }).trim().split('\n');
+    return out[out.length - 1] || new Date().toISOString().slice(0, 10);
+  } catch {
+    return new Date().toISOString().slice(0, 10);
+  }
+};
+const isOurs = (dir) => {
+  const f = path.join(dir, 'index.md');
+  if (!fs.existsSync(f)) return true;
+  const { data } = splitFrontmatter(fs.readFileSync(f, 'utf8'));
+  return data?.source?.type === 'import' && String(data?.source?.ref ?? '').startsWith(REPO);
+};
+
+const files = fs.readdirSync(path.join(src, 'study')).filter((f) => f.endsWith('.html')).sort();
+fs.mkdirSync(PUB, { recursive: true });
+const keep = new Set();
+let changed = 0;
+
+for (const f of files) {
+  const html = fs.readFileSync(path.join(src, 'study', f), 'utf8');
+  const slug = f.replace(/\.html$/, '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+  const id = `study-${slug}`;
+  const dir = path.join(EXP_DIR, id);
+  keep.add(id);
+  fs.copyFileSync(path.join(src, 'study', f), path.join(PUB, f));
+  if (!isOurs(dir)) {
+    console.log(`건너뜀 (직접 고친 기록): ${id}`);
+    continue;
+  }
+  const title = first(/<h1[^>]*>([\s\S]*?)<\/h1>/i, html) || first(/<title>([\s\S]*?)<\/title>/i, html) || f;
+  const desc = first(/<meta\s+name="(?:claude:search|description)"\s+content="([^"]*)"/i, html);
+  const sections = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => decode(m[1].replace(/<small[\s\S]*?<\/small>/i, ''))).filter(Boolean);
+  const subject = title.replace(/\s*(기말|중간)?\s*정리$/, '').trim();
+  const added = addedOn(`study/${f}`);
+  const data = {
+    id,
+    title,
+    category: 'study',
+    date: { start: added.slice(0, 7) },
+    visibility: 'public',
+    featured: false,
+    tags: ['공부 정리', subject],
+    summary: desc ? desc.split(/(?<=\.)\s/)[0] : `${subject} 공부 정리`,
+    links: [
+      { label: '정리 페이지', url: pageUrl(f) },
+    ],
+    source: { type: 'import', ref: `${REPO}/study/${f}`, imported_at: added },
+    updated: new Date().toISOString().slice(0, 10),
+  };
+  const body = [`## 다룬 내용`, '', ...sections.map((s) => `- ${s}`), '', `전체 정리는 [정리 페이지](${pageUrl(f)})에서.`].join('\n');
+  const out = stringifyFrontmatter(data, body);
+  const file = path.join(dir, 'index.md');
+  const before = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  // updated 날짜만 다른 경우는 그대로 둠
+  const same = before.replace(/^updated: .*$/m, '') === out.replace(/^updated: .*$/m, '');
+  if (!same) {
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(file, out);
+    changed++;
+    console.log(`${before ? '갱신' : '추가'}: ${id} (${title})`);
+  }
+}
+
+// 공부정리에서 사라진 페이지 정리
+for (const d of fs.readdirSync(EXP_DIR)) {
+  if (!d.startsWith('study-') || keep.has(d)) continue;
+  const dir = path.join(EXP_DIR, d);
+  if (!isOurs(dir)) continue;
+  fs.rmSync(dir, { recursive: true });
+  changed++;
+  console.log(`삭제: ${d}`);
+}
+for (const f of fs.readdirSync(PUB)) if (!files.includes(f)) fs.rmSync(path.join(PUB, f));
+
+console.log(`공부정리 ${files.length}개 확인, 바뀐 기록 ${changed}개`);

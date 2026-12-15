@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>컴퓨터공학 입문 기말 정리</title>
+<meta name="claude:search" content="컴퓨터공학 입문 기말고사 범위인 아두이노 실습을 정리한 공부 노트. 디지털·아날로그 출력과 PWM, 옴의 법칙과 저항 계산, 키르히호프 법칙, 3색 LED, 초음파·터치·온습도·인체 감지 센서, 마그네틱 스위치와 INPUT_PULLUP, 피에조 스피커 코드를 함수표와 시험 포인트로 정리했다. PWM 듀티비를 바꿔 보는 그림과 저항 계산기, 자가점검 문제가 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#061517);--ink:light-dark(#0b1214,#e3eeef);--mut:light-dark(#54606a,#98adb1);--acc:light-dark(#00808a,#3fd0d9);--mist:light-dark(#e8f6f7,#0d2427);--line:light-dark(#dbe5e7,#1d3a3e);--code:light-dark(#f3f7f8,#0a1d20);--hot:#ff6a3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+pre,.scroll{overflow-x:auto}code{font:14.5px/1.5 "JetBrains Mono",ui-monospace,monospace;overflow-wrap:anywhere}pre code{overflow-wrap:normal}
+header{background:#00808a;color:#fff}
+.hero{max-width:1240px;margin:auto;padding:36px 20px 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+h1{font:600 clamp(32px,5vw,50px)/1.05 "Space Grotesk","Noto Sans KR",sans-serif;margin:0 0 14px}
+.hero p{margin:0 0 10px;max-width:34em;color:#e2f7f8}
+.pwm{background:#052f33;border-radius:16px;padding:16px}
+.pwm svg{width:100%;height:auto;display:block}
+.pwm label{display:flex;gap:12px;align-items:center;font:14px "JetBrains Mono",monospace;color:#cfeff1;flex-wrap:wrap}
+.pwm input{flex:1;min-width:160px;accent-color:#ffb43d;height:44px}
+.pwm output{font-weight:700;color:#ffd27a}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:auto;padding:8px 16px;white-space:nowrap}
+nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--mist);outline:none}
+@media(max-width:900px){nav{position:static}.hero{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1240px;margin:auto;padding:8px 20px 60px}
+section{padding:36px 0 14px;border-bottom:1px solid var(--line)}
+h2{font:600 clamp(26px,3.4vw,36px)/1.15 "Space Grotesk","Noto Sans KR",sans-serif;margin:0 0 6px}
+h2 small{display:block;font:400 15px/1.4 "Noto Sans KR",sans-serif;color:var(--mut);margin-top:6px}
+h3{font-size:18px;margin:24px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 36px}
+pre{background:var(--code);border-radius:10px;padding:12px 14px;margin:8px 0}
+.exam{border-left:4px solid var(--acc);background:var(--mist);padding:12px 18px;margin:18px 0;border-radius:0 12px 12px 0}
+.exam b{color:var(--acc)}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+.big{font:600 clamp(26px,4vw,34px)/1.1 "Space Grotesk",sans-serif;color:var(--acc)}
+.calc{background:var(--mist);border-radius:14px;padding:16px 18px;margin:12px 0}
+.calc .row{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+.calc label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.calc input{font:16px "Noto Sans KR",sans-serif;width:120px;min-height:44px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.calc input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#rOut{font-size:17px;margin-top:10px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.note{color:var(--mut);font-size:14px}
+mark{background:light-dark(#fff1a8,#4a3d00);color:inherit;padding:0 3px;border-radius:3px}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="hero">
+<div>
+<h1>컴퓨터공학 입문 기말 정리</h1>
+<p>아두이노 기말 범위(51쪽)를 전기 기초, 출력, 센서별 실습 코드 순서로 정리했습니다.</p>
+<p>오른쪽 슬라이더로 <code>analogWrite</code> 값을 바꿔 PWM 파형이 어떻게 달라지는지 보세요.</p>
+</div>
+<div class="pwm">
+<svg id="wave" viewBox="0 0 400 130" role="img" aria-label="PWM 파형"></svg>
+<label for="duty">analogWrite(9, <output id="dv">127</output>)  듀티비 <output id="dp">50%</output>  평균 <output id="dvolt">2.5V</output>
+<input id="duty" type="range" min="0" max="255" value="127"></label>
+</div>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#base">기본 구조</a><a href="#elec">전기 기초</a><a href="#out">디지털·PWM</a><a href="#rgb">3색 LED</a><a href="#ultra">초음파</a><a href="#touch">터치</a><a href="#dht">온습도</a><a href="#pir">인체감지·마그네틱</a><a href="#piezo">피에조</a><a href="#quiz">자가점검</a>
+</div></nav>
+
+<main>
+
+<section id="base">
+<h2>아두이노 기본 구조와 함수<small>IDE, setup/loop, 시리얼 통신, 핀</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>IDE(통합 개발 환경): 편집기, 빌드, 디버거를 하나로 묶은 프로그램. Verify(컴파일) → Upload</li>
+<li><code>setup()</code>: 전원·리셋 시 <b>한 번</b> 실행, <code>loop()</code>: <b>무한 반복</b></li>
+<li>예제 Blink: 내장 LED(UNO는 13번, <code>LED_BUILTIN</code>)를 1초 간격으로 깜빡임</li>
+<li>IoT: 사물이 인터넷에 연결돼 데이터를 주고받는 기술</li>
+<li>아날로그: 연속적인 값(온도, 소리, 빛, 전압) / 디지털: 0과 1로 나뉜 값</li>
+</ul>
+<pre><code>void setup() {
+  Serial.begin(9600);       // 초당 9600비트(baud rate)
+}
+void loop() {
+  Serial.println("Hello");
+  delay(1000);              // 1000ms = 1초
+}</code></pre>
+<p class="note">실행 흐름: 시작 → setup() → 시리얼 시작 → loop() → Hello 출력 → 1초 대기 → loop() 반복</p>
+</div>
+<div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>함수</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><code>pinMode(핀, OUTPUT|INPUT|INPUT_PULLUP)</code></td><td>핀 모드 설정</td></tr>
+<tr><td><code>digitalWrite(핀, HIGH|LOW)</code></td><td>5V / 0V 출력</td></tr>
+<tr><td><code>digitalRead(핀)</code></td><td>HIGH(1) / LOW(0) 읽기</td></tr>
+<tr><td><code>analogWrite(핀, 0~255)</code></td><td>PWM 출력 (~ 표시 핀)</td></tr>
+<tr><td><code>delay(ms)</code>, <code>delayMicroseconds(us)</code></td><td>대기</td></tr>
+<tr><td><code>millis()</code></td><td>프로그램 시작 후 지난 시간(ms)</td></tr>
+<tr><td><code>pulseIn(핀, HIGH)</code></td><td>HIGH 펄스 길이(μs)</td></tr>
+<tr><td><code>tone(핀, 주파수)</code>, <code>noTone(핀)</code></td><td>소리 내기 / 끄기</td></tr>
+<tr><td><code>Serial.print()</code> / <code>println()</code></td><td>시리얼 모니터 출력 (println은 줄바꿈)</td></tr>
+<tr><td><code>#define ECHO 2</code></td><td>핀 번호에 이름 붙이기</td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>핀</th><th>용도</th></tr></thead>
+<tbody>
+<tr><td>D0(RX), D1(TX)</td><td>시리얼 통신 (수신 / 송신), USB로 PC와 통신</td></tr>
+<tr><td>D2 ~ D13</td><td>디지털 입출력 12개, 5V 또는 0V</td></tr>
+<tr><td>~3 ~5 ~6 ~9 ~10 ~11</td><td>PWM(아날로그 출력 효과) 가능</td></tr>
+<tr><td>A0 ~ A5</td><td>아날로그 입력, 0~5V를 0~1023으로 변환</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> setup과 loop 차이, D0·D1이 시리얼용이라 D2~D13 12개 사용, PWM 핀 번호 6개, 9600의 뜻(baud rate), print와 println 차이.</div>
+</section>
+
+<section id="elec">
+<h2>전기 기초: 옴의 법칙과 키르히호프 법칙<small>전압·전류·저항, 단위, LED 저항 계산</small></h2>
+<div class="grid">
+<div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>기호</th><th>의미</th><th>단위</th></tr></thead>
+<tbody>
+<tr><td>V</td><td>전압: 전기적 위치 에너지</td><td>볼트 V</td></tr>
+<tr><td>I</td><td>전류: 흐르는 전기 에너지 (감전 위험의 원인)</td><td>암페어 A</td></tr>
+<tr><td>R</td><td>저항: 전류의 흐름을 방해</td><td>옴 Ω</td></tr>
+</tbody></table></div>
+<p class="big">V = I × R,&nbsp; R = V ÷ I</p>
+<ul>
+<li>m(밀리) 10⁻³, μ(마이크로) 10⁻⁶, n(나노) 10⁻⁹ → 10mA = 0.01A</li>
+<li>도체(금속, 물, 몸)는 저항이 작고 부도체(플라스틱, 고무, 나무)는 매우 큼</li>
+<li>전원(VCC, +) / 접지(GND, −, 기준 0V, 노이즈·과전류 배출)</li>
+<li>디지털은 0V와 5V만, 아날로그는 0~5V (1024 해상도면 약 0.0048V 단위)</li>
+<li>브레드보드: 납땜 없이 회로 구성</li>
+<li>LED: 긴 다리 +(애노드), 짧은 다리 −(캐소드), 순방향일 때만 켜짐</li>
+</ul>
+<h3>키르히호프 법칙</h3>
+<ul>
+<li>제1법칙(전류): 한 접점에 들어온 전류 합 = 나간 전류 합, I₁ = I₂ + I₃</li>
+<li>제2법칙(전압): 폐회로에서 공급 전압 = 각 소자 전압 강하의 합, V = V₁ + V₂</li>
+</ul>
+</div>
+<div>
+<h3>LED 저항 계산 (시험 단골)</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>경우</th><th>저항 전압</th><th>전류</th><th>계산</th><th>실습 저항</th></tr></thead>
+<tbody>
+<tr><td>일반 LED 2V, 10mA</td><td>5 − 2 = 3V</td><td>0.01A</td><td>300Ω</td><td>220Ω·330Ω</td></tr>
+<tr><td>3색 RED 2V, 20mA</td><td>3V</td><td>0.02A</td><td>150Ω</td><td>160Ω</td></tr>
+<tr><td>3색 GREEN·BLUE 3.2V, 20mA</td><td>1.8V</td><td>0.02A</td><td>90Ω</td><td>100Ω</td></tr>
+</tbody></table></div>
+<p>저항에 걸리는 전압은 키르히호프 제2법칙으로 <b>전원 전압 − LED 순방향 전압</b>. 계산값과 같거나 조금 큰 표준 저항을 고릅니다.</p>
+<div class="calc">
+<div class="row">
+<label for="vs">전원 V<input id="vs" type="number" step="0.1" value="5"></label>
+<label for="vf">LED 순방향 V<input id="vf" type="number" step="0.1" value="2"></label>
+<label for="ma">전류 mA<input id="ma" type="number" step="1" value="20"></label>
+</div>
+<div id="rOut"></div>
+</div>
+<h3>안전 수칙</h3>
+<p>배선은 <b>USB를 뺀 상태</b>에서: 합선(5V와 GND 접촉)으로 보드·USB 포트 손상 위험, 잘못된 핀 연결로 칩 손상, 다시 전원을 넣어야 센서가 제대로 초기화됨.</p>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> V=IR 변형, mA → A 변환, LED 저항 계산 3가지, 키르히호프 두 법칙의 내용, 왜 USB를 빼고 배선하는지.</div>
+</section>
+
+<section id="out">
+<h2>디지털 출력과 PWM<small>아두이노는 DAC 없이 PWM으로 아날로그 효과를 낸다</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>아두이노는 디지털 장치라 아날로그 신호를 바로 못 냄. 원래는 DAC(디지털 아날로그 변환기)가 필요</li>
+<li><b>PWM(펄스 폭 변조)</b>: 일정 주기에서 HIGH 펄스의 폭을 바꿔, 빠르게 반복하면 0~5V 사이 값처럼 보이게 함</li>
+<li>듀티비: 0 → 0%, 64 → 25%, 127 → 50%, 191 → 75%, 255 → 100%</li>
+<li><code>digitalWrite</code>는 setup에서 <code>pinMode</code> 필수, <code>analogWrite</code>는 생략 가능</li>
+</ul>
+</div>
+<pre><code>void loop() {
+  digitalWrite(LED_BUILTIN, HIGH);
+  delay(100);   // 1000 → 100으로 바꾸면 더 빨리 깜빡임
+  digitalWrite(LED_BUILTIN, LOW);
+  delay(100);
+}</code></pre>
+</div>
+</section>
+
+<section id="rgb">
+<h2>3색(RGB) LED<small>커먼 캐소드, 핀 9·10·11에 analogWrite</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>커먼 애노드(+ 공통) / <b>커먼 캐소드(− 공통)</b>: 수업용은 캐소드 공통 → 가장 긴 다리를 GND에</li>
+<li>다리 순서: RED(짧음) – COMMON(긺, GND) – GREEN – BLUE</li>
+<li>5V를 바로 연결하면 순방향 전압보다 높아 망가질 수 있음 → 저항 필요 (RED 160Ω, G·B 100Ω)</li>
+<li>세 값을 섞어 색 만들기: 보랏빛 (100, 11, 2) 등</li>
+</ul>
+</div>
+<pre><code>void setup() {}                 // analogWrite라 pinMode 생략
+void loop() {
+  analogWrite(9, 100); analogWrite(10, 0); analogWrite(11, 0);
+  delay(500);                    // 한 색 켜고 유지
+  analogWrite(9, 10); analogWrite(10, 11); analogWrite(11, 2);
+  delay(2000);                   // 보랏빛
+}</code></pre>
+</div>
+</section>
+
+<section id="ultra">
+<h2>초음파 센서(HC-SR04)<small>Trig로 쏘고 Echo로 받아 시간으로 거리 계산, 저항 불필요</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>핀: VCC, Trig(발생), Echo(수신), GND</li>
+<li>Trig에 10μs HIGH 펄스 → Echo가 HIGH인 시간 = 왕복 시간</li>
+<li>거리(cm) = duration ÷ 58 (음속 340m/s, 왕복이라 ÷2 → 0.034/2 ≈ 1/58)</li>
+<li>응용: 거리 15cm 이하면 빨강, 아니면 초록 (주차 공간 표시)</li>
+</ul>
+</div>
+<pre><code>#define ECHO 2
+#define TRIG 3
+void setup() {
+  pinMode(TRIG, OUTPUT);
+  pinMode(ECHO, INPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  digitalWrite(TRIG, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(TRIG, LOW);
+  long duration = pulseIn(ECHO, HIGH);
+  if (duration == 0) return;
+  long distance = duration / 58;
+  Serial.print("Distance : ");
+  Serial.print(distance);
+  Serial.println("cm");
+  delay(2000);
+}</code></pre>
+</div>
+<div class="exam"><b>시험 포인트</b> Trig는 OUTPUT, Echo는 INPUT, pulseIn의 역할, 왜 58로 나누는지, 거리 조건으로 LED 색 바꾸는 if 문.</div>
+</section>
+
+<section id="touch">
+<h2>터치 센서<small>SIG → D7, VCC → 5V, GND → GND</small></h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>구분</th><th>감압식</th><th>정전식</th><th>적외선식</th></tr></thead>
+<tbody>
+<tr><td>인식</td><td>물리적 압력</td><td>전기 신호 변화</td><td>차단되는 적외선</td></tr>
+<tr><td>장점</td><td>저비용, 높은 정밀도</td><td>높은 해상도, 멀티 터치</td><td>큰 화면</td></tr>
+<tr><td>단점</td><td>느린 반응, 멀티 터치 불가, 낮은 해상도</td><td>고비용, 정밀 조작 어려움, 전도성 물체로만</td><td>고비용, 큰 부피, 고스트 터치</td></tr>
+<tr><td>활용</td><td>PDA, 닌텐도</td><td>스마트폰, 태블릿</td><td>ATM, 키오스크</td></tr>
+</tbody></table></div>
+<div class="grid">
+<div>
+<h3>컨베이어 안전등 (터치 횟수 홀짝)</h3>
+<pre><code>int touchValue = digitalRead(TOUCH_STATE);
+if (touchValue == HIGH) count++;
+if (count % 2 == 1) {        // 홀수: 비상
+  digitalWrite(GREEN, LOW);
+  digitalWrite(RED, HIGH); delay(200);
+  digitalWrite(RED, LOW);  delay(200);  // 깜빡임
+} else {                     // 짝수: 안전
+  digitalWrite(RED, LOW);
+  digitalWrite(GREEN, HIGH);
+}</code></pre>
+</div>
+<div>
+<h3>밝기 단계 제어 (switch + millis)</h3>
+<pre><code>if (digitalRead(TOUCH) == HIGH) {
+  count++;
+  startTime = millis();
+  while (digitalRead(TOUCH) == HIGH) {
+    touchTime = millis() - startTime;
+  }
+  if (touchTime >= 2000) { analogWrite(LED, 0); count = 0; } // 2초 이상 누르면 끔
+}
+switch (count) {
+  case 1: analogWrite(LED, 85);  break;  // 1/3
+  case 2: analogWrite(LED, 170); break;  // 2/3
+  case 3: analogWrite(LED, 255); break;  // 최대
+  case 4: analogWrite(LED, 0); count = 0; break;
+}</code></pre>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 터치 방식 3종 비교표, count % 2로 상태 전환, 85·170·255 단계, millis()로 누른 시간 재기.</div>
+</section>
+
+<section id="dht">
+<h2>온습도 센서(DHT11)와 불쾌지수<small>라이브러리 Adafruit Unified Sensor, DHT sensor library</small></h2>
+<div class="grid">
+<div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>구분</th><th>DHT11</th><th>DHT22</th></tr></thead>
+<tbody>
+<tr><td>동작 전압</td><td>3.0~5.5V</td><td>3.3~5.5V</td></tr>
+<tr><td>온도 범위</td><td>0~50℃</td><td>−40~80℃</td></tr>
+<tr><td>온도 정확도</td><td>±2℃</td><td>±0.5℃</td></tr>
+<tr><td>습도 범위</td><td>20~90%</td><td>0~99.9%</td></tr>
+<tr><td>습도 정확도</td><td>±5%</td><td>±2%</td></tr>
+</tbody></table></div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>불쾌지수</th><th>범위</th><th>LED</th></tr></thead>
+<tbody>
+<tr><td>매우 높음</td><td>80 이상</td><td>빨강 (255,0,0)</td></tr>
+<tr><td>높음</td><td>75 이상 80 미만</td><td>주황 (255,128,0)</td></tr>
+<tr><td>보통</td><td>68 이상 75 미만</td><td>초록 (0,255,0)</td></tr>
+<tr><td>낮음</td><td>68 미만</td><td>파랑 (0,0,255)</td></tr>
+</tbody></table></div>
+</div>
+<pre><code>#include "DHT.h"
+#define DHTPIN 2
+#define DHTTYPE DHT11
+DHT dht(DHTPIN, DHTTYPE);
+void setup() { Serial.begin(9600); dht.begin(); }
+void loop() {
+  delay(2000);
+  float humidity = dht.readHumidity();
+  float temperature = dht.readTemperature();
+  if (isnan(humidity) || isnan(temperature)) return;
+  float di = (float)9/5*temperature
+           - 0.55*(1 - humidity/100)*((float)9/5*temperature - 26) + 32;
+  if (di >= 80)      colorPrint(255, 0, 0);
+  else if (di >= 75) colorPrint(255, 128, 0);
+  else if (di >= 68) colorPrint(0, 255, 0);
+  else               colorPrint(0, 0, 255);
+  Serial.print(humidity, 1);   // 소수점 첫째 자리
+}
+void colorPrint(int r, int g, int b) {
+  analogWrite(RED, r); analogWrite(GREEN, g); analogWrite(BLUE, b);
+}</code></pre>
+</div>
+<div class="exam"><b>시험 포인트</b> DHT11 vs DHT22, isnan으로 읽기 실패 처리, 불쾌지수 구간과 if-else if 순서(큰 값부터), 사용자 정의 함수 colorPrint.</div>
+</section>
+
+<section id="pir">
+<h2>인체 감지(PIR) 센서와 마그네틱 스위치<small>둘 다 디지털 HIGH/LOW 입력</small></h2>
+<div class="grid">
+<div>
+<h3>PIR 인체 감지 센서</h3>
+<ul>
+<li>사람·동물 움직임의 적외선 변화를 감지 (Passive Infrared, 비접촉)</li>
+<li>움직임 있으면 OUT = HIGH, 없으면 LOW</li>
+<li>핀: VCC(5V), OUT, GND</li>
+<li>용도: 자동 조명, 도난 경보, 자동문, 스마트홈, 로봇</li>
+</ul>
+<h3>마그네틱 스위치</h3>
+<ul>
+<li>자석의 자기장으로 열림·닫힘 감지</li>
+<li><mark>자석이 멀면 HIGH(1), 가깝거나 붙으면 LOW(0)</mark></li>
+</ul>
+</div>
+<div>
+<h3>INPUT_PULLUP</h3>
+<ul>
+<li><code>pinMode(7, INPUT_PULLUP)</code>: 입력 + <b>내부 풀업 저항</b> 활성화</li>
+<li>안 눌림(열림) → HIGH(1), 눌림(GND와 연결) → LOW(0). 일반 입력과 <b>반대</b></li>
+<li>외부 저항이 필요 없어 회로가 간단</li>
+</ul>
+<pre><code>#define MAGNETIC 7
+void setup() {
+  pinMode(MAGNETIC, INPUT_PULLUP);
+  Serial.begin(9600);
+}
+void loop() {
+  Serial.println(digitalRead(MAGNETIC));
+  delay(1000);
+}</code></pre>
+</div>
+</div>
+</section>
+
+<section id="piezo">
+<h2>현관문 알람: 마그네틱 + PIR + 피에조<small>문이 열리고(1) 움직임이 있으면(1) 멜로디</small></h2>
+<div class="grid">
+<pre><code>#define PIEZO 6
+#define MAGNETIC 7
+#define PIR 8
+void setup() {
+  pinMode(PIEZO, OUTPUT);
+  pinMode(MAGNETIC, INPUT_PULLUP);
+  pinMode(PIR, INPUT);
+  Serial.begin(9600);
+}
+void loop() {
+  int magneticValue = digitalRead(MAGNETIC);
+  int pirValue = digitalRead(PIR);
+  if (magneticValue == 1 && pirValue == 1) {
+    tone(PIEZO, 659); delay(200);   // 미
+    tone(PIEZO, 622); delay(200);   // 레#
+    /* ... 엘리제를 위하여 ... */
+    tone(PIEZO, 440); delay(400);   // 라
+  }
+  noTone(PIEZO);
+  delay(2000);
+}</code></pre>
+<div>
+<ul>
+<li>피에조 + 다리는 디지털 핀, − 다리는 GND</li>
+<li><code>tone(핀, Hz)</code>: 주파수로 음 지정. 4옥타브 도 261.6, 미 329.6, 라 440, 5옥타브 미 659.3</li>
+<li>한 옥타브 올라가면 주파수 2배</li>
+<li>조건 <code>&&</code>: 둘 다 1일 때만 울림</li>
+</ul>
+<div class="exam"><b>시험 포인트</b> 마그네틱이 1인 상태가 문이 열린 것(자석이 멀어짐)인 이유, INPUT_PULLUP과 INPUT 차이, tone/noTone, 옥타브와 주파수 관계.</div>
+</div>
+</div>
+</section>
+
+<section id="quiz">
+<h2>자가점검 10문항<small>풀고 나서 펼쳐 확인하세요.</small></h2>
+<div id="qs"></div>
+<p class="note">이 페이지는 기말 범위 PDF만 다룹니다. 중간 범위(2~3장 이론, 손글씨 암기 노트)는 넣지 않았습니다.</p>
+</section>
+</main>
+
+<script>
+{
+const Q=[
+["5V 전원, 순방향 전압 2V, 권장 전류 10mA인 LED에 필요한 저항은?","(5−2) ÷ 0.01 = 300Ω"],
+["3색 LED GREEN(3.2V, 20mA)의 저항 계산값과 실습에서 쓴 저항은?","1.8 ÷ 0.02 = 90Ω, 실습은 100Ω"],
+["디지털 핀 D0과 D1을 일반 입출력에 쓰지 않는 이유는?","시리얼 통신(RX 수신, TX 송신)에 쓰이기 때문"],
+["analogWrite(9, 191)의 듀티비는?","약 75%"],
+["초음파 센서에서 거리(cm)를 duration / 58로 구하는 이유는?","음속 약 340m/s = 0.034cm/μs, 왕복이라 2로 나누면 duration × 0.017 ≈ duration / 58"],
+["키르히호프 제2법칙을 한 문장으로?","폐회로에서 공급 전압의 합은 각 소자 전압 강하의 합과 같다"],
+["INPUT_PULLUP으로 설정한 버튼을 누르면 digitalRead 값은?","LOW(0). 누르지 않으면 HIGH(1)"],
+["터치 센서 count가 3일 때 컨베이어 안전등 코드의 동작은?","3 % 2 == 1이라 비상 상태: 초록 끄고 빨강 깜빡임"],
+["DHT11과 DHT22 중 영하 온도를 잴 수 있는 것은?","DHT22 (−40~80℃). DHT11은 0~50℃"],
+["digitalWrite와 analogWrite 중 setup()에서 pinMode를 생략해도 되는 것은?","analogWrite"]
+];
+document.getElementById('qs').innerHTML=Q.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary>${q[1]}</details>`).join('');
+
+const svg=document.getElementById('wave'),inp=document.getElementById('duty');
+const draw=()=>{
+  const v=+inp.value,d=v/255,per=80,top=25,bot=105;let p=`M10 ${bot}`;
+  for(let x=10;x<390;x+=per){const w=per*d;
+    if(w>0)p+=` L${x} ${top} L${Math.min(x+w,390)} ${top}`;
+    if(x+w<390)p+=` L${Math.min(x+w,390)} ${bot} L${Math.min(x+per,390)} ${bot}`;}
+  const avg=bot-(bot-top)*d;
+  svg.innerHTML=`<text x="0" y="22" fill="#9fd9dd" font-size="12">5V</text><text x="0" y="118" fill="#9fd9dd" font-size="12">0V</text>
+  <line x1="10" y1="${avg}" x2="390" y2="${avg}" stroke="#ffb43d" stroke-dasharray="5 5" stroke-width="2"/>
+  <path d="${p}" fill="none" stroke="#3fd0d9" stroke-width="3"/>
+  <text x="300" y="${Math.max(avg-6,14)}" fill="#ffd27a" font-size="12">평균 전압</text>`;
+  document.getElementById('dv').textContent=v;
+  document.getElementById('dp').textContent=Math.round(d*100)+'%';
+  document.getElementById('dvolt').textContent=(5*d).toFixed(2)+'V';
+};
+inp.addEventListener('input',draw);draw();
+
+const std=[100,160,220,330];
+const calc=()=>{
+  const vs=+document.getElementById('vs').value,vf=+document.getElementById('vf').value,ma=+document.getElementById('ma').value;
+  const o=document.getElementById('rOut');
+  if(!(ma>0)||vs<=vf){o.textContent='전원 전압이 LED 전압보다 크고 전류가 0보다 커야 합니다.';return;}
+  const r=(vs-vf)/(ma/1000),pick=std.find(s=>s>=r);
+  o.textContent=`저항 전압 ${(vs-vf).toFixed(2)}V ÷ ${(ma/1000).toFixed(3)}A = ${r.toFixed(0)}Ω` + (pick?` → 키트 저항 중 ${pick}Ω`:' → 키트 저항(100~330Ω)보다 큼');
+};
+for(const id of ['vs','vf','ma'])document.getElementById(id).addEventListener('input',calc);calc();
+}
+</script>
+</body>
+</html>

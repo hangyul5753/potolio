@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일반수학 기말 정리</title>
+<meta name="claude:search" content="일반수학 기말고사 범위(3장 미분, 4장 도함수의 응용, 6장 역함수와 초월함수, 7장 부정적분과 정적분, 8장 여러 가지 적분법과 이상적분)를 장별로 정리한 공부 노트. 핵심 개념, 공식표, 대표 예제, 시험 포인트와 접히는 자가점검 문제가 있다. 미적분 요약 노트, 치트시트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mut:light-dark(#5b5f6b,#a3a6b8);--acc:light-dark(#1d2bd8,#8f98ff);--pale:light-dark(#eef0ff,#171a33);--line:light-dark(#dfe1ea,#2a2d45);--band:#1d2bd8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}
+header{background:var(--band);color:#fff}
+.hero{max-width:1240px;margin:auto;padding:40px 20px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+h1{font:600 clamp(32px,5vw,50px)/1.05 Spectral,"Noto Sans KR",serif;margin:0 0 14px}
+.hero p{margin:0 0 10px;max-width:34em;color:#dfe3ff}
+.hero svg{width:100%;height:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:auto;padding:8px 16px;white-space:nowrap}
+nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--pale);outline:none}
+@media(max-width:900px){nav{position:static}.hero{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1240px;margin:auto;padding:8px 20px 60px}
+section{padding:36px 0 12px;border-bottom:1px solid var(--line)}
+h2{font:600 clamp(26px,3.4vw,36px)/1.15 Spectral,"Noto Sans KR",serif;margin:0 0 6px}
+h2 small{display:block;font:400 15px/1.4 "Noto Sans KR",sans-serif;color:var(--mut);margin-top:6px}
+h3{font-size:18px;margin:26px 0 8px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 36px}
+.box{background:var(--pale);border-radius:12px;padding:14px 18px;margin:10px 0}
+.exam{border-left:4px solid var(--acc);background:var(--pale);padding:12px 18px;margin:18px 0;border-radius:0 12px 12px 0}
+.exam b{color:var(--acc)}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details[open] summary{margin-bottom:6px}
+.note{color:var(--mut);font-size:14px}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="hero">
+<div>
+<h1>일반수학 기말 정리</h1>
+<p>미분은 접선의 기울기, 적분은 넓이. 3·4·6·7·8장을 공식, 대표 예제, 시험 포인트 순서로 묶었습니다.</p>
+<p>기말 폴더의 강의 노트 8개(78쪽)를 기준으로 정리했고, 정리·예제 번호는 노트의 번호를 그대로 썼습니다.</p>
+</div>
+<svg viewBox="0 0 420 260" role="img" aria-label="곡선 아래 넓이(적분)와 한 점의 접선(미분)">
+<line x1="30" y1="225" x2="405" y2="225" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<line x1="40" y1="245" x2="40" y2="15" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<path d="M110 225 L110 168 C150 150 190 150 230 128 C270 106 300 80 330 52 L330 225 Z" fill="#fff" fill-opacity=".18"/>
+<path d="M50 190 C90 176 120 160 150 155 C190 150 210 140 230 128 C270 106 310 70 390 28" fill="none" stroke="#fff" stroke-width="3.5"/>
+<line x1="140" y1="182" x2="330" y2="72" stroke="#ffd84d" stroke-width="3"/>
+<circle cx="230" cy="128" r="6" fill="#ffd84d"/>
+<text x="240" y="152" fill="#ffd84d" font-size="17" font-family="Noto Sans KR,sans-serif">접선 기울기 f′(a)</text>
+<text x="150" y="212" fill="#fff" font-size="17" font-family="Noto Sans KR,sans-serif">∫ₐᵇ f(x)dx = 넓이</text>
+<text x="104" y="244" fill="#fff" font-size="15">a</text><text x="325" y="244" fill="#fff" font-size="15">b</text>
+<text x="352" y="22" fill="#fff" font-size="16" font-style="italic">y = f(x)</text>
+</svg>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#ch3">3장 미분</a><a href="#ch4">4장 도함수의 응용</a><a href="#ch6">6장 역함수·초월함수</a><a href="#ch7">7장 부정·정적분</a><a href="#ch8">8장 적분법</a><a href="#imp">이상적분</a><a href="#table">공식표</a><a href="#quiz">자가점검</a>
+</div></nav>
+
+<main>
+
+<section id="ch3">
+<h2>3장 미분과 도함수<small>미분계수의 정의, 미분법, 연쇄법칙, 음함수·매개변수 미분, 삼각·지수·로그·쌍곡선 함수, 고계 도함수</small></h2>
+<div class="grid">
+<div>
+<h3>3.1 도함수와 접선</h3>
+<ul>
+<li>평균 변화율 \(\dfrac{\Delta y}{\Delta x}=\dfrac{f(a+h)-f(a)}{h}\), 미분계수 \(f'(a)=\lim_{h\to0}\dfrac{f(a+h)-f(a)}{h}\)</li>
+<li>좌·우미분계수가 모두 존재하고 같을 때만 미분가능. 예: \(|x|\)는 \(f'_+(0)=1\ne f'_-(0)=-1\)이라 0에서 미분 불가능</li>
+<li>Thm 3.1-1: 미분가능 ⇒ 연속 (역은 성립하지 않음, \(|x|\)가 반례)</li>
+<li>접선: \(y-f(x_0)=f'(x_0)(x-x_0)\)</li>
+<li>법선: \(y-f(x_0)=-\dfrac{1}{f'(x_0)}(x-x_0)\), \(f'(x_0)=0\)이면 \(x=x_0\)</li>
+</ul>
+<h3>3.2 미분법</h3>
+<ul>
+<li>\((x^n)'=nx^{n-1}\) (실수 지수까지 확장)</li>
+<li>곱: \((fg)'=f'g+fg'\), 몫: \(\left(\dfrac fg\right)'=\dfrac{f'g-fg'}{g^2}\)</li>
+<li>연쇄법칙: \((g\circ f)'(x)=g'(f(x))f'(x)\), 즉 \(\dfrac{dy}{dx}=\dfrac{dy}{du}\dfrac{du}{dx}\). 여러 번 합성되면 바깥부터 차례로</li>
+</ul>
+</div>
+<div>
+<h3>음함수·매개변수 미분</h3>
+<ul>
+<li>음함수 \(F(x,y)=0\): \(y\)를 \(x\)의 함수로 보고 양변 미분, \(y\)항에는 \(\dfrac{dy}{dx}\)가 붙음</li>
+<li>예: \(x^3+y^3-3xy=0\Rightarrow y'=\dfrac{y-x^2}{y^2-x}\)</li>
+<li>\(\dfrac{dy}{dx}=\dfrac{1}{dx/dy}\)</li>
+<li>매개변수 \(x=f(t),y=g(t)\): \(\dfrac{dy}{dx}=\dfrac{g'(t)}{f'(t)}\)</li>
+<li>2계: \(\dfrac{d^2y}{dx^2}=\dfrac{\frac{d}{dt}\left(\frac{dy}{dx}\right)}{dx/dt}\) (주의: \(\dfrac{d^2y/dt^2}{d^2x/dt^2}\)가 아님)</li>
+<li>예: \(x=\sin\theta,\ y=1+\cos\theta\Rightarrow y'=-\tan\theta,\ y''=-\sec^3\theta\)</li>
+</ul>
+<h3>로그 미분법</h3>
+<ul>
+<li>\(y=x^x\): 양변에 \(\ln\) → \(\dfrac{y'}{y}=\ln x+1\) → \(y'=x^x(\ln x+1)\)</li>
+<li>\(y=(\ln x)^x\Rightarrow y'=(\ln x)^x\left(\ln(\ln x)+\dfrac1{\ln x}\right)\)</li>
+<li>곱·몫·근호가 복잡하면 \(\ln\)을 취해 합·차로 바꾼 뒤 미분</li>
+</ul>
+</div>
+</div>
+<h3>3.3 초월함수의 도함수</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>삼각</th><th>지수·로그</th><th>쌍곡선</th></tr></thead>
+<tbody>
+<tr><td>\((\sin x)'=\cos x\)</td><td>\((e^x)'=e^x\)</td><td>\((\sinh x)'=\cosh x\)</td></tr>
+<tr><td>\((\cos x)'=-\sin x\)</td><td>\((a^x)'=a^x\ln a\)</td><td>\((\cosh x)'=\sinh x\)</td></tr>
+<tr><td>\((\tan x)'=\sec^2x\)</td><td>\((e^{f})'=e^{f}f'\)</td><td>\((\tanh x)'=\operatorname{sech}^2x\)</td></tr>
+<tr><td>\((\cot x)'=-\csc^2x\)</td><td>\((\ln x)'=\dfrac1x\)</td><td>\((\coth x)'=-\operatorname{csch}^2x\)</td></tr>
+<tr><td>\((\sec x)'=\sec x\tan x\)</td><td>\((\log_a x)'=\dfrac{1}{x\ln a}\)</td><td>\((\operatorname{sech}x)'=-\operatorname{sech}x\tanh x\)</td></tr>
+<tr><td>\((\csc x)'=-\csc x\cot x\)</td><td>\((\ln f)'=\dfrac{f'}{f}\)</td><td>\((\operatorname{csch}x)'=-\operatorname{csch}x\coth x\)</td></tr>
+</tbody></table></div>
+<div class="grid">
+<div class="box">쌍곡선 함수 정의: \(\sinh x=\dfrac{e^x-e^{-x}}2,\ \cosh x=\dfrac{e^x+e^{-x}}2\)<br>성질: \(\cosh^2x-\sinh^2x=1,\ 1-\tanh^2x=\operatorname{sech}^2x\), sinh·tanh는 기함수, cosh는 우함수</div>
+<div class="box">삼각 공식(노트 ①~⑲): \(\sin^2+\cos^2=1\), \(1+\tan^2=\sec^2\), 덧셈정리, 배각 \(\sin2x=2\sin x\cos x\), \(\cos2x=1-2\sin^2x=2\cos^2x-1\), 반각 \(\sin^2\frac x2=\frac{1-\cos x}{2}\)</div>
+</div>
+<h3>고계 도함수 (n계)</h3>
+<ul>
+<li>\((e^{3x})^{(n)}=3^ne^{3x}\), \((2^x)^{(n)}=(\ln2)^n2^x\), \(\left(\frac1x\right)^{(n)}=\dfrac{(-1)^nn!}{x^{n+1}}\)</li>
+<li>\((\cos x)^{(n)}\): 4번마다 반복 (\(-\sin,-\cos,\sin,\cos\))</li>
+</ul>
+<div class="exam"><b>시험 포인트</b> 정의(극한)로 미분계수 구하기, \(|x|\)의 미분 불가능 증명, 연쇄법칙을 여러 겹 쓰는 문제(예: \(\sqrt[3]{(3x+4)^4+5}\)), 음함수 미분으로 접선 구하기(예: \(x^2+y^3=3\)의 \((2,-1)\)에서 \(y=-\frac43x+\frac{11}3\)), 매개변수 2계 도함수, \(x^x\) 꼴 로그 미분.</div>
+</section>
+
+<section id="ch4">
+<h2>4장 도함수의 응용<small>증가·감소, 임계점, 극값과 최대·최소, 롤·평균값 정리, 볼록성과 변곡점, 로피탈 정리</small></h2>
+<div class="grid">
+<div>
+<h3>4.1 극대·극소</h3>
+<ul>
+<li>임계점: \(f'(c)=0\) 또는 \(f'(c)\)가 존재하지 않는 점 (정의역 안에서)</li>
+<li>Thm 4.1-1: 극값이면 임계점. 역은 성립 안 함 (\(x^3\)의 \(x=0\))</li>
+<li>닫힌 구간 \([a,b]\)의 최대·최소: 임계점의 함숫값과 \(f(a),f(b)\)를 비교</li>
+<li>예 4.1-1: \(2x^3-15x^2+36x\) on \([1,5]\) → 최댓값 \(f(5)=55\), 최솟값 \(f(1)=23\)</li>
+<li>예 4.1-2(상자): \(V=x(16-2x)(30-2x)\), \(x=\frac{10}3\)에서 최대 \(\frac{19600}{27}\)</li>
+</ul>
+<h3>4.2 평균값 정리</h3>
+<ul>
+<li>롤: \([a,b]\) 연속, \((a,b)\) 미분가능, \(f(a)=f(b)\) ⇒ \(\exists c,\ f'(c)=0\)</li>
+<li>평균값 정리: \(\exists c\in(a,b),\ f'(c)=\dfrac{f(b)-f(a)}{b-a}\)</li>
+<li>예: \(\sqrt x\) on \([1,4]\) → \(c=\frac94\)</li>
+<li>\(1-|x|\) on \([-1,1]\)은 0에서 미분 불가능이라 롤 정리 불성립</li>
+</ul>
+</div>
+<div>
+<h3>4.3 증가·감소와 극값 판정</h3>
+<ul>
+<li>\(f'>0\) ⇒ 순증가, \(f'<0\) ⇒ 순감소, \(f'=0\) ⇒ 상수</li>
+<li>Thm 4.3-2: \(f'=g'\) ⇒ \(f=g+C\)</li>
+<li>1계 판정법(Thm 4.3-3): 임계점 좌우에서 \(f'\) 부호가 \(+\to-\)이면 극대, \(-\to+\)이면 극소, 그대로면 극값 없음</li>
+<li>증감표 그리는 순서: ① 임계점 구하기 ② 정의역을 소구간으로 나누기 ③ 각 구간에서 한 점 골라 \(f'\) 부호 ④ 증감 결정</li>
+<li>부등식 증명: \(f(x)=x-\sin x\), \(f'\ge0,\ f(0)=0\) ⇒ \(x\ge\sin x\)</li>
+</ul>
+<h3>4.5 볼록성과 변곡점</h3>
+<ul>
+<li>\(f''\ge0\): 아래로 볼록(위로 오목), \(f''\le0\): 위로 볼록</li>
+<li>변곡점: \(f''\)의 부호가 바뀌는 점. \(f''=0\)만으로는 부족 (\(x^4\)는 변곡점 없음)</li>
+<li>그래프 개형 7단계: 절편, 임계점, 증감, 극값, \(x\to\pm\infty\), 정의역, 볼록·변곡점</li>
+</ul>
+</div>
+</div>
+<h3>4.6 부정형과 로피탈 정리</h3>
+<div class="grid">
+<div>
+<ul>
+<li>코시 평균값 정리: \(\dfrac{f(b)-f(a)}{g(b)-g(a)}=\dfrac{f'(c)}{g'(c)}\)</li>
+<li>로피탈: \(\frac00\) 또는 \(\frac\infty\infty\)이면 \(\lim\dfrac fg=\lim\dfrac{f'}{g'}\)</li>
+<li>\(0\cdot\infty\): \(fg=\dfrac{f}{1/g}\)로 바꿈. 예: \(\lim_{x\to0}\sin3x\cot2x=\frac32\)</li>
+<li>\(\infty-\infty\): 통분. 예: \(\lim_{x\to0}\left(\frac1{\sin x}-\frac1x\right)=0\)</li>
+</ul>
+</div>
+<div>
+<ul>
+<li>\(0^0,\ \infty^0,\ 1^\infty\) 꼴 \(y=f^g\): ⓐ 양변 \(\ln\) ⓑ \(g\ln f\)의 극한 ⓒ \(y=e^{(\cdot)}\)</li>
+<li>예: \(\lim_{x\to0^+}x^x=1\) (\(\ln y=x\ln x\to0\))</li>
+<li>예: \(\lim_{x\to\infty}x\sin\frac1x=1\)</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 닫힌 구간 최대·최소(끝점 빼먹지 않기), 증감표와 극값(분수 지수 함수처럼 미분 불가능한 임계점 포함, 예: \(\sqrt[3]{x^2}(x^2-4)\)), 평균값 정리의 \(c\) 구하기, 롤 정리 조건 확인, 변곡점 판정, 로피탈의 부정형 변형.</div>
+</section>
+
+<section id="ch6">
+<h2>6장 역함수와 초월함수<small>역함수 정리와 역함수의 미분, 역삼각함수의 값과 도함수</small></h2>
+<div class="grid">
+<div>
+<h3>6.1 역함수 정리</h3>
+<ul>
+<li>일대일 대응이면 역함수 존재: \(f^{-1}(y)=x\Leftrightarrow f(x)=y\)</li>
+<li>순증가(또는 순감소) 함수 ⇒ 역함수 존재, 역함수도 같은 방향으로 단조</li>
+<li>역함수 미분: \((f^{-1})'(y)=\dfrac{1}{f'(x)}\) (단 \(y=f(x)\))</li>
+<li>예 6.1-1: \(f(x)=x^3-2x+1\) → \(f(1)=0\)이라 \((f^{-1})'(0)=\frac1{f'(1)}=1\), \(f(2)=5\)라 \((f^{-1})'(5)=\frac1{10}\)</li>
+</ul>
+<div class="exam"><b>요령</b> \((f^{-1})'(k)\)는 먼저 \(f(x)=k\)인 \(x\)를 찾고, 그 \(x\)에서 \(f'\)의 역수.</div>
+</div>
+<div>
+<h3>6.2 역삼각함수</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>함수</th><th>정의역 → 치역</th><th>도함수</th></tr></thead>
+<tbody>
+<tr><td>\(\sin^{-1}x\)</td><td>\([-1,1]\to[-\frac\pi2,\frac\pi2]\)</td><td>\(\dfrac{1}{\sqrt{1-x^2}}\)</td></tr>
+<tr><td>\(\cos^{-1}x\)</td><td>\([-1,1]\to[0,\pi]\)</td><td>\(\dfrac{-1}{\sqrt{1-x^2}}\)</td></tr>
+<tr><td>\(\tan^{-1}x\)</td><td>\(\mathbb R\to(-\frac\pi2,\frac\pi2)\)</td><td>\(\dfrac{1}{1+x^2}\)</td></tr>
+<tr><td>\(\cot^{-1}x\)</td><td>\(\mathbb R\to(0,\pi)\)</td><td>\(\dfrac{-1}{1+x^2}\)</td></tr>
+<tr><td>\(\sec^{-1}x\)</td><td>\(|x|\ge1\)</td><td>\(\dfrac{1}{x\sqrt{x^2-1}}\)</td></tr>
+<tr><td>\(\csc^{-1}x\)</td><td>\(|x|\ge1\)</td><td>\(\dfrac{-1}{x\sqrt{x^2-1}}\)</td></tr>
+</tbody></table></div>
+</div>
+</div>
+<ul>
+<li>값 구하기는 치역 안에서: \(\sin^{-1}(-1)=-\frac\pi2\), \(\cos^{-1}(-\frac12)=\frac{2\pi}3\), \(\tan^{-1}(-\sqrt3)=-\frac\pi3\), \(\cos^{-1}\frac{\sqrt2}2=\frac\pi4\)</li>
+<li>예 6.2-3: \(\tan^{-1}\frac12+\tan^{-1}(-\frac13)=\tan^{-1}\dfrac{a+b}{1-ab}=\tan^{-1}\frac17\)</li>
+<li>예 6.2-4: \(y=\tan^{-1}2x\), \(x=\frac{\sqrt3}6\)에서 기울기 \(\frac32\), 점 \(\left(\frac{\sqrt3}6,\frac\pi6\right)\)</li>
+<li>도함수 증명 방식: \(y=\sin^{-1}x\Rightarrow x=\sin y\), \(\dfrac{dy}{dx}=\dfrac1{\cos y}=\dfrac1{\sqrt{1-x^2}}\) (치역에서 \(\cos y\ge0\))</li>
+</ul>
+<div class="exam"><b>시험 포인트</b> 역삼각함수의 치역 범위, 특수각 값, 도함수 6개와 그 증명 방식, 역함수의 미분계수.</div>
+</section>
+
+<section id="ch7">
+<h2>7장 부정적분과 정적분<small>원시함수, 적분 공식, 정적분의 정의와 성질, 적분의 평균값 정리, 미적분학의 기본정리</small></h2>
+<div class="grid">
+<div>
+<h3>7.1 부정적분</h3>
+<ul>
+<li>\(F'=f\)이면 \(F\)는 \(f\)의 원시함수, \(\int f\,dx=F+C\)</li>
+<li>\(\int x^n dx=\dfrac{x^{n+1}}{n+1}+C\ (n\ne-1)\), \(\int\frac1x dx=\ln|x|+C\)</li>
+<li>\(\int a^xdx=\dfrac{a^x}{\ln a}+C\), \(\int\sec^2x\,dx=\tan x+C\)</li>
+<li>\(\int\cosh x\,dx=\sinh x\), \(\int\sinh x\,dx=\cosh x\), \(\int\operatorname{sech}^2x\,dx=\tanh x\)</li>
+<li>주의: \(\int fg\ne\int f\int g\), \(\int\frac fg\ne\frac{\int f}{\int g}\)</li>
+<li>지수 정리 요령: \(\int\frac{4^x+1}{2^x}dx=\int(2^x+2^{-x})dx\), \(\int\frac{9^x-1}{3^x+1}dx=\int(3^x-1)dx\)</li>
+<li>초기조건: \(f(x)=\int(x-\frac1x)dx,\ f(2)=1\Rightarrow C=\ln2-1\)</li>
+</ul>
+</div>
+<div>
+<h3>7.2~7.3 정적분</h3>
+<ul>
+<li>정의: \(\int_a^bf\,dx=\lim_{n\to\infty}\sum f(t_i)\Delta x\), \(\Delta x=\frac{b-a}n\)</li>
+<li>연속이거나 단조이면 적분가능</li>
+<li>구간 합치기: \(\int_a^b+\int_b^c=\int_a^c\), 뒤집기: \(\int_a^b=-\int_b^a\)</li>
+<li>\(f\ge g\)이면 \(\int f\ge\int g\)</li>
+<li>적분의 평균값 정리: \(\int_a^bf\,dx=f(c)(b-a)\). 예: \(2x-3\) on \([0,3]\) → \(c=\frac32\)</li>
+</ul>
+<h3>7.4 미적분학의 기본정리</h3>
+<ul>
+<li>제1: \(\dfrac{d}{dx}\int_a^xf(t)dt=f(x)\)</li>
+<li>변형: \(\dfrac{d}{dx}\int_{h(x)}^{g(x)}f(t)dt=f(g(x))g'(x)-f(h(x))h'(x)\)</li>
+<li>제2: \(\int_a^bf\,dx=F(b)-F(a)\)</li>
+<li>예: \(H(x)=\int_{\sin x}^{x^3}\sec\theta\,d\theta\Rightarrow H'=3x^2\sec x^3-\cos x\sec(\sin x)\)</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 원시함수 정의로 증명, 지수·쌍곡선 적분, 정적분 성질로 값 조합(예: \(\int_0^1(2f-3g)=11\)), 위끝·아래끝이 함수인 적분의 미분(연쇄법칙과 부호).</div>
+</section>
+
+<section id="ch8">
+<h2>8장 여러 가지 적분법<small>치환적분, 부분적분, 삼각치환, 유리함수(부분분수) 적분</small></h2>
+<div class="grid">
+<div>
+<h3>8.1 치환적분</h3>
+<ul>
+<li>\(\int f(g(x))g'(x)dx=\int f(u)du\), \(u=g(x)\)</li>
+<li>예: \(\int x\sin x^2dx=-\frac12\cos x^2+C\), \(\int\frac{\tan^{-1}x}{1+x^2}dx=\frac12(\tan^{-1}x)^2+C\)</li>
+<li>\(\int\frac{e^{2x}-e^{-2x}}{e^{2x}+e^{-2x}}dx=\frac12\ln(e^{2x}+e^{-2x})+C\) (분모를 \(u\)로)</li>
+<li>근호 치환: \(t=\sqrt{a+bx}\). 여러 근호면 지수 분모의 최소공배수로 \(t=x^{1/r}\) (예: \(\sqrt x,\sqrt[4]{x^3}\) → \(t=x^{1/4}\))</li>
+<li>정적분 치환은 적분 구간도 함께 바꿈. 예: \(\int_0^{\pi/2}\sin\theta\cos^2\theta\,d\theta=\frac13\)</li>
+</ul>
+<h3>8.3 부분적분</h3>
+<div class="box">\(\displaystyle\int f'g\,dx=fg-\int fg'\,dx\)<br>미분할 쪽(\(g\)) 고르는 순서: <b>로그 → 다항 → 삼각 → 지수</b> (노트: 지수·삼각·다항·로그 순으로 \(f'\)로 둠)</div>
+<ul>
+<li>\(\int\ln x\,dx=x\ln x-x+C\), \(\int x\ln x\,dx=\frac{x^2}2\ln x-\frac{x^2}4+C\)</li>
+<li>\(\int x^3e^xdx=(x^3-3x^2+6x-6)e^x+C\) (세 번 반복)</li>
+<li>순환형: \(\int_0^\pi e^x\sin x\,dx=\frac12(e^\pi+1)\), \(\int\sec^3\theta\,d\theta=\frac12\sec\theta\tan\theta+\frac12\ln|\sec\theta+\tan\theta|+C\)</li>
+</ul>
+</div>
+<div>
+<h3>8.4 삼각치환</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>꼴</th><th>치환</th><th>결과</th></tr></thead>
+<tbody>
+<tr><td>\(\sqrt{a^2-x^2}\)</td><td>\(x=a\sin\theta\)</td><td>\(a\cos\theta\)</td></tr>
+<tr><td>\(\sqrt{a^2+x^2}\)</td><td>\(x=a\tan\theta\)</td><td>\(a\sec\theta\)</td></tr>
+<tr><td>\(\sqrt{x^2-a^2}\)</td><td>\(x=a\sec\theta\)</td><td>\(a\tan\theta\)</td></tr>
+</tbody></table></div>
+<ul>
+<li>\(\int\frac{dx}{(9-x^2)^{3/2}}=\dfrac{x}{9\sqrt{9-x^2}}+C\)</li>
+<li>\(\int\frac{dx}{\sqrt{x^2+2x}}=\ln|x+1+\sqrt{x^2+2x}|+C\) (완전제곱 \((x+1)^2-1\))</li>
+<li>\(\int\frac{dx}{x\sqrt{x^2+9}}=\frac13\ln\left|\frac{\sqrt{x^2+9}-3}{x}\right|+C\)</li>
+<li>마지막에 직각삼각형을 그려 \(\theta\)를 \(x\)로 되돌림</li>
+</ul>
+<h3>8.5 유리함수 적분</h3>
+<ul>
+<li>분자 차수 ≥ 분모 차수면 먼저 나눗셈: \(\frac{f}{g}=q+\frac rg\)</li>
+<li>부분분수: \(\frac1{(x-1)(x+1)}=\frac{1/2}{x-1}-\frac{1/2}{x+1}\)</li>
+<li>중복인수 \((x-1)^3\) → \(\frac{a}{x-1}+\frac{b}{(x-1)^2}+\frac{c}{(x-1)^3}\), 기약이차 → \(\frac{Ax+B}{x^2+bx+c}\)</li>
+<li>계수 구하기: 대입법(근을 대입) 또는 계수비교법</li>
+<li>예 8.5-2: \(\int\frac{x^2+2x-2}{x^3-4x}dx=\frac12\ln|x|-\frac14\ln|x+2|+\frac34\ln|x-2|+C\)</li>
+<li>\(\int\frac{dx}{x^2+x+1}=\frac{2}{\sqrt3}\tan^{-1}\frac{2x+1}{\sqrt3}+C\)</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 어떤 방법을 쓸지 고르는 판단(속함수의 도함수가 보이면 치환, 곱이면 부분적분, 근호 \(a^2\pm x^2\)이면 삼각치환, 분수식이면 부분분수), 정적분 치환 시 구간 변경, 순환형 부분적분.</div>
+</section>
+
+<section id="imp">
+<h2>8.6 이상적분(특이적분)<small>적분 구간이 무한이거나, 구간 안에 함수가 무한대로 가는 점이 있을 때</small></h2>
+<div class="grid">
+<div>
+<h3>구간이 무한</h3>
+<ul>
+<li>\(\int_a^\infty f\,dx=\lim_{b\to\infty}\int_a^bf\,dx\) (극한이 존재하면 수렴)</li>
+<li>\((-\infty,\infty)\)는 0에서 쪼개 두 극한이 모두 수렴해야 함</li>
+<li>\(\int_0^\infty\frac{dx}{1+x^2}=\frac\pi2\), \(\int_{-\infty}^\infty\frac{dx}{1+x^2}=\pi\)</li>
+<li>\(\int_2^\infty\frac1xdx=\infty\), \(\int_{-\infty}^0e^{-x}dx=\infty\)</li>
+<li>\(\int_0^\infty\sin x\,dx\): 진동해서 극한 없음 ⇒ 발산</li>
+</ul>
+</div>
+<div>
+<h3>불연속점이 있음</h3>
+<ul>
+<li>끝점에서 무한대: \(\int_a^bf=\lim_{t\to b^-}\int_a^tf\)</li>
+<li>구간 안 \(c\)에서 무한대: \(\int_a^c+\int_c^b\), 둘 다 수렴해야 수렴</li>
+<li>\(\int_0^a\frac{dx}{\sqrt{a^2-x^2}}=\frac\pi2\), \(\int_{-1}^0\frac{dx}{x^2}=\infty\), \(\int_0^1\frac{dx}{x-1}=-\infty\)</li>
+<li>함정(예 8.6-3): \(\int_{-2}^0\frac{dx}{(x+1)^2}\)를 그냥 계산하면 \(-2\)가 나오지만, \(x=-1\)에서 무한대라 실제로는 발산(\(\infty\))</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 적분 구간 안에 분모가 0이 되는 점이 있는지 먼저 확인. \(\tan^{-1}(\pm\infty)=\pm\frac\pi2\) 사용. 수렴/발산 판정과 이유 쓰기.</div>
+</section>
+
+<section id="table">
+<h2>한눈에 보는 적분 공식표</h2>
+<div class="scroll"><table class="stack">
+<thead><tr><th>피적분함수</th><th>적분</th><th>피적분함수</th><th>적분</th></tr></thead>
+<tbody>
+<tr><td>\(x^n\)</td><td>\(\frac{x^{n+1}}{n+1}\)</td><td>\(\frac1x\)</td><td>\(\ln|x|\)</td></tr>
+<tr><td>\(e^x\)</td><td>\(e^x\)</td><td>\(a^x\)</td><td>\(\frac{a^x}{\ln a}\)</td></tr>
+<tr><td>\(\sin x\)</td><td>\(-\cos x\)</td><td>\(\cos x\)</td><td>\(\sin x\)</td></tr>
+<tr><td>\(\sec^2x\)</td><td>\(\tan x\)</td><td>\(\sec x\)</td><td>\(\ln|\sec x+\tan x|\)</td></tr>
+<tr><td>\(\csc x\)</td><td>\(\ln|\csc x-\cot x|\)</td><td>\(\ln x\)</td><td>\(x\ln x-x\)</td></tr>
+<tr><td>\(\frac1{1+x^2}\)</td><td>\(\tan^{-1}x\)</td><td>\(\frac1{\sqrt{a^2-x^2}}\)</td><td>\(\sin^{-1}\frac xa\)</td></tr>
+<tr><td>\(\cosh x\)</td><td>\(\sinh x\)</td><td>\(\sinh x\)</td><td>\(\cosh x\)</td></tr>
+</tbody></table></div>
+<p class="note">모든 부정적분에 \(+C\)를 붙입니다.</p>
+</section>
+
+<section id="quiz">
+<h2>자가점검 12문항<small>노트 예제를 바탕으로 했습니다. 풀고 나서 펼쳐 확인하세요.</small></h2>
+<div id="qs"></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const Q=[
+["\\(f(x)=\\frac1x\\)의 \\(x=a\\ (a\\ne0)\\)에서의 미분계수를 정의로 구하시오.","\\(-\\frac1{a^2}\\)"],
+["\\(y=\\left(\\frac{1-x}{1+x}\\right)^3\\)의 도함수","\\(-6(1-x)^2(1+x)^{-4}\\)"],
+["\\(x^3+xy+y^4=0\\)일 때 \\(\\frac{dx}{dy}\\)","\\(-\\frac{x+4y^3}{3x^2+y}\\)"],
+["\\(x=2t^3+1,\\ y=9t^2\\)일 때 \\(\\frac{d^2y}{dx^2}\\)","\\(y'=\\frac3t\\), \\(y''=-\\frac{1}{2t^4}\\)"],
+["\\(f(x)=6x^{4/3}-3x^{1/3}\\)의 \\([-1,1]\\)에서 최댓값과 최솟값","임계점 \\(x=0,\\frac18\\). 최댓값 \\(f(-1)=9\\), 최솟값 \\(f(\\frac18)=-\\frac98\\)"],
+["\\(f(x)=2\\sin x+\\sin2x\\ (0\\le x\\le2\\pi)\\)의 극댓값과 극솟값","극대 \\(f(\\frac\\pi3)=\\frac{3\\sqrt3}2\\), 극소 \\(f(\\frac{5\\pi}3)=-\\frac{3\\sqrt3}2\\)"],
+["\\(\\lim_{x\\to0}\\frac{x^3-5x^2}{x^3+2x^2}\\)","로피탈 두 번 → \\(-\\frac52\\)"],
+["\\(\\tan^{-1}\\frac12+\\tan^{-1}\\left(-\\frac13\\right)\\)을 간단히","\\(\\tan^{-1}\\frac17\\)"],
+["\\(G(x)=\\int_{x^2+1}^3(e^k+\\cos k)\\,dk\\)일 때 \\(G'(x)\\)","\\(-2x\\left(e^{x^2+1}+\\cos(x^2+1)\\right)\\)"],
+["\\(\\int_2^5\\frac{x+1}{x\\sqrt{x-1}}dx\\)","\\(t=\\sqrt{x-1}\\) → \\(2+2\\tan^{-1}2-\\frac\\pi2\\)"],
+["\\(\\int x^2\\cos2x\\,dx\\)","\\(\\frac12x^2\\sin2x+\\frac12x\\cos2x-\\frac14\\sin2x+C\\)"],
+["\\(\\int_{-2}^0\\frac{dx}{(x+1)^2}\\)","\\(x=-1\\)에서 무한대이므로 쪼개서 계산 → 발산(\\(\\infty\\)). 그냥 계산한 \\(-2\\)는 오답"]
+];
+document.getElementById('qs').innerHTML=Q.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary>${q[1]}</details>`).join('');
+const go=()=>{try{renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false})}catch(e){}};
+if(window.renderMathInElement)go();else window.addEventListener('load',go);
+}
+</script>
+</body>
+</html>

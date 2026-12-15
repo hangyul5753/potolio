@@ -1,0 +1,54 @@
+{
+  "data_updated": "2026-12-15",
+  "schema": "https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md",
+  "rules": [
+    "기록에 없는 성과·수치·역할·활동을 만들지 않음",
+    "답변에는 근거 기록의 id와 source_path를 함께 표시",
+    "skills는 사용자가 확인한 역량, ai_generated.inferred_skills는 AI 추론 역량으로 구분"
+  ],
+  "experience": {
+    "id": "study-english-comm",
+    "title": "English Communication 정리",
+    "category": "study",
+    "date": {
+      "start": "2026-12",
+      "ongoing": false
+    },
+    "visibility": "public",
+    "featured": false,
+    "tags": [
+      "공부 정리",
+      "English Communication"
+    ],
+    "skills": [],
+    "summary": "English Communication 교재 Essential English Conversation Skills (Level C) Unit 1~10을 정리한 회화 공부 노트.",
+    "actions": [],
+    "challenges": [],
+    "solutions": [],
+    "results": [],
+    "learnings": [],
+    "metrics": [],
+    "cases": [],
+    "media": [],
+    "links": [
+      {
+        "label": "정리 페이지",
+        "url": "https://hangyul5753.github.io/potolio/study/english-comm.html"
+      }
+    ],
+    "related": [],
+    "source": {
+      "type": "import",
+      "ref": "hangyul5753/-/study/english-comm.html",
+      "imported_at": "2026-12-15"
+    },
+    "updated": "2026-12-15",
+    "source_path": "content/experiences/study-english-comm/index.md",
+    "category_name": "대학 생활·학습",
+    "period": "2026.12",
+    "url": "https://hangyul5753.github.io/potolio/archive/study-english-comm/",
+    "body_markdown": "## 다룬 내용\n\n- 단원 지도\n- Unit 1~6 문형\n- Unit 7 Like & Don't Like\n- Unit 8 Favorites\n- Unit 9 Love, Hate & In Between\n- Unit 10 How Often\n- 단원별 어휘\n- 교재에 적어 둔 답 고치기\n- 질문 만들기 연습\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/english-comm.html)에서.",
+    "raw": null,
+    "ai_generated": null
+  }
+}
