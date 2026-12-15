@@ -1,0 +1,60 @@
+# 공부정리 저장소(hangyul5753/-)의 과목 정리 페이지 → '대학 생활·학습' 기록 자동 반영
+# 실행: 공부정리에 올라오면 바로(공부정리 쪽 알림 워크플로) + 매일 한 번 + Actions 탭에서 직접
+# 필요한 비밀값: STUDY_REPO_TOKEN (공부정리 저장소 읽기 권한이 있는 토큰. 공부정리가 비공개라서 필요)
+name: 공부정리 가져오기
+
+on:
+  repository_dispatch:
+    types: [study-updated]
+  schedule:
+    - cron: '0 18 * * *' # 매일 03:00 KST
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write # 가져온 뒤 빌드·배포 실행
+
+concurrency:
+  group: sync-study
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 토큰 확인
+        env:
+          TOKEN: ${{ secrets.STUDY_REPO_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::STUDY_REPO_TOKEN 비밀값이 없음. 저장소 Settings → Secrets and variables → Actions에서 추가"
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
+        with:
+          repository: hangyul5753/-
+          token: ${{ secrets.STUDY_REPO_TOKEN }}
+          path: _study
+          fetch-depth: 0 # 페이지가 처음 올라온 날짜를 기록 날짜로 씀
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/sync-study.mjs _study
+      - name: 바뀐 기록 커밋 후 빌드·배포
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add content/experiences public/study
+          if git diff --cached --quiet; then
+            echo "바뀐 내용 없음"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "공부정리 자동 반영"
+          git push
+          # 이 워크플로가 올린 커밋은 push 이벤트를 만들지 않으므로 배포를 직접 실행
+          gh workflow run deploy.yml --ref main

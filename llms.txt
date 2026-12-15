@@ -1,6 +1,6 @@
 # 이한결 포트폴리오·경험 아카이브
 
-> 동국대학교 WISE캠퍼스 컴퓨터공학과 1학년 이한결의 경험 기록 저장소. 기록 4건. 웹사이트 https://hangyul5753.github.io/potolio/
+> 동국대학교 WISE캠퍼스 컴퓨터공학과 1학년 이한결의 경험 기록 저장소. 기록 10건. 웹사이트 https://hangyul5753.github.io/potolio/
 
 이 저장소의 경험 기록은 사람이 직접 쓴 사실. 기록에 없는 성과·수치·역할·활동을 만들지 않고, 답변에는 근거 기록의 id와 파일 경로를 함께 표시.
 작업 방법은 AGENTS.md, 데이터 형식은 DATA_SCHEMA.md, 디자인 규칙은 DESIGN.md.
@@ -14,8 +14,15 @@
 ## 카테고리별
 - [프로젝트](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/categories/project.json): 3건
 - [대회·수상](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/categories/award.json): 1건
+- [대학 생활·학습](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/categories/study.json): 6건
 
 ## 기록별
+- [컴퓨터공학 입문 기말 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-arduino-final.json): 2026.12, 대학 생활·학습. 원본 content/experiences/study-arduino-final/index.md
+- [English Communication 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-english-comm.json): 2026.12, 대학 생활·학습. 원본 content/experiences/study-english-comm/index.md
+- [일반수학 기말 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-math-final.json): 2026.12, 대학 생활·학습. 원본 content/experiences/study-math-final/index.md
+- [자기계발과 미래설계 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-selfdev.json): 2026.12, 대학 생활·학습. 원본 content/experiences/study-selfdev/index.md
+- [웹프로그래밍 기말 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-web-final.json): 2026.12, 대학 생활·학습. 원본 content/experiences/study-web-final/index.md
+- [의사소통과 글쓰기1 1~4주차 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-writing1-w1-4.json): 2026.12, 대학 생활·학습. 원본 content/experiences/study-writing1-w1-4/index.md
 - [KoAltQ 한국어 웹 대체텍스트 품질 판정 AI](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/koaltq.json): 2026.10.14 ~ 11.06, 프로젝트. 원본 content/experiences/koaltq/index.md
 - [2026 재맞고 경진대회 빌드업 부문 우수상](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/jaematgo-buildup-2026.json): 2026.10.12 ~ 11.24, 대회·수상. 원본 content/experiences/jaematgo-buildup-2026/index.md
 - [천탑: 유니티 모바일 탑 RPG](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/cheontap.json): 2026.10.08 ~ 진행 중, 프로젝트. 원본 content/experiences/cheontap/index.md

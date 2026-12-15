@@ -9,6 +9,12 @@
 <!-- archive:start -->
 | 경험 | 카테고리 | 기간 | 역할 | 기록 |
 | --- | --- | --- | --- | --- |
+| 컴퓨터공학 입문 기말 정리 | 대학 생활·학습 | 2026.12 |  | [study-arduino-final](content/experiences/study-arduino-final/index.md) |
+| English Communication 정리 | 대학 생활·학습 | 2026.12 |  | [study-english-comm](content/experiences/study-english-comm/index.md) |
+| 일반수학 기말 정리 | 대학 생활·학습 | 2026.12 |  | [study-math-final](content/experiences/study-math-final/index.md) |
+| 자기계발과 미래설계 정리 | 대학 생활·학습 | 2026.12 |  | [study-selfdev](content/experiences/study-selfdev/index.md) |
+| 웹프로그래밍 기말 정리 | 대학 생활·학습 | 2026.12 |  | [study-web-final](content/experiences/study-web-final/index.md) |
+| 의사소통과 글쓰기1 1~4주차 정리 | 대학 생활·학습 | 2026.12 |  | [study-writing1-w1-4](content/experiences/study-writing1-w1-4/index.md) |
 | ★ KoAltQ 한국어 웹 대체텍스트 품질 판정 AI | 프로젝트 | 2026.10.14 ~ 11.06 | EDA(데이터 분석), VLM 후보 모델 조사·선정 | [koaltq](content/experiences/koaltq/index.md) |
 | ★ 2026 재맞고 경진대회 빌드업 부문 우수상 | 대회·수상 | 2026.10.12 ~ 11.24 | 본선 발표 | [jaematgo-buildup-2026](content/experiences/jaematgo-buildup-2026/index.md) |
 | ★ 천탑: 유니티 모바일 탑 RPG | 프로젝트 | 2026.10.08 ~ 진행 중 | 기획, 클라이언트·서버 연동, 밸런스, 최적화, 아트 파이프라인 | [cheontap](content/experiences/cheontap/index.md) |

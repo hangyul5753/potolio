@@ -1,6 +1,6 @@
 # 이한결 경험 아카이브
 
-> 최종 수정 2026-12-06. 원본은 `content/`, 이 파일은 `npm run data`로 자동 생성
+> 최종 수정 2026-12-15. 원본은 `content/`, 이 파일은 `npm run data`로 자동 생성
 
 ## 이용 규칙
 
@@ -22,6 +22,12 @@
 
 | ID | 경험 | 카테고리 | 기간 |
 | --- | --- | --- | --- |
+| `study-arduino-final` | 컴퓨터공학 입문 기말 정리 | 대학 생활·학습 | 2026.12 |
+| `study-english-comm` | English Communication 정리 | 대학 생활·학습 | 2026.12 |
+| `study-math-final` | 일반수학 기말 정리 | 대학 생활·학습 | 2026.12 |
+| `study-selfdev` | 자기계발과 미래설계 정리 | 대학 생활·학습 | 2026.12 |
+| `study-web-final` | 웹프로그래밍 기말 정리 | 대학 생활·학습 | 2026.12 |
+| `study-writing1-w1-4` | 의사소통과 글쓰기1 1~4주차 정리 | 대학 생활·학습 | 2026.12 |
 | `koaltq` | KoAltQ 한국어 웹 대체텍스트 품질 판정 AI | 프로젝트 | 2026.10.14 ~ 11.06 |
 | `jaematgo-buildup-2026` | 2026 재맞고 경진대회 빌드업 부문 우수상 | 대회·수상 | 2026.10.12 ~ 11.24 |
 | `cheontap` | 천탑: 유니티 모바일 탑 RPG | 프로젝트 | 2026.10.08 ~ 진행 중 |
@@ -504,6 +510,175 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 5. **결과:** 평가 리더보드 최종 1위 (종합 0.98, 33팀). 웹페이지 점검 도구로 확장, 확신 높은 73.1%는 자동 판정(정확도 94.2%), 누구나 재현 가능하게 정리
 
 관련 프로젝트: [KoAltQ 한국어 웹 대체텍스트 품질 판정 AI](../koaltq/)
+
+</details>
+
+## 대학 생활·학습
+
+### 컴퓨터공학 입문 기말 정리
+
+- ID: `study-arduino-final`
+- 근거 파일: `content/experiences/study-arduino-final/index.md`
+- 카테고리: 대학 생활·학습
+- 기간: 2026.12
+- 태그: 공부 정리, 컴퓨터공학 입문
+- 무엇을 했는지: 컴퓨터공학 입문 기말고사 범위인 아두이노 실습을 정리한 공부 노트.
+- 링크:
+  - 정리 페이지: https://hangyul5753.github.io/potolio/study/arduino-final.html
+
+<details><summary>상세 기록</summary>
+
+##### 다룬 내용
+
+- 아두이노 기본 구조와 함수
+- 전기 기초: 옴의 법칙과 키르히호프 법칙
+- 디지털 출력과 PWM
+- 3색(RGB) LED
+- 초음파 센서(HC-SR04)
+- 터치 센서
+- 온습도 센서(DHT11)와 불쾌지수
+- 인체 감지(PIR) 센서와 마그네틱 스위치
+- 현관문 알람: 마그네틱 + PIR + 피에조
+- 자가점검 10문항
+
+전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/arduino-final.html)에서.
+
+</details>
+
+### English Communication 정리
+
+- ID: `study-english-comm`
+- 근거 파일: `content/experiences/study-english-comm/index.md`
+- 카테고리: 대학 생활·학습
+- 기간: 2026.12
+- 태그: 공부 정리, English Communication
+- 무엇을 했는지: English Communication 교재 Essential English Conversation Skills (Level C) Unit 1~10을 정리한 회화 공부 노트.
+- 링크:
+  - 정리 페이지: https://hangyul5753.github.io/potolio/study/english-comm.html
+
+<details><summary>상세 기록</summary>
+
+##### 다룬 내용
+
+- 단원 지도
+- Unit 1~6 문형
+- Unit 7 Like & Don't Like
+- Unit 8 Favorites
+- Unit 9 Love, Hate & In Between
+- Unit 10 How Often
+- 단원별 어휘
+- 교재에 적어 둔 답 고치기
+- 질문 만들기 연습
+
+전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/english-comm.html)에서.
+
+</details>
+
+### 일반수학 기말 정리
+
+- ID: `study-math-final`
+- 근거 파일: `content/experiences/study-math-final/index.md`
+- 카테고리: 대학 생활·학습
+- 기간: 2026.12
+- 태그: 공부 정리, 일반수학
+- 무엇을 했는지: 일반수학 기말고사 범위(3장 미분, 4장 도함수의 응용, 6장 역함수와 초월함수, 7장 부정적분과 정적분, 8장 여러 가지 적분법과 이상적분)를 장별로 정리한 공부 노트.
+- 링크:
+  - 정리 페이지: https://hangyul5753.github.io/potolio/study/math-final.html
+
+<details><summary>상세 기록</summary>
+
+##### 다룬 내용
+
+- 3장 미분과 도함수
+- 4장 도함수의 응용
+- 6장 역함수와 초월함수
+- 7장 부정적분과 정적분
+- 8장 여러 가지 적분법
+- 8.6 이상적분(특이적분)
+- 한눈에 보는 적분 공식표
+- 자가점검 12문항
+
+전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/math-final.html)에서.
+
+</details>
+
+### 자기계발과 미래설계 정리
+
+- ID: `study-selfdev`
+- 근거 파일: `content/experiences/study-selfdev/index.md`
+- 카테고리: 대학 생활·학습
+- 기간: 2026.12
+- 태그: 공부 정리, 자기계발과 미래설계
+- 무엇을 했는지: 자기계발과 미래설계1 강의 요약노트 2장(대학교육의 의미), 3장(대학생활과 자기계발), 6장(능동적인 학습태도)을 정리한 공부 노트.
+- 링크:
+  - 정리 페이지: https://hangyul5753.github.io/potolio/study/selfdev.html
+
+<details><summary>상세 기록</summary>
+
+##### 다룬 내용
+
+- 2장 대학교육의 의미
+- 3장 대학생활과 자기계발
+- 6장 능동적인 학습태도
+- 자가점검 10문항
+
+전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/selfdev.html)에서.
+
+</details>
+
+### 웹프로그래밍 기말 정리
+
+- ID: `study-web-final`
+- 근거 파일: `content/experiences/study-web-final/index.md`
+- 카테고리: 대학 생활·학습
+- 기간: 2026.12
+- 태그: 공부 정리, 웹프로그래밍
+- 무엇을 했는지: 웹프로그래밍 기말고사 범위(8장 박스 모델부터 18장 자바스크립트 객체까지)를 장별로 정리한 공부 노트.
+- 링크:
+  - 정리 페이지: https://hangyul5753.github.io/potolio/study/web-final.html
+
+<details><summary>상세 기록</summary>
+
+##### 다룬 내용
+
+- 8장 CSS 박스 모델
+- 9장 배경과 그러데이션
+- 10장 반응형 웹과 미디어 쿼리
+- 11장 플렉스박스 레이아웃
+- 12장 CSS 그리드 레이아웃
+- 13장 CSS 고급 선택자
+- 15장 자바스크립트와 첫 만남
+- 16장 자바스크립트 기본 문법
+- 17장 함수와 이벤트
+- 18장 자바스크립트와 객체
+- 자가점검 12문항
+
+전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/web-final.html)에서.
+
+</details>
+
+### 의사소통과 글쓰기1 1~4주차 정리
+
+- ID: `study-writing1-w1-4`
+- 근거 파일: `content/experiences/study-writing1-w1-4/index.md`
+- 카테고리: 대학 생활·학습
+- 기간: 2026.12
+- 태그: 공부 정리, 의사소통과 글쓰기1 1~4주차
+- 무엇을 했는지: 의사소통과 글쓰기1 1~4주차 강의(오리엔테이션, 글쓰기의 과정과 주제문, 자기 표현적 글쓰기와 자기소개서, 자기 관찰 에세이 실습)를 정리한 공부 노트.
+- 링크:
+  - 정리 페이지: https://hangyul5753.github.io/potolio/study/writing1-w1-4.html
+
+<details><summary>상세 기록</summary>
+
+##### 다룬 내용
+
+- 1주차 오리엔테이션
+- 2주차 글쓰기의 과정과 주제문
+- 3주차 자기 표현적 글쓰기
+- 4주차 활동과 실습
+- 자가점검 8문항
+
+전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/writing1-w1-4.html)에서.
 
 </details>
 

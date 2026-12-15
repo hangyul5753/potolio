@@ -1,12 +1,12 @@
 {
-  "data_updated": "2026-12-06",
+  "data_updated": "2026-12-15",
   "schema": "https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md",
   "rules": [
     "기록에 없는 성과·수치·역할·활동을 만들지 않음",
     "답변에는 근거 기록의 id와 source_path를 함께 표시",
     "skills는 사용자가 확인한 역량, ai_generated.inferred_skills는 AI 추론 역량으로 구분"
   ],
-  "count": 4,
+  "count": 10,
   "categories": [
     {
       "id": "project",
@@ -73,6 +73,132 @@
     }
   ],
   "experiences": [
+    {
+      "id": "study-arduino-final",
+      "title": "컴퓨터공학 입문 기말 정리",
+      "category": "study",
+      "category_name": "대학 생활·학습",
+      "period": "2026.12",
+      "date": {
+        "start": "2026-12",
+        "ongoing": false
+      },
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "컴퓨터공학 입문"
+      ],
+      "skills": [],
+      "summary": "컴퓨터공학 입문 기말고사 범위인 아두이노 실습을 정리한 공부 노트.",
+      "source_path": "content/experiences/study-arduino-final/index.md",
+      "json": "ai/experiences/study-arduino-final.json",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-arduino-final/"
+    },
+    {
+      "id": "study-english-comm",
+      "title": "English Communication 정리",
+      "category": "study",
+      "category_name": "대학 생활·학습",
+      "period": "2026.12",
+      "date": {
+        "start": "2026-12",
+        "ongoing": false
+      },
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "English Communication"
+      ],
+      "skills": [],
+      "summary": "English Communication 교재 Essential English Conversation Skills (Level C) Unit 1~10을 정리한 회화 공부 노트.",
+      "source_path": "content/experiences/study-english-comm/index.md",
+      "json": "ai/experiences/study-english-comm.json",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-english-comm/"
+    },
+    {
+      "id": "study-math-final",
+      "title": "일반수학 기말 정리",
+      "category": "study",
+      "category_name": "대학 생활·학습",
+      "period": "2026.12",
+      "date": {
+        "start": "2026-12",
+        "ongoing": false
+      },
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "일반수학"
+      ],
+      "skills": [],
+      "summary": "일반수학 기말고사 범위(3장 미분, 4장 도함수의 응용, 6장 역함수와 초월함수, 7장 부정적분과 정적분, 8장 여러 가지 적분법과 이상적분)를 장별로 정리한 공부 노트.",
+      "source_path": "content/experiences/study-math-final/index.md",
+      "json": "ai/experiences/study-math-final.json",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-math-final/"
+    },
+    {
+      "id": "study-selfdev",
+      "title": "자기계발과 미래설계 정리",
+      "category": "study",
+      "category_name": "대학 생활·학습",
+      "period": "2026.12",
+      "date": {
+        "start": "2026-12",
+        "ongoing": false
+      },
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "자기계발과 미래설계"
+      ],
+      "skills": [],
+      "summary": "자기계발과 미래설계1 강의 요약노트 2장(대학교육의 의미), 3장(대학생활과 자기계발), 6장(능동적인 학습태도)을 정리한 공부 노트.",
+      "source_path": "content/experiences/study-selfdev/index.md",
+      "json": "ai/experiences/study-selfdev.json",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-selfdev/"
+    },
+    {
+      "id": "study-web-final",
+      "title": "웹프로그래밍 기말 정리",
+      "category": "study",
+      "category_name": "대학 생활·학습",
+      "period": "2026.12",
+      "date": {
+        "start": "2026-12",
+        "ongoing": false
+      },
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "웹프로그래밍"
+      ],
+      "skills": [],
+      "summary": "웹프로그래밍 기말고사 범위(8장 박스 모델부터 18장 자바스크립트 객체까지)를 장별로 정리한 공부 노트.",
+      "source_path": "content/experiences/study-web-final/index.md",
+      "json": "ai/experiences/study-web-final.json",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-web-final/"
+    },
+    {
+      "id": "study-writing1-w1-4",
+      "title": "의사소통과 글쓰기1 1~4주차 정리",
+      "category": "study",
+      "category_name": "대학 생활·학습",
+      "period": "2026.12",
+      "date": {
+        "start": "2026-12",
+        "ongoing": false
+      },
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "의사소통과 글쓰기1 1~4주차"
+      ],
+      "skills": [],
+      "summary": "의사소통과 글쓰기1 1~4주차 강의(오리엔테이션, 글쓰기의 과정과 주제문, 자기 표현적 글쓰기와 자기소개서, 자기 관찰 에세이 실습)를 정리한 공부 노트.",
+      "source_path": "content/experiences/study-writing1-w1-4/index.md",
+      "json": "ai/experiences/study-writing1-w1-4.json",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-writing1-w1-4/"
+    },
     {
       "id": "koaltq",
       "title": "KoAltQ 한국어 웹 대체텍스트 품질 판정 AI",
