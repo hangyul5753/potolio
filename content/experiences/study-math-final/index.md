@@ -32,5 +32,6 @@ updated: 2026-12-16
 - 8.6 이상적분(특이적분)
 - 한눈에 보는 적분 공식표
 - 자가점검 12문항
+- 연습문제 27문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/math-final.html)에서.

@@ -31,5 +31,6 @@ updated: 2026-12-16
 - 5장 확률과 확률분포
 - 6장 이산확률분포
 - 자가점검 15문항
+- 연습문제 25문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/statistics.html)에서.

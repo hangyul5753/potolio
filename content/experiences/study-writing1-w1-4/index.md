@@ -29,5 +29,6 @@ updated: 2026-12-16
 - 3주차 자기 표현적 글쓰기
 - 4주차 활동과 실습
 - 자가점검 8문항
+- 연습문제 15문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/writing1-w1-4.html)에서.

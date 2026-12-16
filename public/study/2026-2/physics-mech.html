@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>일반물리학 1~7장 정리</title>
-<meta name="claude:search" content="일반물리학 1장~7장(단위와 벡터, 일차원·이차원 운동, 뉴턴의 운동법칙, 에너지, 운동량과 충돌, 회전 운동과 중력)을 장별로 정리한 공부 노트. 공식, 슬라이드 예제 풀이, 시험 포인트, 접히는 자가점검 문제가 있다. 역학 요약, 치트시트.">
+<meta name="claude:search" content="일반물리학 1장~7장(단위와 벡터, 일차원·이차원 운동, 뉴턴의 운동법칙, 에너지, 운동량과 충돌, 회전 운동과 중력)을 장별로 정리한 공부 노트. 공식, 슬라이드 예제 풀이, 시험 포인트, 접히는 자가점검 문제와 시험형 연습문제 27문항(버튼으로 랜덤 출제, 계산 문제는 숫자가 바뀜)가 있다. 역학 요약, 치트시트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -44,9 +44,18 @@ details[open] summary{margin-bottom:6px}
 .note{color:var(--mut);font-size:14px}
 .katex{font-size:1.06em}
 .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.prof{border:2px solid var(--acc);border-radius:16px;padding:20px 22px 14px;margin:30px 0 10px;background:var(--pale)}
+.prof h2{margin:0 0 14px}
+.pv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:900px){.pv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.pv{grid-template-columns:minmax(0,1fr)}}
+.pv div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.pv span{display:block;font-size:13.5px;color:var(--mut);line-height:1.4}
+.pv b{display:block;font-size:21px;color:var(--acc);margin:2px 0;white-space:nowrap}
+.pnote{font-size:14px;color:var(--mut);margin:12px 0 0}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>.prob{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}.prob details{border:0;padding:0;margin:8px 0 0}.prob summary{color:var(--acc);font-size:15px;min-height:24px}.prob .pq pre{margin:8px 0}.prob details pre{margin:6px 0}</style>
+<style id="rs-css">.rs-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--pale,var(--card));border-radius:12px;padding:12px 14px;margin:14px 0}.rs-bar button{font:inherit;font-size:15px;padding:8px 14px;border-radius:9px;border:1px solid var(--acc,var(--blue));background:var(--acc,var(--blue));color:var(--bg);cursor:pointer;font-weight:600}.rs-bar .rs-orig{background:transparent;color:var(--acc,var(--blue))}.rs-bar select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.rs-bar label{font-size:15px}.rs-info{flex-basis:100%;font-size:14px;color:var(--mut)}.rs-tag{display:inline-block;font-size:12.5px;font-weight:400;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:0 6px 4px 0;vertical-align:middle}.rs-gen .rs-tag{border-color:var(--acc,var(--blue));color:var(--acc,var(--blue))}.opts{display:block;margin-top:6px}.opts .o{display:block;padding-left:1.7em;text-indent:-1.7em;font-weight:400}.opts .ol{font-style:normal}@media print{.rs-bar{display:none}}</style>
 </head>
 <style>pre{background:var(--pale);border-radius:10px;padding:12px 16px;overflow-x:auto;font:14.5px/1.5 ui-monospace,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}.hero p{color:#fff;opacity:.9}</style>
 <body>
@@ -73,10 +82,26 @@ details[open] summary{margin-bottom:6px}
 </div></header>
 
 <nav><div class="scroll">
-<a href="#c1">1장 단위·벡터</a><a href="#c2">2장 일차원 운동</a><a href="#c3">3장 이차원 운동</a><a href="#c4">4장 뉴턴 법칙</a><a href="#c5">5장 에너지</a><a href="#c6">6장 운동량</a><a href="#c7">7장 회전·중력</a><a href="#quiz">자가점검</a>
+<a href="#prof"><b>교수님 지정 값</b></a><a href="#c1">1장 단위·벡터</a><a href="#c2">2장 일차원 운동</a><a href="#c3">3장 이차원 운동</a><a href="#c4">4장 뉴턴 법칙</a><a href="#c5">5장 에너지</a><a href="#c6">6장 운동량</a><a href="#c7">7장 회전·중력</a><a href="#quiz">자가점검</a><a href="#practice">연습문제</a>
 </div></nav>
 
 <main>
+<aside class="prof" id="prof" aria-labelledby="prof-h">
+<h2 id="prof-h">교수님 지정 값<small>시험 계산은 아래 값으로 합니다. 수업과 슬라이드 예제에서 정해 주신 반올림 값이에요.</small></h2>
+<div class="pv">
+<div><span>쿨롱 상수 k</span><b>9 × 10⁹</b><span>N·m²/C² · 수업</span></div>
+<div><span>진공 유전율 ε₀</span><b>9 × 10⁻¹²</b><span>C²/N·m² · 예제 16.4</span></div>
+<div><span>양성자 전하 e</span><b>1.6 × 10⁻¹⁹ C</b><span>전자는 −e · 예제 16.2</span></div>
+<div><span>양성자 질량 m<sub>p</sub></span><b>1.6 × 10⁻²⁷ kg</b><span>예제 16.2</span></div>
+<div><span>진공 투자율 μ₀</span><b>4π × 10⁻⁷</b><span>T·m/A · π는 그대로 · 수업</span></div>
+<div><span>가우스 환산</span><b>1 G = 10⁻⁴ T</b><span>1 T = 10⁴ G</span></div>
+<div><span>전자 질량 m<sub>e</sub></span><b>9.1 × 10⁻³¹ kg</b><span>수업</span></div>
+<div><span>중력 가속도 g</span><b>9.8 m/s²</b><span>수업 · 역학 문제 전부</span></div>
+</div>
+<ul class="pnote">
+<li>k와 ε₀는 서로 맞춘 값이 아니에요(1/(4πε₀) ≈ 8.84 × 10⁹). 문제에 k가 나오면 9 × 10⁹, ε₀가 나오면 9 × 10⁻¹²를 그대로 씁니다.</li>
+</ul>
+</aside>
 
 <section id="c1">
 <h2>1장 단위, 삼각함수, 벡터<small>SI 기본 단위, 차원 분석, 좌표계, 스칼라와 벡터, 벡터 성분</small></h2>
@@ -380,6 +405,45 @@ details[open] summary{margin-bottom:6px}
 <h2>자가점검 15문항<small>슬라이드 예제와 같은 유형입니다. 풀고 나서 펼쳐 확인하세요. g = 9.8 m/s².</small></h2>
 <div id="qs"></div>
 </section>
+<section id="practice">
+<h2>연습문제 27문항<small>물리 연습문제는 g = 9.8 m/s²로 계산합니다. 자가점검보다 한 단계 긴 시험형 문제(개념 객관식 + 여러 단계 계산)입니다. 정답·해설은 접혀 있습니다.</small></h2>
+<div class="pr-all">
+<h3>1장 단위, 삼각함수, 벡터</h3>
+<div class="prob"><div class="pq"><b>1.</b> 단진자의 주기 \(T\)가 줄의 길이 \(l\)과 중력 가속도 \(g\)에만 의존한다고 하자. \(T\propto l^a g^b\)에서 차원 분석으로 \(a, b\)를 구하시오.</div><details><summary>정답·해설</summary><div>\([T]=T\), \([l]=L\), \([g]=L/T^2\). \(T^1=L^{a+b}T^{-2b}\) → \(a+b=0\), \(-2b=1\) → \(b=-\tfrac12,\ a=\tfrac12\). 즉 \(T\propto\sqrt{l/g}\) (실제 식은 \(T=2\pi\sqrt{l/g}\), 상수 \(2\pi\)는 차원 분석으로 못 구함).</div></details></div>
+<div class="prob"><div class="pq"><b>2.</b> 다음 중 벡터량이 <b>아닌</b> 것은?<span class="opts"><span class="o">변위</span><span class="o">속도</span><span class="o">힘</span><span class="o" data-c="1">질량</span><span class="o">전기장</span></span></div><details><summary>정답·해설</summary><div><b class="oans"></b> 질량은 크기만 있는 스칼라입니다. 나머지는 크기와 방향이 있는 벡터.</div></details></div>
+<div class="prob" data-gen="p_vec"><div class="pq"><b>3.</b> \(\vec A\)는 크기 20.0 m, +x축에서 30.0° 방향이고 \(\vec B\)는 크기 40.0 m, 120° 방향이다. \(\vec R=\vec A+\vec B\)의 크기와 방향은?</div><details><summary>정답·해설</summary><div>\(A_x=17.3,\ A_y=10.0\), \(B_x=40\cos120°=-20.0,\ B_y=40\sin120°=34.6\).<br>\(R_x=-2.68,\ R_y=44.6\) → \(R=44.7\) m.<br>\(\tan^{-1}(44.6/-2.68)=-86.6°\)이 계산기에 나오지만 \(R_x<0,\ R_y>0\)이라 2사분면 → \(180°-86.6°=93.4°\).</div></details></div>
+<h3>2장 일차원 운동</h3>
+<div class="prob" data-gen="p_avg"><div class="pq"><b>4.</b> 동쪽으로 60.0 m를 10.0 s 동안 걸은 뒤 서쪽으로 20.0 m를 10.0 s 동안 걸었다. 평균 속력과 평균 속도는?</div><details><summary>정답·해설</summary><div>평균 속력 = 거리/시간 = \(80/20=4.00\) m/s.<br>평균 속도 = 변위/시간 = \((60-20)/20=2.00\) m/s, 동쪽.</div></details></div>
+<div class="prob"><div class="pq"><b>5.</b> 공을 연직 위로 던졌다. 최고점에서 공의 속도와 가속도로 옳은 것은?<span class="opts"><span class="o">둘 다 0</span><span class="o" data-c="1">속도 0, 가속도 0 아님</span><span class="o">속도 0 아님, 가속도 0</span><span class="o">둘 다 0 아님</span></span></div><details><summary>정답·해설</summary><div><b class="oans"></b> 최고점에서 \(v=0\)이지만 가속도는 계속 \(-g=-9.8\) m/s²입니다.</div></details></div>
+<div class="prob" data-gen="p_acc"><div class="pq"><b>6.</b> 정지해 있던 차가 2.00 m/s²로 일정하게 가속한다. 100 m를 지나는 순간의 속력과 걸린 시간은?</div><details><summary>정답·해설</summary><div>\(v^2=2a\Delta x=400\) → \(v=20.0\) m/s, \(t=v/a=10.0\) s.</div></details></div>
+<div class="prob" data-gen="p_bld"><div class="pq"><b>7.</b> 높이 45.0 m 건물 옥상에서 공을 10.0 m/s로 연직 위로 던졌다. 지면에 닿을 때까지 걸리는 시간과 그때 속도는? (위 +)</div><details><summary>정답·해설</summary><div>\(-45.0=10.0t-4.9t^2\) → \(4.9t^2-10.0t-45.0=0\) → \(t=\dfrac{10+\sqrt{100+882}}{9.8}=4.22\) s (음수 근은 버림).<br>\(v=10.0-9.8(4.22)=-31.3\) m/s (아래 방향). 검산: \(v^2=10^2+2(9.8)(45)=982\) → 31.3 m/s.</div></details></div>
+<h3>3장 이차원 운동</h3>
+<div class="prob"><div class="pq"><b>8.</b> 같은 높이에서 공 A는 수평으로 던지고, 공 B는 동시에 그냥 놓았다. 어느 공이 먼저 바닥에 닿는가? (공기 저항 무시)</div><details><summary>정답·해설</summary><div>동시에 닿습니다. 수평 운동과 연직 운동은 독립이라 두 공 모두 연직 방향으로 \(v_{y0}=0,\ a=-g\)인 같은 운동을 합니다.</div></details></div>
+<div class="prob" data-gen="p_proj"><div class="pq"><b>9.</b> 평지에서 25.0 m/s, 53.0°로 공을 찼다(sin53° = 0.8, cos53° = 0.6). 비행 시간, 수평 도달 거리, 최대 높이는?</div><details><summary>정답·해설</summary><div>\(v_x=15.0,\ v_{y0}=20.0\) m/s.<br>비행 시간 \(2v_{y0}/g=4.08\) s, 수평 거리 \(15.0\times4.08=61.2\) m (또는 \(R=v_0^2\sin106°/g\)).<br>최대 높이 \(v_{y0}^2/2g=400/19.6=20.4\) m.</div></details></div>
+<div class="prob"><div class="pq"><b>10.</b> 30°로 쏜 포물체와 수평 도달 거리가 같아지는 다른 발사 각도는? (같은 속력, 평지)</div><details><summary>정답·해설</summary><div>60°. \(R=v_0^2\sin2\theta/g\)에서 \(\sin60°=\sin120°\), 즉 \(\theta\)와 \(90°-\theta\)는 같은 \(R\)입니다.</div></details></div>
+<div class="prob" data-gen="p_river"><div class="pq"><b>11.</b> 강폭 80.0 m인 강에서 배가 물에 대해 4.00 m/s로 강을 똑바로 가로지르는 방향으로 향한다. 강물은 3.00 m/s로 흐른다. 지면에 대한 배의 속력, 건너는 시간, 하류로 떠내려간 거리는?</div><details><summary>정답·해설</summary><div>\(v=\sqrt{4^2+3^2}=5.00\) m/s. 가로지르는 성분이 4.00 m/s라 \(t=80/4=20.0\) s. 하류 거리 \(3.00\times20.0=60.0\) m.</div></details></div>
+<h3>4장 뉴턴의 운동법칙</h3>
+<div class="prob"><div class="pq"><b>12.</b> 책상 위에 책이 놓여 있다. '책의 무게'와 '책상이 책을 떠받치는 수직항력'은 작용·반작용 쌍인가?</div><details><summary>정답·해설</summary><div>아닙니다. 둘 다 <b>책 한 물체</b>에 작용하는 힘이라 평형을 이루는 것뿐입니다. 책의 무게(지구가 책을 당김)의 반작용은 <b>책이 지구를 당기는 힘</b>, 수직항력의 반작용은 <b>책이 책상을 누르는 힘</b>입니다.</div></details></div>
+<div class="prob" data-gen="p_inc"><div class="pq"><b>13.</b> 마찰 없는 30.0° 경사면 위 5.00 kg 물체를 경사면과 나란한 줄로 잡아 정지시켰다. 줄의 장력과 수직항력은?</div><details><summary>정답·해설</summary><div>\(T=mg\sin30°=5(9.8)(0.5)=24.5\) N, \(n=mg\cos30°=42.4\) N.</div></details></div>
+<div class="prob" data-gen="p_fric"><div class="pq"><b>14.</b> 수평 바닥의 20.0 kg 상자(\(\mu_s=0.500,\ \mu_k=0.400\)). (a) 상자를 움직이기 시작하는 최소 수평력은? (b) 움직인 뒤에도 그 힘으로 계속 밀면 가속도는?</div><details><summary>정답·해설</summary><div>\(n=mg=196\) N. (a) \(f_{s,max}=0.5(196)=98.0\) N. (b) \(f_k=0.4(196)=78.4\) N → \(a=(98.0-78.4)/20=0.980\) m/s².</div></details></div>
+<div class="prob" data-gen="p_atw"><div class="pq"><b>15.</b> 애트우드 기계에 \(m_1=2.00\) kg, \(m_2=3.00\) kg이 걸려 있다. 가속도와 줄의 장력은?</div><details><summary>정답·해설</summary><div>\(a=\dfrac{(3-2)(9.8)}{5}=1.96\) m/s² (\(m_2\)가 내려감).<br>\(T=\dfrac{2m_1m_2g}{m_1+m_2}=\dfrac{2(2)(3)(9.8)}{5}=23.5\) N. 검산: \(T-m_1g=m_1a\) → \(23.5-19.6=3.92=2(1.96)\) ✔</div></details></div>
+<h3>5장 에너지</h3>
+<div class="prob"><div class="pq"><b>16.</b> 등속 원운동하는 물체에 구심력이 하는 일은? 그 이유는?</div><details><summary>정답·해설</summary><div>0. 구심력은 항상 중심 방향, 변위(속도)는 접선 방향이라 \(\theta=90°\), \(W=Fd\cos90°=0\). 그래서 속력(운동에너지)이 변하지 않습니다.</div></details></div>
+<div class="prob" data-gen="p_work"><div class="pq"><b>17.</b> 정지한 10.0 kg 상자를 수평 위 37.0° 방향으로 100 N 힘으로 5.00 m 끌었다(\(\mu_k=0.200\), sin37° = 0.6, cos37° = 0.8). 끈 힘의 일, 마찰력의 일, 나중 속력은?</div><details><summary>정답·해설</summary><div>\(n=mg-F\sin37°=98-60=38.0\) N, \(f_k=0.2(38)=7.60\) N.<br>\(W_F=100(0.8)(5)=400\) J, \(W_f=-7.60(5)=-38.0\) J, \(W_{net}=362\) J.<br>\(\tfrac12(10)v^2=362\) → \(v=8.51\) m/s. (수직항력이 줄어드는 것이 함정, 예 5.2 b 유형)</div></details></div>
+<div class="prob" data-gen="p_coast"><div class="pq"><b>18.</b> 높이 20.0 m 지점에서 정지 상태로 출발한 롤러코스터가 마찰 없이 내려온다. 높이 5.00 m 지점의 속력은? 질량은 필요한가?</div><details><summary>정답·해설</summary><div>\(mg(20)=mg(5)+\tfrac12mv^2\) → \(v=\sqrt{2(9.8)(15)}=17.1\) m/s. 양변의 \(m\)이 지워져 질량은 필요 없습니다.</div></details></div>
+<div class="prob" data-gen="p_spring"><div class="pq"><b>19.</b> 1.00 kg 물체가 3.00 m/s로 마찰 없는 면을 미끄러져 \(k=900\) N/m 용수철에 부딪쳤다. 최대 압축 길이는?</div><details><summary>정답·해설</summary><div>\(\tfrac12mv^2=\tfrac12kx^2\) → \(x=v\sqrt{m/k}=3\sqrt{1/900}=0.100\) m = 10.0 cm.</div></details></div>
+<h3>6장 운동량, 충격량, 충돌</h3>
+<div class="prob" data-gen="p_imp"><div class="pq"><b>20.</b> 0.500 kg 공에 작용한 힘–시간 그래프가 최대 2000 N, 지속 시간 0.0100 s인 삼각형이다. 공이 처음 정지해 있었다면 나중 속력은?</div><details><summary>정답·해설</summary><div>충격량 = 그래프 넓이 = \(\tfrac12(0.0100)(2000)=10.0\) N·s = \(\Delta p\) → \(v=10.0/0.500=20.0\) m/s.</div></details></div>
+<div class="prob" data-gen="p_bullet"><div class="pq"><b>21.</b> 10.0 g 총알이 400 m/s로 마찰 없는 면 위에 정지한 2.00 kg 나무토막에 박혔다. (a) 직후 속도 (b) 잃은 운동에너지 (c) 나무토막이 줄에 매달린 탄동진자였다면 올라가는 높이는?</div><details><summary>정답·해설</summary><div>(a) \(0.01(400)=2.01V\) → \(V=1.99\) m/s. (b) 처음 \(\tfrac12(0.01)(400^2)=800\) J, 나중 \(\tfrac12(2.01)(1.99^2)=3.98\) J → 약 796 J 손실(99% 이상, 완전 비탄성). (c) \(h=V^2/2g=0.202\) m.</div></details></div>
+<div class="prob" data-gen="p_el"><div class="pq"><b>22.</b> 질량이 같은 두 공이 일직선 위에서 탄성 충돌한다. A는 2.00 m/s, B는 정지. 충돌 후 각각의 속도는?</div><details><summary>정답·해설</summary><div>A 0, B 2.00 m/s (속도 교환). 운동량 \(2=v_A+v_B\), 탄성 조건 \(2-0=-(v_A-v_B)\) → \(v_B=2,\ v_A=0\).</div></details></div>
+<div class="prob"><div class="pq"><b>23.</b> 에어백이 운전자를 보호하는 원리를 충격량-운동량 정리로 설명하시오.</div><details><summary>정답·해설</summary><div>멈추는 데 필요한 \(\Delta p\)는 같지만 \(F_{av}\Delta t=\Delta p\)에서 충돌 시간 \(\Delta t\)를 늘려 평균 힘 \(F_{av}\)을 줄입니다.</div></details></div>
+<h3>7장 회전 운동과 중력</h3>
+<div class="prob" data-gen="p_rpm"><div class="pq"><b>24.</b> 반지름 0.200 m 바퀴가 300 rpm으로 돈다. 각속도, 가장자리 점의 접선 속력과 구심 가속도는?</div><details><summary>정답·해설</summary><div>\(\omega=300\times2\pi/60=10\pi=31.4\) rad/s, \(v_t=r\omega=6.28\) m/s, \(a_c=r\omega^2=0.2(31.4)^2=197\) m/s².</div></details></div>
+<div class="prob" data-gen="p_curve"><div class="pq"><b>25.</b> 반지름 50.0 m인 평평한 커브에서 타이어와 도로의 \(\mu_s=0.800\)일 때 미끄러지지 않는 최대 속력은?</div><details><summary>정답·해설</summary><div>\(\mu_smg=mv^2/r\) → \(v=\sqrt{\mu_sgr}=\sqrt{0.8(9.8)(50)}=19.8\) m/s.</div></details></div>
+<div class="prob" data-gen="p_vc"><div class="pq"><b>26.</b> 0.500 kg 돌을 1.00 m 줄에 매달아 연직면에서 돌린다. (a) 최고점을 지나기 위한 최소 속력 (b) 최저점 속력이 6.00 m/s일 때 줄의 장력은?</div><details><summary>정답·해설</summary><div>(a) \(mg=mv^2/r\) → \(v=\sqrt{gr}=3.13\) m/s. (b) \(T-mg=mv^2/r\) → \(T=4.90+0.5(36)/1=22.9\) N.</div></details></div>
+<div class="prob" data-gen="p_sat"><div class="pq"><b>27.</b> 지표에서 지구 반지름 \(R_E\)만큼 올라간 높이에서 중력 가속도는? 무게 600 N인 사람의 그곳 무게는?</div><details><summary>정답·해설</summary><div>\(g'=\dfrac{GM_E}{(2R_E)^2}=\dfrac g4=2.45\) m/s², 무게 \(600/4=150\) N.</div></details></div>
+</div>
+</section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -390,6 +454,155 @@ const Q=[["\\(x\\)는 길이, \\(v\\)는 속도, \\(t\\)는 시간일 때 식 \\
 document.getElementById('qs').innerHTML=Q.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary>${q[1]}</details>`).join('');
 const go=()=>{try{renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false})}catch(e){}};
 if(window.renderMathInElement)go();else window.addEventListener('load',go);
+}
+</script>
+<script id="rs-js">
+/* 랜덤 문제 세트: 섞기 + 문항 수 선택 + 숫자 바꾸는 계산 문제 */
+const R={
+ ri:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+ pick:a=>a[Math.floor(Math.random()*a.length)],
+ shuf:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+ sup:e=>'10<sup>'+String(e).replace('-','−')+'</sup>',
+ /* 유효숫자 s자리. 아주 크거나 작으면 a × 10ⁿ */
+ f:(x,s=3)=>{if(!isFinite(x))return '—';if(x===0)return '0';const a=Math.abs(x);
+  if(a>=1e-3&&a<1e4){let t=x.toPrecision(s);if(/e/.test(t))t=String(Math.round(x));return t.replace('-','−')}
+  let e=Math.floor(Math.log10(a)),m=x/Math.pow(10,e);if(Math.abs(+m.toPrecision(s))>=10){m/=10;e++}
+  return m.toPrecision(s).replace('-','−')+' × '+R.sup(e)},
+ n:(x,d=2)=>{const t=(+x.toFixed(d)).toString();return t.replace('-','−')},
+ C:(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},
+ fact:n=>n<=1?1:n*R.fact(n-1),
+ esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),
+ code:s=>'<pre>'+R.esc(s)+'</pre>', k:s=>'<code>'+R.esc(s)+'</code>'
+};
+const CIRC='①②③④⑤⑥';
+function labelOpts(el,shuffle){
+ el.querySelectorAll('.opts').forEach(box=>{
+  let os=[...box.children];if(shuffle){os=R.shuf(os);os.forEach(o=>box.appendChild(o))}
+  let ans='';os.forEach((o,i)=>{let l=o.querySelector('.ol');if(!l){l=document.createElement('i');l.className='ol';o.prepend(l)}l.textContent=CIRC[i]+' ';if(o.dataset.c)ans=CIRC[i]+' '+o.textContent.slice(2)});
+  const p=box.closest('.prob,.q,details')||el;p.querySelectorAll('.oans').forEach(b=>b.textContent='정답 '+ans+'.')
+ })
+}
+function grpOf(el){let n=el;while(n&&n!==document.body){let p=n.previousElementSibling;while(p){if(/^H[23]$/.test(p.tagName))return (p.firstChild&&p.firstChild.textContent||p.textContent).trim();p=p.previousElementSibling}n=n.parentElement}return ''}
+/* o: {box, sel, num(el,n), gens:[{keys:[...], g:'그룹', make:()=>[q,a]}], build(n,q,a,g), sizes:[10,15,20], def:10, title} */
+function RandSet(o){
+ const box=o.box;if(!box)return;
+ const st=[...box.querySelectorAll(o.sel)];
+ st.forEach(el=>{el.dataset.grp=el.dataset.grp||grpOf(el);labelOpts(el,false)});
+ const gens=o.gens||[],cover=new Set(gens.flatMap(g=>g.keys||[]));
+ const pool=st.filter(el=>!cover.has(el.dataset.gen));
+ const total=pool.length+gens.length;
+ const sizes=(o.sizes||[10,15,20]).filter(s=>s<total);
+ const bar=document.createElement('div');bar.className='rs-bar';
+ bar.innerHTML=`<button type="button" class="rs-new">🎲 ${o.title||'새 문제 세트'}</button><label>문항 수 <select>${sizes.map(s=>`<option value="${s}"${s===(o.def||10)?' selected':''}>${s}문항</option>`).join('')}<option value="all"${sizes.includes(o.def||10)?'':' selected'}>전체 ${total}문항</option></select></label><button type="button" class="rs-orig" hidden>원래 문제로</button><span class="rs-info">${gens.length?`버튼을 누를 때마다 순서와 보기가 섞이고, 계산 문제 ${gens.length}종은 숫자가 새로 바뀌어 정답·풀이도 다시 계산됩니다.`:'버튼을 누를 때마다 문제 순서와 보기가 섞이고 일부만 뽑아 출제됩니다.'}</span>`;
+ const out=document.createElement('div');out.className='rs-out';out.hidden=true;
+ box.parentNode.insertBefore(bar,box);box.parentNode.insertBefore(out,box);
+ const sel=bar.querySelector('select'),orig=bar.querySelector('.rs-orig'),info=bar.querySelector('.rs-info');
+ bar.querySelector('.rs-new').onclick=()=>{
+  const want=sel.value==='all'?total:+sel.value;
+  const cand=R.shuf([...pool.map(el=>({el})),...gens.map(g=>({g}))]).slice(0,want);
+  out.innerHTML='';let ng=0;
+  cand.forEach((c,i)=>{let el;
+   if(c.el){el=c.el.cloneNode(true);el.removeAttribute('id');el.querySelectorAll('details').forEach(d=>d.open=false);labelOpts(el,true);o.num(el,i+1)}
+   else{let qa;try{qa=c.g.make()}catch(e){qa=['(문제 생성 오류)',String(e)]}ng++;
+    const t=document.createElement('template');t.innerHTML=o.build(i+1,qa[0],qa[1],c.g.g).trim();el=t.content.firstElementChild;el.classList.add('rs-gen')}
+   if(o.tag!==false){const g=c.el?c.el.dataset.grp:c.g.g;if(g){const s=document.createElement('span');s.className='rs-tag';s.textContent=g+(c.g?' · 새 숫자':'');const h=el.querySelector(o.tagIn||'*')||el,r=o.tagAfter&&h.querySelector(o.tagAfter);if(r){r.after(' ',s)}else h.prepend(s)}}
+   out.appendChild(el)});
+  out.hidden=false;box.hidden=true;orig.hidden=false;
+  info.textContent=`${total}문항 중 ${want}문항을 무작위로 뽑았어요${ng?` (숫자가 새로 바뀐 계산 문제 ${ng}개)`:''}. 다시 누르면 새 세트가 나옵니다.`;
+  if(o.after)o.after(out);bar.scrollIntoView({block:'start'})};
+ orig.onclick=()=>{out.hidden=true;box.hidden=false;orig.hidden=true;out.innerHTML='';info.textContent='원래 문제를 보고 있어요.'};
+}
+
+{
+const g=9.8,f=R.f,ri=R.ri,pk=R.pick;
+const ANG={30:[0.5,0.866],37:[0.6,0.8],45:[0.707,0.707],53:[0.8,0.6],60:[0.866,0.5]};
+const angTxt=t=>t==37||t==53?` (sin${t}° = ${ANG[t][0]}, cos${t}° = ${ANG[t][1]})`:'';
+const sinD=t=>t==37||t==53?ANG[t][0]:Math.sin(t*Math.PI/180), cosD=t=>t==37||t==53?ANG[t][1]:Math.cos(t*Math.PI/180);
+const GENS=[
+{keys:['p_vec'],g:'1장 단위, 삼각함수, 벡터',make(){
+ const A=pk([10,15,20,25,30]),B=pk([20,30,40,50]),ta=pk([0,30,45,60]),tb=pk([90,120,135,150,210,240]);
+ const ax=A*Math.cos(ta*Math.PI/180),ay=A*Math.sin(ta*Math.PI/180),bx=B*Math.cos(tb*Math.PI/180),by=B*Math.sin(tb*Math.PI/180);
+ const rx=ax+bx,ry=ay+by,Rm=Math.hypot(rx,ry);let th=Math.atan2(ry,rx)*180/Math.PI;if(th<0)th+=360;
+ const raw=Math.atan(ry/rx)*180/Math.PI;
+ return [`\\(\\vec A\\)는 크기 ${A}.0 m, +x축에서 ${ta}° 방향이고 \\(\\vec B\\)는 크기 ${B}.0 m, ${tb}° 방향이다. \\(\\vec R=\\vec A+\\vec B\\)의 크기와 방향(+x축에서 반시계 방향 각)은?`,
+ `A<sub>x</sub> = ${f(ax)}, A<sub>y</sub> = ${f(ay)}, B<sub>x</sub> = ${f(bx)}, B<sub>y</sub> = ${f(by)} (m)<br>R<sub>x</sub> = ${f(rx)}, R<sub>y</sub> = ${f(ry)} → R = ${f(Rm)} m<br>tan⁻¹(R<sub>y</sub>/R<sub>x</sub>) = ${R.n(raw,1)}°${rx<0?` 이지만 R<sub>x</sub> &lt; 0이라 180°를 더함`:''} → 방향 <b>${R.n(th,1)}°</b>${ry<0&&rx>0?' (4사분면, −'+R.n(360-th,1)+'°와 같음)':''}`]}},
+{keys:['p_avg'],g:'2장 일차원 운동',make(){
+ const d1=pk([40,50,60,70,80,90]),d2=pk([10,20,30].filter(x=>x<d1)),t1=pk([8,10,12,15]),t2=pk([5,10,20]);
+ return [`동쪽으로 ${d1}.0 m를 ${t1}.0 s 동안 걸은 뒤 서쪽으로 ${d2}.0 m를 ${t2}.0 s 동안 걸었다. 평균 속력과 평균 속도는?`,
+ `평균 속력 = 전체 거리/시간 = ${d1+d2}/${t1+t2} = <b>${f((d1+d2)/(t1+t2))} m/s</b><br>평균 속도 = 변위/시간 = (${d1} − ${d2})/${t1+t2} = <b>${f((d1-d2)/(t1+t2))} m/s, 동쪽</b>`]}},
+{keys:['p_acc'],g:'2장 일차원 운동',make(){
+ const a=pk([1.5,2,2.5,3,4,5]),d=pk([50,80,100,120,150,200]),v=Math.sqrt(2*a*d);
+ return [`정지해 있던 차가 ${f(a)} m/s²로 일정하게 가속한다. ${d} m를 지나는 순간의 속력과 걸린 시간은?`,
+ `v² = 2aΔx = 2(${a})(${d}) = ${2*a*d} → <b>v = ${f(v)} m/s</b>, t = v/a = <b>${f(v/a)} s</b>`]}},
+{keys:['p_bld'],g:'2장 일차원 운동',make(){
+ const h=pk([20,30,40,45,50,60]),v0=pk([5,8,10,12,15]),t=(v0+Math.sqrt(v0*v0+2*g*h))/g,v=v0-g*t;
+ return [`높이 ${h}.0 m 건물 옥상에서 공을 ${v0}.0 m/s로 연직 위로 던졌다. 지면에 닿을 때까지 걸리는 시간과 그때 속도는? (위 +, g = 9.8 m/s²)`,
+ `−${h} = ${v0}t − 4.9t² → 4.9t² − ${v0}t − ${h} = 0 → t = [${v0} + √(${v0*v0} + ${f(19.6*h,4)})]/9.8 = <b>${f(t)} s</b> (음수 근은 버림)<br>v = ${v0} − 9.8(${f(t)}) = <b>${f(v)} m/s</b> (아래 방향). 검산: v² = ${v0}² + 2(9.8)(${h}) → ${f(Math.sqrt(v0*v0+2*g*h))} m/s`]}},
+{keys:['p_proj'],g:'3장 이차원 운동',make(){
+ const v=pk([15,20,25,30,35]),t=pk([30,37,45,53,60]),vx=v*cosD(t),vy=v*sinD(t),T=2*vy/g;
+ return [`평지에서 ${v}.0 m/s, ${t}.0°로 공을 찼다${angTxt(t)}. 비행 시간, 수평 도달 거리, 최대 높이는?`,
+ `v<sub>x</sub> = ${f(vx)}, v<sub>y0</sub> = ${f(vy)} m/s<br>비행 시간 2v<sub>y0</sub>/g = <b>${f(T)} s</b>, 수평 거리 ${f(vx)} × ${f(T)} = <b>${f(vx*T)} m</b><br>최대 높이 v<sub>y0</sub>²/2g = <b>${f(vy*vy/(2*g))} m</b>`]}},
+{keys:['p_river'],g:'3장 이차원 운동',make(){
+ const b=pk([3,4,5,6,8]),w=pk([1.5,2,2.5,3,4]),W=pk([60,80,90,100,120]);
+ return [`강폭 ${W}.0 m인 강에서 배가 물에 대해 ${f(b)} m/s로 강을 똑바로 가로지르는 방향으로 향한다. 강물은 ${f(w)} m/s로 흐른다. 지면에 대한 배의 속력, 건너는 시간, 하류로 떠내려간 거리는?`,
+ `v = √(${b}² + ${w}²) = <b>${f(Math.hypot(b,w))} m/s</b>. 가로지르는 성분이 ${b} m/s라 t = ${W}/${b} = <b>${f(W/b)} s</b>. 하류 거리 ${w} × ${f(W/b)} = <b>${f(w*W/b)} m</b>`]}},
+{keys:['p_inc'],g:'4장 뉴턴의 운동법칙',make(){
+ const m=pk([2,3,4,5,8,10]),t=pk([30,37,45,53,60]);
+ return [`마찰 없는 ${t}.0° 경사면 위 ${m}.00 kg 물체를 경사면과 나란한 줄로 잡아 정지시켰다${angTxt(t)}. 줄의 장력과 수직항력은?`,
+ `T = mg sin${t}° = ${m}(9.8)(${R.n(sinD(t),3)}) = <b>${f(m*g*sinD(t))} N</b>, n = mg cos${t}° = <b>${f(m*g*cosD(t))} N</b>`]}},
+{keys:['p_fric'],g:'4장 뉴턴의 운동법칙',make(){
+ const m=pk([10,15,20,25,30,40]),ms=pk([0.4,0.5,0.6,0.7]),mk=+(ms-pk([0.1,0.2])).toFixed(1),n=m*g;
+ return [`수평 바닥의 ${m}.0 kg 상자(μ<sub>s</sub> = ${ms}, μ<sub>k</sub> = ${mk}). (a) 상자를 움직이기 시작하는 최소 수평력은? (b) 움직인 뒤에도 그 힘으로 계속 밀면 가속도는?`,
+ `n = mg = ${f(n)} N. (a) f<sub>s,max</sub> = ${ms}(${f(n)}) = <b>${f(ms*n)} N</b>. (b) f<sub>k</sub> = ${mk}(${f(n)}) = ${f(mk*n)} N → a = (${f(ms*n)} − ${f(mk*n)})/${m} = <b>${f((ms-mk)*g)} m/s²</b>`]}},
+{keys:['p_atw'],g:'4장 뉴턴의 운동법칙',make(){
+ const m1=pk([1,1.5,2,3,4]),m2=m1+pk([0.5,1,2,3]),a=(m2-m1)*g/(m1+m2),T=2*m1*m2*g/(m1+m2);
+ return [`애트우드 기계에 m<sub>1</sub> = ${f(m1)} kg, m<sub>2</sub> = ${f(m2)} kg이 걸려 있다. 가속도와 줄의 장력은?`,
+ `a = (m<sub>2</sub> − m<sub>1</sub>)g/(m<sub>1</sub> + m<sub>2</sub>) = (${m2-m1})(9.8)/${m1+m2} = <b>${f(a)} m/s²</b> (m<sub>2</sub>가 내려감)<br>T = 2m<sub>1</sub>m<sub>2</sub>g/(m<sub>1</sub> + m<sub>2</sub>) = <b>${f(T)} N</b>. 검산: T − m<sub>1</sub>g = ${f(T-m1*g)} = m<sub>1</sub>a ✔`]}},
+{keys:['p_work'],g:'5장 에너지',make(){
+ let m,F;do{m=pk([5,8,10,12,15]);F=pk([40,50,60,80,100])}while(m*g-0.6*F<=5||0.8*F<=0.3*(m*g-0.6*F));
+ const d=pk([3,4,5,6]),mk=pk([0.1,0.2,0.3]),n=m*g-0.6*F,fk=mk*n,Wf=0.8*F*d,Wn=Wf-fk*d;
+ return [`정지한 ${m}.0 kg 상자를 수평 위 37.0° 방향으로 ${F} N 힘으로 ${d}.00 m 끌었다(μ<sub>k</sub> = ${mk}, sin37° = 0.6, cos37° = 0.8). 끈 힘의 일, 마찰력의 일, 나중 속력은?`,
+ `n = mg − F sin37° = ${f(m*g)} − ${f(0.6*F)} = ${f(n)} N, f<sub>k</sub> = ${f(fk)} N<br>W<sub>F</sub> = ${F}(0.8)(${d}) = <b>${f(Wf)} J</b>, W<sub>f</sub> = <b>−${f(fk*d)} J</b>, W<sub>net</sub> = ${f(Wn)} J<br>½(${m})v² = ${f(Wn)} → <b>v = ${f(Math.sqrt(2*Wn/m))} m/s</b> (수직항력이 줄어드는 것이 함정)`]}},
+{keys:['p_coast'],g:'5장 에너지',make(){
+ const h1=pk([15,20,25,30,40,50]),h2=pk([0,5,8,10,12].filter(x=>x<h1));
+ return [`높이 ${h1}.0 m 지점에서 정지 상태로 출발한 롤러코스터가 마찰 없이 내려온다. 높이 ${h2}.0 m 지점의 속력은? 질량은 필요한가?`,
+ `mg(${h1}) = mg(${h2}) + ½mv² → v = √(2(9.8)(${h1-h2})) = <b>${f(Math.sqrt(2*g*(h1-h2)))} m/s</b>. 질량은 양변에서 지워져 필요 없음.`]}},
+{keys:['p_spring'],g:'5장 에너지',make(){
+ const m=pk([0.5,1,2,4]),v=pk([1.5,2,3,4]),k=pk([200,400,500,800,900,1600]),x=v*Math.sqrt(m/k);
+ return [`${f(m)} kg 물체가 ${f(v)} m/s로 마찰 없는 면을 미끄러져 k = ${k} N/m 용수철에 부딪쳤다. 최대 압축 길이는?`,
+ `½mv² = ½kx² → x = v√(m/k) = ${v}√(${m}/${k}) = <b>${f(x)} m</b> (= ${f(x*100)} cm)`]}},
+{keys:['p_imp'],g:'6장 운동량, 충격량, 충돌',make(){
+ const F=pk([1000,1500,2000,2500,3000]),dt=pk([0.004,0.005,0.01,0.02]),m=pk([0.2,0.4,0.5,1]),I=0.5*F*dt;
+ return [`${f(m)} kg 공에 작용한 힘–시간 그래프가 최대 ${F} N, 지속 시간 ${dt} s인 삼각형이다. 공이 처음 정지해 있었다면 나중 속력은?`,
+ `충격량 = 넓이 = ½(${dt})(${F}) = ${f(I)} N·s = Δp → <b>v = ${f(I/m)} m/s</b>`]}},
+{keys:['p_bullet'],g:'6장 운동량, 충격량, 충돌',make(){
+ const mb=pk([5,8,10,15,20])/1000,v=pk([300,350,400,500]),M=pk([1,1.5,2,3,4]),V=mb*v/(mb+M),K0=0.5*mb*v*v,K1=0.5*(mb+M)*V*V;
+ return [`${mb*1000} g 총알이 ${v} m/s로 마찰 없는 면 위에 정지한 ${f(M)} kg 나무토막에 박혔다. (a) 직후 속도 (b) 잃은 운동에너지 (c) 나무토막이 탄동진자였다면 올라가는 높이는?`,
+ `(a) ${mb}(${v}) = ${R.n(mb+M,3)}V → <b>V = ${f(V)} m/s</b><br>(b) 처음 ${f(K0)} J, 나중 ${f(K1)} J → <b>${f(K0-K1)} J 손실</b> (완전 비탄성)<br>(c) h = V²/2g = <b>${f(V*V/(2*g))} m</b>`]}},
+{keys:['p_el'],g:'6장 운동량, 충격량, 충돌',make(){
+ const m1=pk([1,2,3,4]),m2=pk([1,2,3,4,6]),v=pk([2,3,4,6]),v1=(m1-m2)/(m1+m2)*v,v2=2*m1/(m1+m2)*v;
+ return [`${m1}.0 kg 공 A가 ${v}.0 m/s로 정지한 ${m2}.0 kg 공 B와 일직선 위에서 탄성 충돌한다. 충돌 후 각각의 속도는?`,
+ `1차원 탄성 충돌 공식: v<sub>A</sub> = (m<sub>1</sub> − m<sub>2</sub>)/(m<sub>1</sub> + m<sub>2</sub>)·v = <b>${f(v1)} m/s</b>, v<sub>B</sub> = 2m<sub>1</sub>/(m<sub>1</sub> + m<sub>2</sub>)·v = <b>${f(v2)} m/s</b>${m1===m2?' (질량이 같아 속도 교환)':v1<0?' (A는 튕겨 나옴)':''}<br>검산: 운동량 ${m1*v} = ${f(m1*v1+m2*v2)}, 상대속도 ${v} = ${f(v2-v1)}`]}},
+{keys:['p_rpm'],g:'7장 회전 운동과 중력',make(){
+ const rpm=pk([60,120,180,240,300,600]),r=pk([0.1,0.15,0.2,0.3,0.5]),w=rpm*2*Math.PI/60;
+ return [`반지름 ${r} m 바퀴가 ${rpm} rpm으로 돈다. 각속도, 가장자리 점의 접선 속력과 구심 가속도는?`,
+ `ω = ${rpm} × 2π/60 = <b>${f(w)} rad/s</b>, v<sub>t</sub> = rω = <b>${f(r*w)} m/s</b>, a<sub>c</sub> = rω² = <b>${f(r*w*w)} m/s²</b>`]}},
+{keys:['p_curve'],g:'7장 회전 운동과 중력',make(){
+ const r=pk([30,40,50,60,80,100,120]),mu=pk([0.5,0.6,0.7,0.8,0.9]);
+ return [`반지름 ${r}.0 m인 평평한 커브에서 μ<sub>s</sub> = ${mu}일 때 미끄러지지 않는 최대 속력은?`,
+ `μ<sub>s</sub>mg = mv²/r → v = √(μ<sub>s</sub>gr) = √(${mu}·9.8·${r}) = <b>${f(Math.sqrt(mu*g*r))} m/s</b>`]}},
+{keys:['p_vc'],g:'7장 회전 운동과 중력',make(){
+ const m=pk([0.2,0.3,0.5,1]),L=pk([0.5,0.8,1,1.2]),vb=pk([5,6,7,8]);
+ return [`${f(m)} kg 돌을 ${L} m 줄에 매달아 연직면에서 돌린다. (a) 최고점을 지나기 위한 최소 속력 (b) 최저점 속력이 ${vb}.00 m/s일 때 줄의 장력은?`,
+ `(a) mg = mv²/r → v = √(gr) = <b>${f(Math.sqrt(g*L))} m/s</b><br>(b) T − mg = mv²/r → T = ${f(m*g)} + ${f(m*vb*vb/L)} = <b>${f(m*g+m*vb*vb/L)} N</b>`]}},
+{keys:['p_sat'],g:'7장 회전 운동과 중력',make(){
+ const k=pk([0.5,1,2,3]),W=pk([500,600,700,800]),fac=1/((1+k)**2);
+ return [`지표에서 지구 반지름의 ${k}배(${k}R<sub>E</sub>) 높이에서 중력 가속도는? 지표에서 무게 ${W} N인 사람의 그곳 무게는?`,
+ `g' = GM/(R<sub>E</sub> + ${k}R<sub>E</sub>)² = g/${R.n((1+k)**2,2)} = <b>${f(g*fac)} m/s²</b>, 무게 <b>${f(W*fac)} N</b>`]}},
+];
+
+RandSet({box:document.querySelector('#practice .pr-all'),sel:'.prob',num:(el,n)=>{el.querySelector('.pq>b').textContent=n+'.'},gens:GENS,tagIn:'.pq',tagAfter:'b',build:(n,q,a)=>`<div class="prob"><div class="pq"><b>${n}.</b> ${q}</div><details><summary>정답·해설</summary><div>${a}</div></details></div>`,after:o=>{if(window.renderMathInElement)renderMathInElement(o,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}});
+RandSet({box:document.getElementById('qs'),sel:'details',title:'자가점검 섞기',def:10,tag:false,num:(el,n)=>{const s=el.querySelector('summary');s.innerHTML=s.innerHTML.replace(/^\d+\./,n+'.')},after:o=>{if(window.renderMathInElement)renderMathInElement(o,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}});
 }
 </script>
 </body>

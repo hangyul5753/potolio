@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>일반수학 기말 정리</title>
-<meta name="claude:search" content="일반수학 기말고사 범위(3장 미분, 4장 도함수의 응용, 6장 역함수와 초월함수, 7장 부정적분과 정적분, 8장 여러 가지 적분법과 이상적분)를 장별로 정리한 공부 노트. 핵심 개념, 공식표, 대표 예제, 시험 포인트와 접히는 자가점검 문제가 있다. 미적분 요약 노트, 치트시트.">
+<meta name="claude:search" content="일반수학 기말고사 범위(3장 미분, 4장 도함수의 응용, 6장 역함수와 초월함수, 7장 부정적분과 정적분, 8장 여러 가지 적분법과 이상적분)를 장별로 정리한 공부 노트. 핵심 개념, 공식표, 대표 예제, 시험 포인트와 접히는 자가점검 문제가 있다. 미적분 요약 노트, 치트시트. 시험형 연습문제 27문항(버튼으로 랜덤 출제, 계산 문제는 숫자가 바뀜)도 있다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -47,6 +47,8 @@ details[open] summary{margin-bottom:6px}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="pr-css">.prob{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}.prob details{border:0;padding:0;margin:8px 0 0}.prob summary{color:var(--acc);font-size:15px;min-height:24px}.prob .pq pre{margin:8px 0}.prob details pre{margin:6px 0}</style>
+<style id="rs-css">.rs-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--pale,var(--soft,var(--mist,var(--card))));border-radius:12px;padding:12px 14px;margin:14px 0}.rs-bar button{font:inherit;font-size:15px;padding:8px 14px;border-radius:9px;border:1px solid var(--acc);background:var(--acc);color:var(--bg);cursor:pointer;font-weight:600}.rs-bar .rs-orig{background:transparent;color:var(--acc)}.rs-bar select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.rs-bar label{font-size:15px}.rs-info{flex-basis:100%;font-size:14px;color:var(--mut)}.rs-tag{display:inline-block;font-size:12.5px;font-weight:400;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:0 6px 4px 0;vertical-align:middle}.rs-gen .rs-tag{border-color:var(--acc);color:var(--acc)}.opts{display:block;margin-top:6px}.opts .o{display:block;padding-left:1.7em;text-indent:-1.7em;font-weight:400}.opts .ol{font-style:normal}@media print{.rs-bar{display:none}}</style>
 </head>
 <body>
 <header><div class="hero">
@@ -70,7 +72,7 @@ details[open] summary{margin-bottom:6px}
 </div></header>
 
 <nav><div class="scroll">
-<a href="#ch3">3장 미분</a><a href="#ch4">4장 도함수의 응용</a><a href="#ch6">6장 역함수·초월함수</a><a href="#ch7">7장 부정·정적분</a><a href="#ch8">8장 적분법</a><a href="#imp">이상적분</a><a href="#table">공식표</a><a href="#quiz">자가점검</a>
+<a href="#ch3">3장 미분</a><a href="#ch4">4장 도함수의 응용</a><a href="#ch6">6장 역함수·초월함수</a><a href="#ch7">7장 부정·정적분</a><a href="#ch8">8장 적분법</a><a href="#imp">이상적분</a><a href="#table">공식표</a><a href="#quiz">자가점검</a><a href="#practice">연습문제</a>
 </div></nav>
 
 <main>
@@ -360,6 +362,44 @@ details[open] summary{margin-bottom:6px}
 <h2>자가점검 12문항<small>노트 예제를 바탕으로 했습니다. 풀고 나서 펼쳐 확인하세요.</small></h2>
 <div id="qs"></div>
 </section>
+<section id="practice">
+<h2>연습문제 27문항<small>기말 범위(3장 미분 ~ 8.6 이상적분) 서술형 계산 위주입니다. 풀이 과정을 직접 써 본 뒤 펼쳐 확인하세요. 정답·해설은 접혀 있습니다.</small></h2>
+<div class="pr-all">
+<h3>3장 미분과 도함수</h3>
+<div class="prob" data-gen="m_def"><div class="pq"><b>1.</b> \(f(x)=x^2-3x\)의 \(x=2\)에서의 미분계수를 정의(극한)로 구하시오.</div><details><summary>정답·해설</summary><div>\(\lim_{h\to0}\dfrac{(2+h)^2-3(2+h)-(4-6)}{h}=\lim_{h\to0}\dfrac{h^2+h}{h}=\lim_{h\to0}(h+1)=\)<b>1</b></div></details></div>
+<div class="prob" data-gen="m_tan"><div class="pq"><b>2.</b> 곡선 \(y=x^3-2x+1\) 위의 점 \((1,0)\)에서의 접선과 법선의 방정식은?</div><details><summary>정답·해설</summary><div>\(y'=3x^2-2\), \(y'(1)=1\). 접선 \(y=x-1\), 법선 기울기 \(-1\) → \(y=-x+1\)</div></details></div>
+<div class="prob"><div class="pq"><b>3.</b> \(y=\sqrt{x^2+1}\,\sin 2x\)를 미분하시오.</div><details><summary>정답·해설</summary><div>곱의 법칙 + 연쇄법칙: \(y'=\dfrac{x}{\sqrt{x^2+1}}\sin2x+2\sqrt{x^2+1}\cos2x\)</div></details></div>
+<div class="prob"><div class="pq"><b>4.</b> \(x^2+y^3=3\)의 점 \((2,-1)\)에서 접선의 방정식은?</div><details><summary>정답·해설</summary><div>\(2x+3y^2y'=0\) → \(y'=-\dfrac{2x}{3y^2}=-\dfrac43\). 접선 \(y+1=-\frac43(x-2)\), 즉 \(y=-\frac43x+\frac{11}3\)</div></details></div>
+<div class="prob"><div class="pq"><b>5.</b> 매개변수 \(x=t^2,\ y=t^3\)에서 \(\dfrac{dy}{dx}\)와 \(\dfrac{d^2y}{dx^2}\)는?</div><details><summary>정답·해설</summary><div>\(\dfrac{dy}{dx}=\dfrac{3t^2}{2t}=\dfrac32t\). \(\dfrac{d^2y}{dx^2}=\dfrac{\frac{d}{dt}(\frac32t)}{dx/dt}=\dfrac{3/2}{2t}=\dfrac{3}{4t}\)</div></details></div>
+<div class="prob"><div class="pq"><b>6.</b> \(y=x^{\sin x}\ (x>0)\)를 로그 미분법으로 미분하시오.</div><details><summary>정답·해설</summary><div>\(\ln y=\sin x\ln x\) → \(\dfrac{y'}{y}=\cos x\ln x+\dfrac{\sin x}{x}\) → \(y'=x^{\sin x}\left(\cos x\ln x+\dfrac{\sin x}x\right)\)</div></details></div>
+<div class="prob"><div class="pq"><b>7.</b> \(f(x)=|x-1|\)에 대한 설명으로 옳은 것은?<span class="opts"><span class="o">\(x=1\)에서 연속이고 미분가능하다</span><span class="o" data-c="1">\(x=1\)에서 연속이지만 미분가능하지 않다</span><span class="o">\(x=1\)에서 불연속이다</span><span class="o">모든 실수에서 미분가능하다</span></span></div><details><summary>정답·해설</summary><div><b class="oans"></b> 좌미분계수 \(-1\), 우미분계수 \(1\)로 달라 미분 불가능. 미분가능 ⇒ 연속이지만 역은 성립하지 않는 대표 예.</div></details></div>
+<h3>4장 도함수의 응용</h3>
+<div class="prob" data-gen="m_ext"><div class="pq"><b>8.</b> \(f(x)=x^3-3x^2-9x+5\)의 구간 \([-2,4]\)에서 최댓값과 최솟값은?</div><details><summary>정답·해설</summary><div>\(f'=3(x-3)(x+1)\) → 임계점 \(-1, 3\). \(f(-2)=3,\ f(-1)=10,\ f(3)=-22,\ f(4)=-15\) → 최댓값 <b>10</b>, 최솟값 <b>−22</b></div></details></div>
+<div class="prob" data-gen="m_mvt"><div class="pq"><b>9.</b> \(f(x)=x^2\)이 구간 \([1,3]\)에서 평균값 정리를 만족하는 \(c\)는?</div><details><summary>정답·해설</summary><div>\(\dfrac{f(3)-f(1)}{3-1}=4=f'(c)=2c\) → \(c=2\)</div></details></div>
+<div class="prob"><div class="pq"><b>10.</b> \(f(x)=x^4-4x^3\)의 변곡점을 모두 구하시오.</div><details><summary>정답·해설</summary><div>\(f''=12x^2-24x=12x(x-2)\). 부호가 \(x=0,2\)에서 바뀜 → 변곡점 \((0,0),\ (2,-16)\)</div></details></div>
+<div class="prob" data-gen="m_lh"><div class="pq"><b>11.</b> \(\displaystyle\lim_{x\to0}\frac{\sin 5x}{\tan 2x}\)</div><details><summary>정답·해설</summary><div>\(\frac00\) 꼴 → 로피탈: \(\dfrac{5\cos5x}{2\sec^22x}\to\dfrac52\)</div></details></div>
+<div class="prob"><div class="pq"><b>12.</b> \(\displaystyle\lim_{x\to\infty}\left(1+\frac{2}{x}\right)^x\)</div><details><summary>정답·해설</summary><div>\(1^\infty\) 꼴. \(\ln y=x\ln(1+\frac2x)=\dfrac{\ln(1+2/x)}{1/x}\to2\) → \(y\to e^2\)</div></details></div>
+<div class="prob"><div class="pq"><b>13.</b> 롤 정리를 적용할 수 <b>없는</b> 것은?<span class="opts"><span class="o">\(x^2-2x\) on \([0,2]\)</span><span class="o">\(\sin x\) on \([0,\pi]\)</span><span class="o" data-c="1">\(1-|x|\) on \([-1,1]\)</span><span class="o">\(x^3-x\) on \([-1,1]\)</span></span></div><details><summary>정답·해설</summary><div><b class="oans"></b> \(1-|x|\)는 \(x=0\)에서 미분가능하지 않아 조건을 만족하지 않음.</div></details></div>
+<h3>6장 역함수와 초월함수</h3>
+<div class="prob" data-gen="m_inv"><div class="pq"><b>14.</b> \(f(x)=x^3+x+1\)일 때 \((f^{-1})'(3)\)은?</div><details><summary>정답·해설</summary><div>\(f(x)=3\) → \(x=1\). \(f'(1)=3+1=4\) → \((f^{-1})'(3)=\dfrac14\)</div></details></div>
+<div class="prob"><div class="pq"><b>15.</b> \(\sin^{-1}\left(-\frac{\sqrt3}{2}\right)+\cos^{-1}\left(-\frac{\sqrt3}2\right)\)의 값은?</div><details><summary>정답·해설</summary><div>\(-\dfrac\pi3+\dfrac{5\pi}6=\dfrac\pi2\) (치역: \(\sin^{-1}\)은 \([-\frac\pi2,\frac\pi2]\), \(\cos^{-1}\)은 \([0,\pi]\))</div></details></div>
+<div class="prob"><div class="pq"><b>16.</b> \(y=\tan^{-1}(x^2)\)과 \(y=\sin^{-1}(3x)\)를 미분하시오.</div><details><summary>정답·해설</summary><div>\(\dfrac{2x}{1+x^4}\), \(\dfrac{3}{\sqrt{1-9x^2}}\)</div></details></div>
+<h3>7장 부정적분과 정적분</h3>
+<div class="prob"><div class="pq"><b>17.</b> \(\displaystyle\int\frac{4^x-1}{2^x+1}\,dx\)</div><details><summary>정답·해설</summary><div>\(4^x-1=(2^x-1)(2^x+1)\) → \(\int(2^x-1)dx=\dfrac{2^x}{\ln2}-x+C\)</div></details></div>
+<div class="prob" data-gen="m_def_int"><div class="pq"><b>18.</b> \(\displaystyle\int_1^2(3x^2-2x+1)\,dx\)</div><details><summary>정답·해설</summary><div>\([x^3-x^2+x]_1^2=(8-4+2)-(1-1+1)=\)<b>5</b></div></details></div>
+<div class="prob" data-gen="m_ftc"><div class="pq"><b>19.</b> \(F(x)=\displaystyle\int_{x}^{x^2}\sqrt{1+t^3}\,dt\)일 때 \(F'(x)\)는?</div><details><summary>정답·해설</summary><div>\(F'(x)=\sqrt{1+x^6}\cdot2x-\sqrt{1+x^3}\)</div></details></div>
+<div class="prob"><div class="pq"><b>20.</b> \(f(x)=x^2\)의 구간 \([0,3]\)에서 적분의 평균값 정리를 만족하는 \(c\)는?</div><details><summary>정답·해설</summary><div>\(\int_0^3x^2dx=9=f(c)\cdot3\) → \(c^2=3\), \(c=\sqrt3\)</div></details></div>
+<h3>8장 여러 가지 적분법</h3>
+<div class="prob"><div class="pq"><b>21.</b> \(\displaystyle\int x e^{x^2}dx\)와 \(\displaystyle\int x e^{x}dx\)</div><details><summary>정답·해설</summary><div>치환 \(u=x^2\): \(\frac12e^{x^2}+C\). 부분적분: \(xe^x-e^x+C\)</div></details></div>
+<div class="prob"><div class="pq"><b>22.</b> \(\displaystyle\int_0^{\pi/2}x\cos x\,dx\)</div><details><summary>정답·해설</summary><div>\([x\sin x]_0^{\pi/2}-\int_0^{\pi/2}\sin x\,dx=\frac\pi2-1\)</div></details></div>
+<div class="prob"><div class="pq"><b>23.</b> \(\displaystyle\int\frac{dx}{\sqrt{4-x^2}}\)와 \(\displaystyle\int\frac{dx}{x^2+4}\)</div><details><summary>정답·해설</summary><div>\(\sin^{-1}\dfrac x2+C\), \(\dfrac12\tan^{-1}\dfrac x2+C\)</div></details></div>
+<div class="prob" data-gen="m_pf"><div class="pq"><b>24.</b> \(\displaystyle\int\frac{5x-1}{(x-1)(x+1)}\,dx\)</div><details><summary>정답·해설</summary><div>\(\dfrac{A}{x-1}+\dfrac{B}{x+1}\): \(x=1\)이면 \(4=2A\), \(A=2\); \(x=-1\)이면 \(-6=-2B\), \(B=3\) → \(2\ln|x-1|+3\ln|x+1|+C\)</div></details></div>
+<div class="prob"><div class="pq"><b>25.</b> \(\displaystyle\int\sqrt{9-x^2}\,dx\)에 알맞은 치환은?<span class="opts"><span class="o">\(x=3\tan\theta\)</span><span class="o">\(x=3\sec\theta\)</span><span class="o" data-c="1">\(x=3\sin\theta\)</span><span class="o">\(u=9-x^2\)</span></span></div><details><summary>정답·해설</summary><div><b class="oans"></b> \(\sqrt{a^2-x^2}\) 꼴은 \(x=a\sin\theta\)로 \(a\cos\theta\)가 됩니다.</div></details></div>
+<h3>8.6 이상적분</h3>
+<div class="prob" data-gen="m_imp"><div class="pq"><b>26.</b> \(\displaystyle\int_1^\infty\frac{dx}{x^3}\)의 수렴 여부와 값은?</div><details><summary>정답·해설</summary><div>\(\lim_{b\to\infty}\left[-\dfrac1{2x^2}\right]_1^b=\dfrac12\) → 수렴, 값 \(\frac12\)</div></details></div>
+<div class="prob"><div class="pq"><b>27.</b> \(\displaystyle\int_0^2\frac{dx}{(x-1)^2}\)을 계산하시오.</div><details><summary>정답·해설</summary><div>구간 안 \(x=1\)에서 무한대 → \(\int_0^1+\int_1^2\)로 나눔. \(\int_0^1\frac{dx}{(x-1)^2}=\lim_{t\to1^-}\left[-\frac1{x-1}\right]_0^t=\infty\) → <b>발산</b> (그냥 계산하면 −2가 나오는 함정)</div></details></div>
+</div>
+</section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -383,6 +423,119 @@ const Q=[
 document.getElementById('qs').innerHTML=Q.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary>${q[1]}</details>`).join('');
 const go=()=>{try{renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false})}catch(e){}};
 if(window.renderMathInElement)go();else window.addEventListener('load',go);
+}
+</script>
+<script id="rs-js">
+/* 랜덤 문제 세트: 섞기 + 문항 수 선택 + 숫자 바꾸는 계산 문제 */
+const R={
+ ri:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+ pick:a=>a[Math.floor(Math.random()*a.length)],
+ shuf:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+ sup:e=>'10<sup>'+String(e).replace('-','−')+'</sup>',
+ /* 유효숫자 s자리. 아주 크거나 작으면 a × 10ⁿ */
+ f:(x,s=3)=>{if(!isFinite(x))return '—';if(x===0)return '0';const a=Math.abs(x);
+  if(a>=1e-3&&a<1e4){let t=x.toPrecision(s);if(/e/.test(t))t=String(Math.round(x));return t.replace('-','−')}
+  let e=Math.floor(Math.log10(a)),m=x/Math.pow(10,e);if(Math.abs(+m.toPrecision(s))>=10){m/=10;e++}
+  return m.toPrecision(s).replace('-','−')+' × '+R.sup(e)},
+ n:(x,d=2)=>{const t=(+x.toFixed(d)).toString();return t.replace('-','−')},
+ C:(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},
+ fact:n=>n<=1?1:n*R.fact(n-1),
+ esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),
+ code:s=>'<pre>'+R.esc(s)+'</pre>', k:s=>'<code>'+R.esc(s)+'</code>'
+};
+const CIRC='①②③④⑤⑥';
+function labelOpts(el,shuffle){
+ el.querySelectorAll('.opts').forEach(box=>{
+  let os=[...box.children];if(shuffle){os=R.shuf(os);os.forEach(o=>box.appendChild(o))}
+  let ans='';os.forEach((o,i)=>{let l=o.querySelector('.ol');if(!l){l=document.createElement('i');l.className='ol';o.prepend(l)}l.textContent=CIRC[i]+' ';if(o.dataset.c)ans=CIRC[i]+' '+o.textContent.slice(2)});
+  const p=box.closest('.prob,.q,details')||el;p.querySelectorAll('.oans').forEach(b=>b.textContent='정답 '+ans+'.')
+ })
+}
+function grpOf(el){let n=el;while(n&&n!==document.body){let p=n.previousElementSibling;while(p){if(/^H[23]$/.test(p.tagName))return (p.firstChild&&p.firstChild.textContent||p.textContent).trim();p=p.previousElementSibling}n=n.parentElement}return ''}
+/* o: {box, sel, num(el,n), gens:[{keys:[...], g:'그룹', make:()=>[q,a]}], build(n,q,a,g), sizes:[10,15,20], def:10, title} */
+function RandSet(o){
+ const box=o.box;if(!box)return;
+ const st=[...box.querySelectorAll(o.sel)];
+ st.forEach(el=>{el.dataset.grp=el.dataset.grp||grpOf(el);labelOpts(el,false)});
+ const gens=o.gens||[],cover=new Set(gens.flatMap(g=>g.keys||[]));
+ const pool=st.filter(el=>!cover.has(el.dataset.gen));
+ const total=pool.length+gens.length;
+ const sizes=(o.sizes||[10,15,20]).filter(s=>s<total);
+ const bar=document.createElement('div');bar.className='rs-bar';
+ bar.innerHTML=`<button type="button" class="rs-new">🎲 ${o.title||'새 문제 세트'}</button><label>문항 수 <select>${sizes.map(s=>`<option value="${s}"${s===(o.def||10)?' selected':''}>${s}문항</option>`).join('')}<option value="all"${sizes.includes(o.def||10)?'':' selected'}>전체 ${total}문항</option></select></label><button type="button" class="rs-orig" hidden>원래 문제로</button><span class="rs-info">${gens.length?`버튼을 누를 때마다 순서와 보기가 섞이고, 계산 문제 ${gens.length}종은 숫자가 새로 바뀌어 정답·풀이도 다시 계산됩니다.`:'버튼을 누를 때마다 문제 순서와 보기가 섞이고 일부만 뽑아 출제됩니다.'}</span>`;
+ const out=document.createElement('div');out.className='rs-out';out.hidden=true;
+ box.parentNode.insertBefore(bar,box);box.parentNode.insertBefore(out,box);
+ const sel=bar.querySelector('select'),orig=bar.querySelector('.rs-orig'),info=bar.querySelector('.rs-info');
+ bar.querySelector('.rs-new').onclick=()=>{
+  const want=sel.value==='all'?total:+sel.value;
+  const cand=R.shuf([...pool.map(el=>({el})),...gens.map(g=>({g}))]).slice(0,want);
+  out.innerHTML='';let ng=0;
+  cand.forEach((c,i)=>{let el;
+   if(c.el){el=c.el.cloneNode(true);el.removeAttribute('id');el.querySelectorAll('details').forEach(d=>d.open=false);labelOpts(el,true);o.num(el,i+1)}
+   else{let qa;try{qa=c.g.make()}catch(e){qa=['(문제 생성 오류)',String(e)]}ng++;
+    const t=document.createElement('template');t.innerHTML=o.build(i+1,qa[0],qa[1],c.g.g).trim();el=t.content.firstElementChild;el.classList.add('rs-gen')}
+   if(o.tag!==false){const g=c.el?c.el.dataset.grp:c.g.g;if(g){const s=document.createElement('span');s.className='rs-tag';s.textContent=g+(c.g?' · 새 숫자':'');const h=el.querySelector(o.tagIn||'*')||el,r=o.tagAfter&&h.querySelector(o.tagAfter);if(r){r.after(' ',s)}else h.prepend(s)}}
+   out.appendChild(el)});
+  out.hidden=false;box.hidden=true;orig.hidden=false;
+  info.textContent=`${total}문항 중 ${want}문항을 무작위로 뽑았어요${ng?` (숫자가 새로 바뀐 계산 문제 ${ng}개)`:''}. 다시 누르면 새 세트가 나옵니다.`;
+  if(o.after)o.after(out);bar.scrollIntoView({block:'start'})};
+ orig.onclick=()=>{out.hidden=true;box.hidden=false;orig.hidden=true;out.innerHTML='';info.textContent='원래 문제를 보고 있어요.'};
+}
+
+{
+const pk=R.pick,ri=R.ri,S=String.raw;
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1};
+/* 분수 LaTeX: fr(3,6) -> \frac{1}{2} */
+const fr=(n,d=1)=>{if(d<0){n=-n;d=-d}const g=gcd(n,d);n/=g;d/=g;if(d===1)return String(n);return (n<0?'-':'')+S`\frac{${Math.abs(n)}}{${d}}`};
+/* 다항식 표기: [[계수,차수],...] */
+const poly=(ts,v='x')=>{let s='';ts.forEach(([c,e])=>{if(!c)return;const a=Math.abs(c),sg=c<0?'-':(s?'+':'');const vv=e===0?'':(e===1?v:v+'^{'+e+'}');s+=sg+(a===1&&e>0?'':a)+vv});return s||'0'};
+const lin=(m,b)=>poly([[m,1],[b,0]]);
+const GENS=[
+{keys:['m_def'],g:'3장 미분과 도함수',make(){const b=ri(-5,5),a=ri(-3,4),f=poly([[1,2],[b,1]]),fa=a*a+b*a;
+ return [S`\(f(x)=${f}\)의 \(x=${a}\)에서의 미분계수를 정의(극한)로 구하시오.`,
+ S`\(\lim_{h\to0}\dfrac{f(${a}+h)-f(${a})}{h}=\lim_{h\to0}\dfrac{h^2${2*a+b<0?2*a+b:'+'+(2*a+b)}h}{h}=\lim_{h\to0}(h${2*a+b<0?2*a+b:'+'+(2*a+b)})=\)<b>${String(2*a+b).replace('-','−')}</b> (확인: \(f'(x)=2x${b<0?b:'+'+b}\))`]}},
+{keys:['m_tan'],g:'3장 미분과 도함수',make(){let p,q,x0,m;do{p=ri(-4,3);q=ri(-3,3);x0=pk([-1,1,2]);m=3*x0*x0+p}while(m===0);
+ const y0=x0**3+p*x0+q,f=poly([[1,3],[p,1],[q,0]]);
+ return [S`곡선 \(y=${f}\) 위의 점 \((${x0},${y0})\)에서의 접선과 법선의 방정식은?`,
+ S`\(y'=3x^2${p<0?p:'+'+p}\), \(y'(${x0})=${m}\). 접선 \(y=${lin(m,y0-m*x0)}\). 법선 기울기 \(${fr(-1,m)}\) → \(y=${fr(-1,m)}x${(()=>{const s=fr(y0*m+x0,m);return s[0]==='-'?s:'+'+s})()}\)`]}},
+{keys:['m_ext'],g:'4장 도함수의 응용',make(){let p=ri(-3,1),q;do{q=ri(p+1,p+5)}while((p+q)%2);const c=ri(-5,8);
+ const f=x=>x**3-1.5*(p+q)*x*x+3*p*q*x+c,a=p-1,b=q+ri(1,2),pts=[a,p,q,b],vals=pts.map(f);
+ const mx=Math.max(...vals),mn=Math.min(...vals);
+ return [S`\(f(x)=${poly([[1,3],[-1.5*(p+q),2],[3*p*q,1],[c,0]])}\)의 구간 \([${a},${b}]\)에서 최댓값과 최솟값은?`,
+ S`\(f'(x)=3(x${p<0?'+'+(-p):(p?'-'+p:'')})(x${q<0?'+'+(-q):(q?'-'+q:'')})\) → 임계점 \(${p}, ${q}\). `+pts.map((x,i)=>S`\(f(${x})=${vals[i]}\)`).join(', ')+` → 최댓값 <b>${String(mx).replace('-','−')}</b>, 최솟값 <b>${String(mn).replace('-','−')}</b>`]}},
+{keys:['m_mvt'],g:'4장 도함수의 응용',make(){if(Math.random()<.5){const A=ri(1,3),B=ri(-4,4),a=ri(-2,2),b=a+2*ri(1,3);
+ const f=x=>A*x*x+B*x,sl=(f(b)-f(a))/(b-a);
+ return [S`\(f(x)=${poly([[A,2],[B,1]])}\)이 구간 \([${a},${b}]\)에서 평균값 정리를 만족하는 \(c\)는?`,
+ S`\(\dfrac{f(${b})-f(${a})}{${b}-(${a})}=${sl}=f'(c)=${A*2}c${B<0?B:'+'+B}\) → \(c=${(a+b)/2}\) (이차함수는 항상 구간의 중점)`]}
+ const k=pk([1,2,3]);return [S`\(f(x)=x^3\)이 구간 \([0,${k}]\)에서 평균값 정리를 만족하는 \(c\)는?`,
+ S`\(\dfrac{${k**3}-0}{${k}}=${k*k}=3c^2\) → \(c^2=${fr(k*k,3)}\), \(c=${k===3?S`\sqrt3`:(k===1?S`\frac{1}{\sqrt3}`:S`\frac{2}{\sqrt3}`)}\) (구간 안의 양수)`]}},
+{keys:['m_lh'],g:'4장 도함수의 응용',make(){const a=ri(2,7),b=ri(2,7);const t=ri(0,2);
+ if(t===0)return [S`\(\displaystyle\lim_{x\to0}\frac{\sin ${a}x}{\tan ${b}x}\)`,S`\(\frac00\) 꼴 → 로피탈: \(\dfrac{${a}\cos${a}x}{${b}\sec^2${b}x}\to\)<b>\(${fr(a,b)}\)</b>`];
+ if(t===1)return [S`\(\displaystyle\lim_{x\to0}\frac{e^{${a}x}-1}{\sin ${b}x}\)`,S`\(\frac00\) 꼴 → 로피탈: \(\dfrac{${a}e^{${a}x}}{${b}\cos${b}x}\to\)<b>\(${fr(a,b)}\)</b>`];
+ return [S`\(\displaystyle\lim_{x\to0}\frac{1-\cos ${a}x}{x^2}\)`,S`\(\frac00\) 꼴 → 로피탈 두 번: \(\dfrac{${a}\sin${a}x}{2x}\to\dfrac{${a*a}\cos${a}x}{2}\to\)<b>\(${fr(a*a,2)}\)</b>`]}},
+{keys:['m_inv'],g:'6장 역함수와 초월함수',make(){const p=ri(1,5),q=ri(-3,4),x0=pk([-1,1,2]),y0=x0**3+p*x0+q,d=3*x0*x0+p;
+ return [S`\(f(x)=${poly([[1,3],[p,1],[q,0]])}\)일 때 \((f^{-1})'(${y0})\)은?`,
+ S`\(f(x)=${y0}\) → \(x=${x0}\). \(f'(${x0})=${3*x0*x0}+${p}=${d}\) → \((f^{-1})'(${y0})=\)<b>\(${fr(1,d)}\)</b>`]}},
+{keys:['m_def_int'],g:'7장 부정적분과 정적분',make(){const A=ri(-2,3)||1,B=ri(-3,3),C=ri(-4,4),a=ri(-1,1),b=a+ri(1,3);
+ const F=x=>A*x**3+B*x*x+C*x;
+ return [S`\(\displaystyle\int_{${a}}^{${b}}(${poly([[3*A,2],[2*B,1],[C,0]])})\,dx\)`,
+ S`\(\left[${poly([[A,3],[B,2],[C,1]])}\right]_{${a}}^{${b}}=(${F(b)})-(${F(a)})=\)<b>${String(F(b)-F(a)).replace('-','−')}</b>`]}},
+{keys:['m_ftc'],g:'7장 부정적분과 정적분',make(){const X=(e,m)=>e*m===1?'x':'x^{'+e*m+'}';
+ const G=pk([[S`\sqrt{1+t^3}`,e=>S`\sqrt{1+${X(e,3)}}`],[S`\cos(t^2)`,e=>S`\cos(${X(e,2)})`],[S`e^{t^2}`,e=>S`e^{${X(e,2)}}`],[S`\ln(1+t^2)`,e=>S`\ln(1+${X(e,2)})`]]);
+ const n=pk([2,3]),low=pk(['x','1','0']),up=S`x^{${n}}`,g=G[1];
+ return [S`\(F(x)=\displaystyle\int_{${low}}^{${up}}${G[0]}\,dt\)일 때 \(F'(x)\)는?`,
+ S`미적분 기본정리 + 연쇄법칙: \(F'(x)=${g(n)}\cdot ${n===2?'2x':'3x^2'}`+(low==='x'?S`-${g(1)}`:'')+S`\)`+(low==='x'?'':' (아래끝이 상수라 빼는 항 없음)')]}},
+{keys:['m_pf'],g:'8장 여러 가지 적분법',make(){let A,B,a,b;do{A=ri(-3,4);B=ri(-3,4);a=ri(1,4);b=ri(1,4)}while(!A||!B||A+B===0);
+ const P=A+B,Q=A*b-B*a,ln=(c,s)=>(c<0?'-':'')+(Math.abs(c)===1?'':Math.abs(c))+S`\ln|${s}|`;
+ return [S`\(\displaystyle\int\frac{${lin(P,Q)}}{(x-${a})(x+${b})}\,dx\)`,
+ S`\(\dfrac{A}{x-${a}}+\dfrac{B}{x+${b}}\): \(x=${a}\)이면 \(${P*a+Q}=${a+b}A\), \(A=${A}\); \(x=-${b}\)이면 \(${-P*b+Q}=${-(a+b)}B\), \(B=${B}\) → \(${ln(A,'x-'+a)}${B>0?'+':''}${ln(B,'x+'+b)}+C\)`]}},
+{keys:['m_imp'],g:'8.6 이상적분',make(){const p=pk([[1,2],[1,1],[3,2],[2,1],[3,1],[4,1],[5,2]]),pv=p[0]/p[1],P=fr(p[0],p[1]);
+ if(Math.random()<.5){return [S`\(\displaystyle\int_1^\infty\frac{dx}{x^{${P}}}\)의 수렴 여부와 값은?`,pv>1?S`\(p=${P}>1\) → <b>수렴</b>, \(\lim_{b\to\infty}\left[\dfrac{x^{1-p}}{1-p}\right]_1^b=\dfrac1{p-1}=\)<b>\(${fr(p[1],p[0]-p[1])}\)</b>`:S`\(p=${P}\le1\) → <b>발산</b> (\(\int_1^\infty\frac{dx}{x^p}\)는 \(p>1\)일 때만 수렴)`]}
+ return [S`\(\displaystyle\int_0^1\frac{dx}{x^{${P}}}\)의 수렴 여부와 값은?`,pv<1?S`\(p=${P}<1\) → <b>수렴</b>, \(\lim_{t\to0^+}\left[\dfrac{x^{1-p}}{1-p}\right]_t^1=\dfrac1{1-p}=\)<b>\(${fr(p[1],p[1]-p[0])}\)</b>`:S`\(p=${P}\ge1\) → <b>발산</b> (\(\int_0^1\frac{dx}{x^p}\)는 \(p<1\)일 때만 수렴)`]}},
+];
+
+RandSet({box:document.querySelector('#practice .pr-all'),sel:'.prob',num:(el,n)=>{el.querySelector('.pq>b').textContent=n+'.'},gens:GENS,tagIn:'.pq',tagAfter:'b',build:(n,q,a)=>`<div class="prob"><div class="pq"><b>${n}.</b> ${q}</div><details><summary>정답·해설</summary><div>${a}</div></details></div>`,after:o=>{if(window.renderMathInElement)renderMathInElement(o,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}});
+RandSet({box:document.getElementById('qs'),sel:'details',title:'자가점검 섞기',def:10,tag:false,num:(el,n)=>{const s=el.querySelector('summary');s.innerHTML=s.innerHTML.replace(/^\d+\./,n+'.')},after:o=>{if(window.renderMathInElement)renderMathInElement(o,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}});
 }
 </script>
 </body>

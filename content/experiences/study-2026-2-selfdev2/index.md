@@ -31,5 +31,6 @@ updated: 2026-12-16
 - 5. 의사소통의 이해
 - 6. 협력
 - 자가점검 14문항
+- 연습문제 22문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/selfdev2.html)에서.

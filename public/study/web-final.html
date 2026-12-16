@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>웹프로그래밍 기말 정리</title>
-<meta name="claude:search" content="웹프로그래밍 기말고사 범위(8장 박스 모델부터 18장 자바스크립트 객체까지)를 장별로 정리한 공부 노트. CSS 박스 모델, 배경과 그러데이션, 반응형 웹과 미디어 쿼리, 플렉스박스, 그리드, 고급 선택자, 자바스크립트 기본 문법, 함수와 이벤트, 배열·Date·Math·window 객체를 코드 예시와 시험 포인트로 정리했다. 플렉스박스 정렬을 직접 눌러 보는 미니 놀이터와 자가점검 문제가 있다. HTML CSS JS 치트시트.">
+<meta name="claude:search" content="웹프로그래밍 기말고사 범위(8장 박스 모델부터 18장 자바스크립트 객체까지)를 장별로 정리한 공부 노트. CSS 박스 모델, 배경과 그러데이션, 반응형 웹과 미디어 쿼리, 플렉스박스, 그리드, 고급 선택자, 자바스크립트 기본 문법, 함수와 이벤트, 배열·Date·Math·window 객체를 코드 예시와 시험 포인트로 정리했다. 플렉스박스 정렬을 직접 눌러 보는 미니 놀이터와 자가점검 문제가 있다. HTML CSS JS 치트시트. 시험형 연습문제 23문항(버튼으로 랜덤 출제, 계산 문제는 숫자가 바뀜)도 있다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
@@ -56,6 +56,8 @@ mark{background:light-dark(#fff1a8,#4a3d00);color:inherit;padding:0 3px;border-r
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="pr-css">.prob{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}.prob details{border:0;padding:0;margin:8px 0 0}.prob summary{color:var(--acc);font-size:15px;min-height:24px}.prob .pq pre{margin:8px 0}.prob details pre{margin:6px 0}</style>
+<style id="rs-css">.rs-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--pale,var(--soft,var(--mist,var(--card))));border-radius:12px;padding:12px 14px;margin:14px 0}.rs-bar button{font:inherit;font-size:15px;padding:8px 14px;border-radius:9px;border:1px solid var(--acc);background:var(--acc);color:var(--bg);cursor:pointer;font-weight:600}.rs-bar .rs-orig{background:transparent;color:var(--acc)}.rs-bar select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.rs-bar label{font-size:15px}.rs-info{flex-basis:100%;font-size:14px;color:var(--mut)}.rs-tag{display:inline-block;font-size:12.5px;font-weight:400;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:0 6px 4px 0;vertical-align:middle}.rs-gen .rs-tag{border-color:var(--acc);color:var(--acc)}.opts{display:block;margin-top:6px}.opts .o{display:block;padding-left:1.7em;text-indent:-1.7em;font-weight:400}.opts .ol{font-style:normal}@media print{.rs-bar{display:none}}</style>
 </head>
 <body>
 <header><div class="hero">
@@ -77,7 +79,7 @@ mark{background:light-dark(#fff1a8,#4a3d00);color:inherit;padding:0 3px;border-r
 </div></header>
 
 <nav><div class="scroll">
-<a href="#c08">8 박스 모델</a><a href="#c09">9 배경</a><a href="#c10">10 반응형</a><a href="#c11">11 플렉스</a><a href="#c12">12 그리드</a><a href="#c13">13 선택자</a><a href="#c15">15 JS 시작</a><a href="#c16">16 기본 문법</a><a href="#c17">17 함수·이벤트</a><a href="#c18">18 객체</a><a href="#quiz">자가점검</a>
+<a href="#c08">8 박스 모델</a><a href="#c09">9 배경</a><a href="#c10">10 반응형</a><a href="#c11">11 플렉스</a><a href="#c12">12 그리드</a><a href="#c13">13 선택자</a><a href="#c15">15 JS 시작</a><a href="#c16">16 기본 문법</a><a href="#c17">17 함수·이벤트</a><a href="#c18">18 객체</a><a href="#quiz">자가점검</a><a href="#practice">연습문제</a>
 </div></nav>
 
 <main>
@@ -553,6 +555,45 @@ js.splice(1, 0, 'typescript'); // 1번 자리에 삽입, 반환 []
 <h2>자가점검 12문항<small>풀고 나서 펼쳐 확인하세요.</small></h2>
 <div id="qs"></div>
 </section>
+<section id="practice">
+<h2>연습문제 23문항<small>기말 범위(8~18장) 코드 읽기와 계산 문제 위주입니다. 정답·해설은 접혀 있습니다.</small></h2>
+<div class="pr-all">
+<h3>8장 박스 모델</h3>
+<div class="prob" data-gen="w_box"><div class="pq"><b>1.</b> <code>width:200px; padding:10px; border:5px solid; margin:20px;</code>인 요소가 차지하는 가로 공간은? <code>box-sizing:border-box</code>이면?</div><details><summary>정답·해설</summary><div>content-box(기본): 200 + 10×2 + 5×2 = 230px, 마진 포함 270px. border-box: 테두리까지 200px, 마진 포함 240px.</div></details></div>
+<div class="prob"><div class="pq"><b>2.</b> <code>margin: 10px 20px 30px;</code>은 각 방향에 어떻게 적용되는가?</div><details><summary>정답·해설</summary><div>위 10px, 좌우 20px, 아래 30px</div></details></div>
+<div class="prob" data-gen="w_mc"><div class="pq"><b>3.</b> 위 요소의 margin-bottom이 30px, 아래 요소의 margin-top이 20px이면 두 요소 사이 간격은?</div><details><summary>정답·해설</summary><div><b>30px</b>. 세로 마진은 더해지지 않고 큰 값 하나로 겹칩니다(마진 중첩).</div></details></div>
+<div class="prob"><div class="pq"><b>4.</b> <code>position:absolute</code>의 기준은?<span class="opts"><span class="o">브라우저 창</span><span class="o">원래 자리</span><span class="o" data-c="1">position이 지정된 가장 가까운 조상</span><span class="o">부모 요소의 콘텐츠 영역 언제나</span></span></div><details><summary>정답·해설</summary><div><b class="oans"></b> 부모에 position:relative를 주고 자식에 absolute를 쓰는 패턴이 많습니다. 브라우저 창 기준은 fixed.</div></details></div>
+<h3>9~10장 배경과 반응형</h3>
+<div class="prob"><div class="pq"><b>5.</b> <code>background-size</code>의 cover와 contain 차이는?</div><details><summary>정답·해설</summary><div>cover: 영역을 가득 채움(잘릴 수 있음). contain: 이미지 전체가 보이게(빈 곳 생길 수 있음).</div></details></div>
+<div class="prob" data-gen="w_em"><div class="pq"><b>6.</b> html 글자 크기 16px, 부모 1.5em 안의 자식이 2em이면 자식 글자 크기는? 2rem이면?</div><details><summary>정답·해설</summary><div>2em: 16×1.5×2 = <b>48px</b>, 2rem: 16×2 = <b>32px</b></div></details></div>
+<div class="prob"><div class="pq"><b>7.</b> 이미지에 <code>width:100%</code> 대신 <code>max-width:100%; height:auto</code>를 쓰는 이유는?</div><details><summary>정답·해설</summary><div>원본보다 커지지 않아 화질이 떨어지지 않고, 비율이 유지됩니다.</div></details></div>
+<div class="prob"><div class="pq"><b>8.</b> 태블릿(768px 이상)에만 적용되는 미디어 쿼리를 쓰시오.</div><details><summary>정답·해설</summary><div><code>@media screen and (min-width: 768px) { ... }</code> (모바일 퍼스트)</div></details></div>
+<h3>11~12장 플렉스박스와 그리드</h3>
+<div class="prob" data-gen="w_grow"><div class="pq"><b>9.</b> 컨테이너 600px, 항목 3개 flex-basis 100px, flex-grow 1·2·0, gap 0일 때 각 너비는?</div><details><summary>정답·해설</summary><div>남는 공간 600 − 300 = 300, grow 합 3 → 1당 100. <b>200px, 300px, 100px</b></div></details></div>
+<div class="prob"><div class="pq"><b>10.</b> <code>flex: 2</code>와 <code>flex: 1 200px</code>를 grow·shrink·basis로 풀어 쓰면?</div><details><summary>정답·해설</summary><div><code>flex: 2</code> = 2 1 0, <code>flex: 1 200px</code> = 1 1 200px (단위 있는 두 번째 값은 basis)</div></details></div>
+<div class="prob"><div class="pq"><b>11.</b> <code>flex-direction: row</code>일 때 세로 가운데 정렬에 쓰는 속성은?<span class="opts"><span class="o">justify-content: center</span><span class="o" data-c="1">align-items: center</span><span class="o">text-align: center</span><span class="o">align-content: start</span></span></div><details><summary>정답·해설</summary><div><b class="oans"></b> row면 주축이 가로라 세로(교차축)는 align-items.</div></details></div>
+<div class="prob" data-gen="w_gline"><div class="pq"><b>12.</b> <code>grid-template-columns: repeat(4, 1fr)</code>에서 <code>grid-column: 2 / -1</code>인 항목은 몇 칸을 차지하는가?</div><details><summary>정답·해설</summary><div>세로 라인 1~5, 2번부터 마지막(5)까지 → <b>3칸</b></div></details></div>
+<h3>13장 고급 선택자</h3>
+<div class="prob"><div class="pq"><b>13.</b> 다음 선택자가 고르는 것은? (a) <code>h2 + p</code> (b) <code>h2 ~ p</code> (c) <code>ul &gt; li</code> (d) <code>a[href$=&quot;.pdf&quot;]</code></div><details><summary>정답·해설</summary><div>(a) h2 바로 다음 p 하나 (b) h2 뒤의 모든 형제 p (c) ul의 직계 자식 li (d) href가 .pdf로 끝나는 a</div></details></div>
+<div class="prob" data-gen="w_nth"><div class="pq"><b>14.</b> <code>li:nth-child(3n+1)</code>이 고르는 항목 번호를 10개 중에서 쓰시오.</div><details><summary>정답·해설</summary><div>n = 0, 1, 2, 3 → <b>1, 4, 7, 10</b>번</div></details></div>
+<div class="prob"><div class="pq"><b>15.</b> 링크 가상 클래스의 올바른 작성 순서는?</div><details><summary>정답·해설</summary><div>:link → :visited → :hover → :active (LoVe HAte)</div></details></div>
+<h3>15~18장 자바스크립트</h3>
+<div class="prob" data-gen="w_conv"><div class="pq"><b>16.</b> 다음 식의 결과는? <code>&#x27;20&#x27; + 10</code>, <code>&#x27;20&#x27; * 10</code>, <code>3 == &#x27;3&#x27;</code>, <code>3 === &#x27;3&#x27;</code></div><details><summary>정답·해설</summary><div><code>&#x27;2010&#x27;</code>, <code>200</code>, <code>true</code>, <code>false</code></div></details></div>
+<div class="prob"><div class="pq"><b>17.</b> <code>parseInt(&#x27;42px&#x27;)</code>, <code>Number(&#x27;42px&#x27;)</code>, <code>Boolean(&#x27;&#x27;)</code>의 결과는?</div><details><summary>정답·해설</summary><div>42, NaN, false</div></details></div>
+<div class="prob" data-gen="w_loop"><div class="pq"><b>18.</b> 다음 코드 실행 후 sum은?<pre>let sum = 0;
+for (let i = 1; i &lt;= 10; i++) {
+  if (i % 3 === 0) continue;
+  sum += i;
+}</pre></div><details><summary>정답·해설</summary><div>1~10에서 3의 배수(3, 6, 9)를 뺀 합: 55 − 18 = <b>37</b></div></details></div>
+<div class="prob"><div class="pq"><b>19.</b> var·let·const 중 블록 스코프이면서 재할당이 안 되는 것은? 호이스팅된 var 변수를 선언 전에 읽으면?</div><details><summary>정답·해설</summary><div>const. var는 undefined가 나옵니다(let·const는 오류).</div></details></div>
+<div class="prob" data-gen="w_param"><div class="pq"><b>20.</b> <code>function f(a, b = 3, c = 2) { return a * b + c; }</code>에서 <code>f(4)</code>와 <code>f(4, 5)</code>는?</div><details><summary>정답·해설</summary><div>f(4) = 4×3+2 = <b>14</b>, f(4, 5) = 4×5+2 = <b>22</b></div></details></div>
+<div class="prob" data-gen="w_arr"><div class="pq"><b>21.</b> 다음 코드 실행 후 arr와 x는?<pre>let arr = [&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;];
+let x = arr.push(&#x27;e&#x27;);
+arr.shift();</pre></div><details><summary>정답·해설</summary><div>push는 새 길이를 반환 → x = <b>5</b>. shift로 앞의 'a' 제거 → arr = <b>['b', 'c', 'd', 'e']</b></div></details></div>
+<div class="prob"><div class="pq"><b>22.</b> <code>[&#x27;a&#x27;,&#x27;b&#x27;,&#x27;c&#x27;,&#x27;d&#x27;,&#x27;e&#x27;].slice(1, 3)</code>과 <code>splice(1, 2)</code>의 차이는?</div><details><summary>정답·해설</summary><div>slice는 ['b','c']를 반환하고 원본 유지. splice(1, 2)는 같은 ['b','c']를 반환하지만 원본에서 삭제(원본 변경).</div></details></div>
+<div class="prob"><div class="pq"><b>23.</b> <code>prompt()</code>에서 사용자가 취소를 누르면 반환값은?<span class="opts"><span class="o">빈 문자열 ''</span><span class="o">undefined</span><span class="o" data-c="1">null</span><span class="o">false</span></span></div><details><summary>정답·해설</summary><div><b class="oans"></b> 취소는 null, 아무것도 안 쓰고 확인하면 빈 문자열.</div></details></div>
+</div>
+</section>
 </main>
 
 <script>
@@ -591,6 +632,106 @@ for(const k in opts){
   row.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st[k]=b.dataset.v;draw();});
 }
 draw();
+}
+</script>
+<script id="rs-js">
+/* 랜덤 문제 세트: 섞기 + 문항 수 선택 + 숫자 바꾸는 계산 문제 */
+const R={
+ ri:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+ pick:a=>a[Math.floor(Math.random()*a.length)],
+ shuf:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+ sup:e=>'10<sup>'+String(e).replace('-','−')+'</sup>',
+ /* 유효숫자 s자리. 아주 크거나 작으면 a × 10ⁿ */
+ f:(x,s=3)=>{if(!isFinite(x))return '—';if(x===0)return '0';const a=Math.abs(x);
+  if(a>=1e-3&&a<1e4){let t=x.toPrecision(s);if(/e/.test(t))t=String(Math.round(x));return t.replace('-','−')}
+  let e=Math.floor(Math.log10(a)),m=x/Math.pow(10,e);if(Math.abs(+m.toPrecision(s))>=10){m/=10;e++}
+  return m.toPrecision(s).replace('-','−')+' × '+R.sup(e)},
+ n:(x,d=2)=>{const t=(+x.toFixed(d)).toString();return t.replace('-','−')},
+ C:(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},
+ fact:n=>n<=1?1:n*R.fact(n-1),
+ esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),
+ code:s=>'<pre>'+R.esc(s)+'</pre>', k:s=>'<code>'+R.esc(s)+'</code>'
+};
+const CIRC='①②③④⑤⑥';
+function labelOpts(el,shuffle){
+ el.querySelectorAll('.opts').forEach(box=>{
+  let os=[...box.children];if(shuffle){os=R.shuf(os);os.forEach(o=>box.appendChild(o))}
+  let ans='';os.forEach((o,i)=>{let l=o.querySelector('.ol');if(!l){l=document.createElement('i');l.className='ol';o.prepend(l)}l.textContent=CIRC[i]+' ';if(o.dataset.c)ans=CIRC[i]+' '+o.textContent.slice(2)});
+  const p=box.closest('.prob,.q,details')||el;p.querySelectorAll('.oans').forEach(b=>b.textContent='정답 '+ans+'.')
+ })
+}
+function grpOf(el){let n=el;while(n&&n!==document.body){let p=n.previousElementSibling;while(p){if(/^H[23]$/.test(p.tagName))return (p.firstChild&&p.firstChild.textContent||p.textContent).trim();p=p.previousElementSibling}n=n.parentElement}return ''}
+/* o: {box, sel, num(el,n), gens:[{keys:[...], g:'그룹', make:()=>[q,a]}], build(n,q,a,g), sizes:[10,15,20], def:10, title} */
+function RandSet(o){
+ const box=o.box;if(!box)return;
+ const st=[...box.querySelectorAll(o.sel)];
+ st.forEach(el=>{el.dataset.grp=el.dataset.grp||grpOf(el);labelOpts(el,false)});
+ const gens=o.gens||[],cover=new Set(gens.flatMap(g=>g.keys||[]));
+ const pool=st.filter(el=>!cover.has(el.dataset.gen));
+ const total=pool.length+gens.length;
+ const sizes=(o.sizes||[10,15,20]).filter(s=>s<total);
+ const bar=document.createElement('div');bar.className='rs-bar';
+ bar.innerHTML=`<button type="button" class="rs-new">🎲 ${o.title||'새 문제 세트'}</button><label>문항 수 <select>${sizes.map(s=>`<option value="${s}"${s===(o.def||10)?' selected':''}>${s}문항</option>`).join('')}<option value="all"${sizes.includes(o.def||10)?'':' selected'}>전체 ${total}문항</option></select></label><button type="button" class="rs-orig" hidden>원래 문제로</button><span class="rs-info">${gens.length?`버튼을 누를 때마다 순서와 보기가 섞이고, 계산 문제 ${gens.length}종은 숫자가 새로 바뀌어 정답·풀이도 다시 계산됩니다.`:'버튼을 누를 때마다 문제 순서와 보기가 섞이고 일부만 뽑아 출제됩니다.'}</span>`;
+ const out=document.createElement('div');out.className='rs-out';out.hidden=true;
+ box.parentNode.insertBefore(bar,box);box.parentNode.insertBefore(out,box);
+ const sel=bar.querySelector('select'),orig=bar.querySelector('.rs-orig'),info=bar.querySelector('.rs-info');
+ bar.querySelector('.rs-new').onclick=()=>{
+  const want=sel.value==='all'?total:+sel.value;
+  const cand=R.shuf([...pool.map(el=>({el})),...gens.map(g=>({g}))]).slice(0,want);
+  out.innerHTML='';let ng=0;
+  cand.forEach((c,i)=>{let el;
+   if(c.el){el=c.el.cloneNode(true);el.removeAttribute('id');el.querySelectorAll('details').forEach(d=>d.open=false);labelOpts(el,true);o.num(el,i+1)}
+   else{let qa;try{qa=c.g.make()}catch(e){qa=['(문제 생성 오류)',String(e)]}ng++;
+    const t=document.createElement('template');t.innerHTML=o.build(i+1,qa[0],qa[1],c.g.g).trim();el=t.content.firstElementChild;el.classList.add('rs-gen')}
+   if(o.tag!==false){const g=c.el?c.el.dataset.grp:c.g.g;if(g){const s=document.createElement('span');s.className='rs-tag';s.textContent=g+(c.g?' · 새 숫자':'');const h=el.querySelector(o.tagIn||'*')||el,r=o.tagAfter&&h.querySelector(o.tagAfter);if(r){r.after(' ',s)}else h.prepend(s)}}
+   out.appendChild(el)});
+  out.hidden=false;box.hidden=true;orig.hidden=false;
+  info.textContent=`${total}문항 중 ${want}문항을 무작위로 뽑았어요${ng?` (숫자가 새로 바뀐 계산 문제 ${ng}개)`:''}. 다시 누르면 새 세트가 나옵니다.`;
+  if(o.after)o.after(out);bar.scrollIntoView({block:'start'})};
+ orig.onclick=()=>{out.hidden=true;box.hidden=false;orig.hidden=true;out.innerHTML='';info.textContent='원래 문제를 보고 있어요.'};
+}
+
+{
+const pk=R.pick,ri=R.ri,k=R.k,code=R.code;
+const GENS=[
+{keys:['w_box'],g:'8장 박스 모델',make(){const W=pk([150,180,200,240,300]),P=pk([5,8,10,12,15,20]),B=pk([1,2,3,5]),M=pk([0,10,15,20,25]);const t=W+2*P+2*B;
+ return [k(`width:${W}px; padding:${P}px; border:${B}px solid; margin:${M}px;`)+'인 요소가 차지하는 가로 공간은? '+k('box-sizing:border-box')+'이면?',
+ `content-box(기본): ${W} + ${P}×2 + ${B}×2 = <b>${t}px</b>, 마진 포함 ${t+2*M}px. border-box: 테두리까지 <b>${W}px</b>(콘텐츠 ${W-2*P-2*B}px), 마진 포함 ${W+2*M}px.`]}},
+{keys:['w_mc'],g:'8장 박스 모델',make(){const a=pk([10,15,20,25,30,40]),b=pk([10,15,20,25,30,40]);
+ if(Math.random()<.6)return [`위 요소의 margin-bottom이 ${a}px, 아래 요소의 margin-top이 ${b}px이면 두 요소 사이 세로 간격은?`,`<b>${Math.max(a,b)}px</b>. 세로 마진은 더해지지 않고 큰 값 하나로 겹칩니다(마진 중첩).`];
+ return [`나란히 놓인 inline-block 두 요소에서 왼쪽 margin-right가 ${a}px, 오른쪽 margin-left가 ${b}px이면 가로 간격은?`,`<b>${a+b}px</b>. 마진 중첩은 세로(위·아래) 마진에서만 일어나고 가로 마진은 더해집니다.`]}},
+{keys:['w_em'],g:'9~10장 배경과 반응형',make(){const h=pk([10,16,20]),p=pk([1.25,1.5,2]),c=pk([0.5,0.75,1.5,2,3]);
+ return [`html 글자 크기 ${h}px, 부모 ${p}em 안의 자식이 ${c}em이면 자식 글자 크기는? ${c}rem이면?`,`${c}em: ${h}×${p}×${c} = <b>${+(h*p*c).toFixed(2)}px</b>, ${c}rem: ${h}×${c} = <b>${+(h*c).toFixed(2)}px</b> (em은 부모 기준, rem은 html 기준)`]}},
+{keys:['w_grow'],g:'11~12장 플렉스박스와 그리드',make(){const b=pk([50,80,100,120]),g=[ri(0,3),ri(1,3),ri(0,2)],s=g[0]+g[1]+g[2],u=pk([20,25,40,50,60]),C=3*b+u*s;
+ return [`컨테이너 ${C}px, 항목 3개 flex-basis ${b}px, flex-grow ${g.join('·')}, gap 0일 때 각 너비는?`,`남는 공간 ${C} − ${3*b} = ${C-3*b}, grow 합 ${s} → 1당 ${u}. <b>${g.map(x=>b+u*x+'px').join(', ')}</b>`]}},
+{keys:['w_gline'],g:'11~12장 플렉스박스와 그리드',make(){const n=ri(3,6),t=ri(0,2);let q,a;
+ if(t===0){const s=ri(1,n-1);q=`${s} / -1`;a=`세로 라인 1~${n+1}, ${s}번부터 마지막(${n+1})까지 → <b>${n+1-s}칸</b>`}
+ else if(t===1){const s=ri(1,n-1),e=ri(s+1,n+1);q=`${s} / ${e}`;a=`라인 ${s}부터 ${e}까지 → <b>${e-s}칸</b>`}
+ else{const s=ri(1,n-1),sp=ri(1,n+1-s);q=`${s} / span ${sp}`;a=`${s}번 라인에서 시작해 <b>${sp}칸</b> (라인 ${s}~${s+sp})`}
+ return [k(`grid-template-columns: repeat(${n}, 1fr)`)+'에서 '+k('grid-column: '+q)+'인 항목은 몇 칸을 차지하는가?',a]}},
+{keys:['w_nth'],g:'13장 고급 선택자',make(){const N=pk([8,10,12]),f=pk([[2,1],[3,1],[3,0],[2,0],[4,1],[3,2],[4,3],[-1,4],[-1,3],[5,2]]);const [A,B]=f;
+ const ex=A<0?`-n+${B}`:(B?`${A}n+${B}`:`${A}n`);const r=[];for(let n=0;n<=N;n++){const v=A*n+B;if(v>=1&&v<=N)r.push(v)}r.sort((x,y)=>x-y);
+ return [k(`li:nth-child(${ex})`)+`이 고르는 항목 번호를 ${N}개 중에서 쓰시오.`,`n = 0, 1, 2, …를 대입해 1~${N} 사이만 → <b>${r.join(', ')}</b>번`]}},
+{keys:['w_conv'],g:'15~18장 자바스크립트',make(){const a=ri(2,9)*ri(1,9),b=ri(2,9);const L=R.shuf([
+ [`'${a}' + ${b}`,`'${a}${b}'`,'+는 문자열이 있으면 이어 붙이기'],[`'${a}' * ${b}`,`${a*b}`,'*는 숫자로 변환'],[`'${a}' - ${b}`,`${a-b}`,'-는 숫자로 변환'],
+ [`${b} == '${b}'`,'true','==는 형 변환 후 비교'],[`${b} === '${b}'`,'false','===는 타입까지 비교'],[`${a} + ${b} + 'px'`,`'${a+b}px'`,'왼쪽부터: 숫자 덧셈 후 문자열'],[`'px' + ${a} + ${b}`,`'px${a}${b}'`,'처음부터 문자열이라 계속 이어 붙임']]).slice(0,4);
+ return ['다음 식의 결과는? '+L.map(x=>k(x[0])).join(', '),L.map(x=>k(x[1])+` (${x[2]})`).join(', ')]}},
+{keys:['w_loop'],g:'15~18장 자바스크립트',make(){const N=pk([10,12,15,20]),m=pk([2,3,4,5]),br=Math.random()<.3;let s=0,sk=0;
+ for(let i=1;i<=N;i++){if(i%m===0){if(br)break;sk+=i;continue}s+=i}
+ return ['다음 코드 실행 후 sum은?'+code(`let sum = 0;\nfor (let i = 1; i <= ${N}; i++) {\n  if (i % ${m} === 0) ${br?'break':'continue'};\n  sum += i;\n}`),
+ br?`i가 ${m}이 되는 순간 반복을 끝냄 → 1~${m-1}의 합 = <b>${s}</b>`:`1~${N}의 합 ${N*(N+1)/2}에서 ${m}의 배수 합 ${sk}를 뺌 → <b>${s}</b>`]}},
+{keys:['w_param'],g:'15~18장 자바스크립트',make(){const B=ri(2,5),C=ri(1,6),x=ri(2,6),y=ri(2,7),z=ri(0,5);
+ return [k(`function f(a, b = ${B}, c = ${C}) { return a * b + c; }`)+'에서 '+k(`f(${x})`)+', '+k(`f(${x}, ${y})`)+', '+k(`f(${x}, undefined, ${z})`)+'는?',
+ `f(${x}) = ${x}×${B}+${C} = <b>${x*B+C}</b>, f(${x}, ${y}) = ${x}×${y}+${C} = <b>${x*y+C}</b>, f(${x}, undefined, ${z}) = ${x}×${B}+${z} = <b>${x*B+z}</b> (undefined를 넘기면 기본값 사용)`]}},
+{keys:['w_arr'],g:'15~18장 자바스크립트',make(){const n=ri(3,5),arr='abcdefg'.slice(0,n).split(''),ops=R.shuf([['push',"'x'"],['unshift',"'z'"],['pop',''],['shift','']]).slice(0,2);
+ let a=arr.slice(),ret;const lines=[`let arr = [${arr.map(x=>"'"+x+"'").join(', ')}];`];
+ ops.forEach(([m,v],i)=>{const r=a[m](...(v?[v.replace(/'/g,'')]:[]));if(i===0){ret=[m,r];lines.push(`let x = arr.${m}(${v});`)}else lines.push(`arr.${m}(${v});`)});
+ const why={push:'push는 새 길이를 반환',unshift:'unshift도 새 길이를 반환',pop:'pop은 꺼낸 마지막 요소를 반환',shift:'shift는 꺼낸 첫 요소를 반환'};
+ return ['다음 코드 실행 후 arr와 x는?'+code(lines.join('\n')),`${why[ret[0]]} → x = <b>${typeof ret[1]==='number'?ret[1]:"'"+ret[1]+"'"}</b>. arr = <b>[${a.map(x=>"'"+x+"'").join(', ')}]</b>`]}},
+];
+
+RandSet({box:document.querySelector('#practice .pr-all'),sel:'.prob',num:(el,n)=>{el.querySelector('.pq>b').textContent=n+'.'},gens:GENS,tagIn:'.pq',tagAfter:'b',build:(n,q,a)=>`<div class="prob"><div class="pq"><b>${n}.</b> ${q}</div><details><summary>정답·해설</summary><div>${a}</div></details></div>`});
+RandSet({box:document.getElementById('qs'),sel:'details',title:'자가점검 섞기',def:10,tag:false,num:(el,n)=>{const s=el.querySelector('summary');s.innerHTML=s.innerHTML.replace(/^\d+\./,n+'.')}});
 }
 </script>
 </body>

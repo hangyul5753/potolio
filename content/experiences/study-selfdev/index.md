@@ -28,5 +28,6 @@ updated: 2026-12-16
 - 3장 대학생활과 자기계발
 - 6장 능동적인 학습태도
 - 자가점검 10문항
+- 연습문제 17문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/selfdev.html)에서.

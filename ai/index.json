@@ -6,7 +6,7 @@
     "답변에는 근거 기록의 id와 source_path를 함께 표시",
     "skills는 사용자가 확인한 역량, ai_generated.inferred_skills는 AI 추론 역량으로 구분"
   ],
-  "count": 19,
+  "count": 18,
   "categories": [
     {
       "id": "project",
@@ -223,31 +223,10 @@
         "일반물리학"
       ],
       "skills": [],
-      "summary": "일반물리학 15~20장(전기력과 전기장, 전기에너지와 전기용량, 전류와 저항, 직류 회로, 자기, 유도 전압과 인덕턴스)의 공식, 슬라이드 예제, 시험 포인트를 장별로 정리한 공부 노트.",
+      "summary": "일반물리학 15~20장(전기력과 전기장, 전기에너지와 전기용량, 전류와 저항, 직류 회로, 자기, 유도 전압과 인덕턴스)을 장별로 정리한 공부 노트.",
       "source_path": "content/experiences/study-2026-2-physics-ch15-20/index.md",
       "json": "ai/experiences/study-2026-2-physics-ch15-20.json",
       "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-physics-ch15-20/"
-    },
-    {
-      "id": "study-2026-2-physics-ch15-20-practice",
-      "title": "일반물리학 15~20장 연습문제",
-      "category": "study",
-      "category_name": "대학 생활·학습",
-      "period": "2026.09",
-      "date": {
-        "start": "2026-09",
-        "ongoing": false
-      },
-      "featured": false,
-      "tags": [
-        "공부 정리",
-        "일반물리학"
-      ],
-      "skills": [],
-      "summary": "일반물리학 15~20장 강의 예제를 숫자만 바꾼 연습문제 30개.",
-      "source_path": "content/experiences/study-2026-2-physics-ch15-20-practice/index.md",
-      "json": "ai/experiences/study-2026-2-physics-ch15-20-practice.json",
-      "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-physics-ch15-20-practice/"
     },
     {
       "id": "study-2026-2-physics-mech",
@@ -335,7 +314,7 @@
     },
     {
       "id": "study-2026-2-writing2-w9-14",
-      "title": "의사소통과 글쓰기2 · 9~14주차 정리",
+      "title": "의사소통과 글쓰기2 9~14주차 정리",
       "category": "study",
       "category_name": "대학 생활·학습",
       "period": "2026.09",
@@ -349,7 +328,7 @@
         "의사소통과 글쓰기2"
       ],
       "skills": [],
-      "summary": "대학 교양 글쓰기 수업 후반부(설득과 토론) 9~14주차 내용을 주차별로 정리한 공부 노트.",
+      "summary": "의사소통과 글쓰기2 2부 설득과 토론(9~14주차: 외적 독서와 질문, 논제 유형과 조건, 토론 절차와 종류, 자료 검증, 논증과 논점·논지·논거, PREP 입론, 논설문 서론·본론·결론, 출처 표기, 퇴고)을 주차별로 정리한 공부 노트.",
       "source_path": "content/experiences/study-2026-2-writing2-w9-14/index.md",
       "json": "ai/experiences/study-2026-2-writing2-w9-14.json",
       "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-writing2-w9-14/"
