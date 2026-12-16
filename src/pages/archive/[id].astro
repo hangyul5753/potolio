@@ -5,7 +5,7 @@ import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Metric from '../../components/Metric.astro';
 import ExpCard from '../../components/ExpCard.astro';
-import { allExperiences, categories, categoryName, formatPeriod, url, mediaUrl, cover, config, type Exp } from '../../lib/site';
+import { allExperiences, categories, categoryName, formatPeriod, url, mediaUrl, imageFor, cover, config, type Exp } from '../../lib/site';
 // @ts-ignore 공통 모듈 (JS)
 import { loadExperience } from '../../../lib/archive.mjs';
 
@@ -113,7 +113,7 @@ const toc = [
     {img && layout !== 'shelf' && (
       <figure class="wrap mt-12">
         <div class="overflow-hidden border border-frame bg-surface will-change-transform" data-zoom>
-          <img src={img.src} alt={img.alt} class="max-h-[80vh] w-full object-contain" transition:name={`cover-${e.id}`} />
+          <img src={img.src} width={img.width} height={img.height} alt={img.alt} fetchpriority="high" class="max-h-[80vh] h-auto w-full object-contain" transition:name={`cover-${e.id}`} />
         </div>
         <figcaption class="mt-3 text-[15px] text-ink-2">{img.alt}</figcaption>
       </figure>
@@ -181,8 +181,8 @@ const toc = [
             {images.length > 0 && (
               <ul class="mt-6 grid gap-4 sm:grid-cols-2">
                 {images.map((m) => (
-                  <li><a href={mediaUrl(e.id, m.path)} class="group block overflow-hidden border border-line bg-surface" data-lightbox>
-                    <img src={mediaUrl(e.id, m.path)} alt={m.caption ?? ''} loading="lazy" class="aspect-[4/3] w-full object-contain p-3 transition-transform duration-700 group-hover:scale-[1.03]" />
+                  <li><a href={imageFor(e.id, m.path).src} class="group block overflow-hidden border border-line bg-surface" data-lightbox>
+                    <img {...imageFor(e.id, m.path)} alt={m.caption ?? ''} loading="lazy" decoding="async" class="aspect-[4/3] w-full object-contain p-3 transition-transform duration-700 group-hover:scale-[1.03]" />
                   </a>{m.caption && <p class="mt-2 text-[14px] text-ink-2">{m.caption}</p>}</li>
                 ))}
               </ul>

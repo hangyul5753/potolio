@@ -2,10 +2,16 @@
 // 전체 경험 아카이브: 검색, 카테고리·태그 필터
 import Base from '../../layouts/Base.astro';
 import ExpCard from '../../components/ExpCard.astro';
-import { allExperiences, categories } from '../../lib/site';
+import { allExperiences, categories, categoryName, url, isGrouped, semesterGroups, GROUPED_CATEGORY } from '../../lib/site';
 const all = await allExperiences();
+// 공부 정리는 '전체' 화면에서 카드 하나로 묶음. 학습 필터·태그·검색을 쓰면 과목별 카드가 보임
+const groups = semesterGroups(all);
+const groupedCount = all.filter(isGrouped).length;
+// 태그 목록: 공부 정리의 과목 태그(각 1건)는 빼고 '공부 정리' 같은 공통 태그만
 const tagCount = new Map<string, number>();
 all.forEach((e) => e.data.tags.forEach((t) => tagCount.set(t, (tagCount.get(t) ?? 0) + 1)));
+const shared = new Set(all.filter(isGrouped).flatMap((e) => e.data.tags).filter((t) => all.filter(isGrouped).every((e) => e.data.tags.includes(t))));
+all.filter(isGrouped).flatMap((e) => e.data.tags).forEach((t) => { if (!shared.has(t) && !all.some((e) => !isGrouped(e) && e.data.tags.includes(t))) tagCount.delete(t); });
 const tags = [...tagCount].sort((a, b) => b[1] - a[1]);
 const used = categories.filter((c) => all.some((e) => e.data.category === c.id));
 ---
@@ -30,7 +36,25 @@ const used = categories.filter((c) => all.some((e) => e.data.category === c.id))
   <section class="wrap mt-10">
     <p class="mb-4 text-[15px] text-ink-2" data-count-label aria-live="polite"></p>
     <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3" data-grid>
-      {all.map((e) => <div class="grid" data-item data-text={[e.data.title, e.data.summary, e.data.organization, e.data.role, ...e.data.tags, ...e.data.skills].filter(Boolean).join(' ').toLowerCase()}><ExpCard e={e} variant="list" showImage /></div>)}
+      {all.map((e) => <div class="grid" data-item data-grouped={isGrouped(e) ? '' : undefined} data-text={[e.data.title, e.data.summary, e.data.organization, e.data.role, ...e.data.tags, ...e.data.skills].filter(Boolean).join(' ').toLowerCase()}><ExpCard e={e} variant="list" showImage /></div>)}
+      {groupedCount > 0 && (
+        <div class="grid" data-group-card>
+          <a href={url(`category/${GROUPED_CATEGORY}/`)} class="group tile flex min-h-[260px] flex-col">
+            <div class="flex justify-between gap-3 border-b border-line px-4 py-2 text-ink-2 mono">
+              <span class="truncate">{categoryName(GROUPED_CATEGORY)} · {groups.map((g) => g.semester).join(', ')}</span>
+            </div>
+            <div class="flex flex-1 flex-col justify-between gap-5 p-4 md:p-5">
+              <div>
+                <h3 class="h3 mt-1.5">공부 정리 {groupedCount}과목</h3>
+                <ul class="mt-3 flex flex-col gap-1 text-[15px] leading-relaxed text-ink-2">
+                  {groups.map((g) => <li><b class="font-semibold text-ink">{g.semester}</b> {g.items.length}과목</li>)}
+                </ul>
+              </div>
+              <p class="mono text-accent-ink">학기별 보기</p>
+            </div>
+          </a>
+        </div>
+      )}
     </div>
     <p hidden data-empty class="panel p-10 text-center text-ink-2">조건에 맞는 기록 없음</p>
   </section>
@@ -43,17 +67,24 @@ const used = categories.filter((c) => all.some((e) => e.data.category === c.id))
       const ui = document.querySelector('[data-filter-ui]');
       if (!ui) return;
       const items = [...document.querySelectorAll<HTMLElement>('[data-item]')];
+      const all = items.length;
       const q = ui.querySelector<HTMLInputElement>('[data-q]')!;
       const params = new URLSearchParams(location.search);
       let cat = params.get('cat') ?? '';
       const tags = new Set(params.getAll('tag'));
       const apply = (animate = true) => {
-        const state = animate && motionAllowed() ? Flip.getState(items) : null;
+        const group0 = document.querySelector<HTMLElement>('[data-group-card]');
+        const state = animate && motionAllowed() ? Flip.getState(group0 ? [group0, ...items] : items) : null;
         const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
         let n = 0;
+        // 아무 조건도 없을 때만 공부 정리를 카드 하나로 묶음
+        const collapse = !cat && tags.size === 0 && words.length === 0;
+        const group = document.querySelector<HTMLElement>('[data-group-card]');
+        if (group) group.hidden = !collapse;
         items.forEach((el) => {
           const card = el.querySelector<HTMLElement>('[data-card]')!;
           const ok =
+            !(collapse && el.hasAttribute('data-grouped')) &&
             (!cat || card.dataset.category === cat) &&
             [...tags].every((t) => card.dataset.tags!.split('|').includes(t)) &&
             words.every((w) => el.dataset.text!.includes(w));
@@ -62,8 +93,8 @@ const used = categories.filter((c) => all.some((e) => e.data.category === c.id))
         });
         ui.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cat === cat)));
         ui.querySelectorAll<HTMLButtonElement>('[data-tag]').forEach((b) => b.setAttribute('aria-pressed', String(tags.has(b.dataset.tag!))));
-        document.querySelector<HTMLElement>('[data-empty]')!.hidden = n > 0;
-        document.querySelector('[data-count-label]')!.textContent = `${n}건`;
+        document.querySelector<HTMLElement>('[data-empty]')!.hidden = n > 0 || collapse;
+        document.querySelector('[data-count-label]')!.textContent = collapse ? `${all}건` : `${n}건`;
         if (state) Flip.from(state, { duration: 0.55, ease: 'power3.inOut', absolute: true, onEnter: (els) => gsap.fromTo(els, { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.4 }), onLeave: (els) => gsap.to(els, { opacity: 0, scale: 0.96, duration: 0.3 }) });
         const u = new URL(location.href);
         u.search = '';

@@ -3,7 +3,7 @@
 //  case-study·list: 카드 목록 / shelf: 서재 / map: 지도와 사진 / semester: 학기별 / gallery: 사진
 import Base from '../../layouts/Base.astro';
 import ExpCard from '../../components/ExpCard.astro';
-import { allExperiences, categories, url, mediaUrl, cover, formatPeriod, type Category, type Exp } from '../../lib/site';
+import { allExperiences, categories, url, mediaUrl, imageFor, cover, formatPeriod, type Category, type Exp } from '../../lib/site';
 
 export async function getStaticPaths() {
   const all = await allExperiences();
@@ -63,7 +63,7 @@ const semesters = [...new Set(list.map((e) => e.data.course?.semester ?? formatP
       <ul class="columns-1 gap-4 sm:columns-2 lg:columns-3">
         {photos.map(({ e, m }) => (
           <li class="mb-4 break-inside-avoid"><a href={url(`archive/${e.id}/`)} class="group block overflow-hidden">
-            <img src={mediaUrl(e.id, m.path)} alt={m.caption ?? e.data.title} loading="lazy" class="w-full transition-transform duration-700 group-hover:scale-[1.04]" />
+            <img {...imageFor(e.id, m.path)} alt={m.caption ?? e.data.title} loading="lazy" decoding="async" class="w-full transition-transform duration-700 group-hover:scale-[1.04]" />
           </a><p class="mt-2 text-[14px] text-ink-2">{e.data.title} · {e.data.location?.name}</p></li>
         ))}
       </ul>
