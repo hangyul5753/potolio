@@ -3,7 +3,8 @@
 
 @custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
 
-/* 세 가지 모드: light(흰 패널·주황) / dark(검정·민트) / blue(종이·코발트). data-theme 값 */
+/* 다섯 가지 모드: light(흰 패널·주황) / dark(검정·민트) / blue(종이·코발트) / paper(미색 종이·빨강) / forest(짙은 초록·연두). data-theme 값
+   모드마다 글꼴도 다름: --font-sans(본문), --head(제목) */
 :root {
   --bg: #d9d9d6; /* 바깥 바탕 */
   --panel: #ffffff; /* 패널·본문 바탕 */
@@ -28,6 +29,10 @@
   color-scheme: light;
 }
 [data-theme='dark'] {
+  --font-sans: 'IBM Plex Sans KR', -apple-system, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --head: 'Orbit', 'IBM Plex Sans KR', sans-serif;
+  --head-weight: 400;
+  --head-track: -0.02em;
   --bg: #000000;
   --panel: #050807;
   --surface: #0b1310;
@@ -64,7 +69,53 @@
   --head: 'Noto Serif KR', serif;
   --head-weight: 300;
   --head-track: -0.02em;
+  --font-sans: 'Noto Serif KR', 'IBM Plex Sans KR', serif;
   color-scheme: light;
+}
+[data-theme='paper'] {
+  --bg: #e6e0d3;
+  --panel: #f6f2ea;
+  --surface: #ece6da;
+  --surface-2: #e0d8c8;
+  --ink: #141414;
+  --ink-2: #5a554c;
+  --line: #141414;
+  --line-soft: #d3cbbb;
+  --grid: rgb(20 20 20 / 0.05);
+  --accent: #c8241b;
+  --accent-ink: #a81d15;
+  --accent-soft: #f6e0dc;
+  --invert-bg: #141414;
+  --invert-ink: #f6f2ea;
+  --pt: 20, 20, 20;
+  --head: 'Hahmlet', 'Noto Serif KR', serif;
+  --head-weight: 700;
+  --head-track: -0.03em;
+  --font-sans: 'Gowun Batang', 'Noto Serif KR', serif;
+  --shadow: 4px 4px 0 var(--accent);
+  color-scheme: light;
+}
+[data-theme='forest'] {
+  --bg: #081a13;
+  --panel: #10261d;
+  --surface: #163226;
+  --surface-2: #1d3d2f;
+  --ink: #eef0e4;
+  --ink-2: #a9b8a8;
+  --line: rgb(198 242 78 / 0.4);
+  --line-soft: rgb(198 242 78 / 0.14);
+  --grid: rgb(198 242 78 / 0.05);
+  --accent: #c6f24e;
+  --accent-ink: #c6f24e;
+  --accent-soft: #24401c;
+  --invert-bg: #eef0e4;
+  --invert-ink: #10261d;
+  --pt: 198, 242, 78;
+  --head: 'Gowun Batang', serif;
+  --head-weight: 700;
+  --head-track: -0.02em;
+  --font-sans: 'Gowun Dodum', 'IBM Plex Sans KR', sans-serif;
+  color-scheme: dark;
 }
 
 @theme {
@@ -348,7 +399,7 @@
   }
 }
 
-/* 모드 전환 버튼의 세 점: 현재 모드만 채움 */
+/* 모드 전환 버튼의 점: 현재 모드만 채움 */
 [data-mode-dot] {
   display: block;
   width: 7px;
@@ -357,7 +408,9 @@
 }
 [data-theme='light'] [data-mode-dot='light'],
 [data-theme='dark'] [data-mode-dot='dark'],
-[data-theme='blue'] [data-mode-dot='blue'] {
+[data-theme='blue'] [data-mode-dot='blue'],
+[data-theme='paper'] [data-mode-dot='paper'],
+[data-theme='forest'] [data-mode-dot='forest'] {
   background: var(--accent);
   border-color: var(--accent);
 }

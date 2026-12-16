@@ -10,7 +10,7 @@
 - 관측 장비 화면: 가운데 3D 빛 가닥 기둥과 궤도 위 기록 점(사용자가 보낸 영상의 3D 모형만 참고), 대표 기록 패널에서 3D의 해당 기록 점으로 이어지는 지시선, 네 귀퉁이 정보 패널, 배경 격자
 - 사각 패널 + 1px 테두리. 둥근 모서리 없음. 마우스를 올리면 패널이 살짝 떠오르고 강조색 그림자
 - 작은 라벨·날짜·수치는 고정폭 글꼴(IBM Plex Mono)
-- 모드 3가지는 같은 배치, 색·제목 글꼴만 다름
+- 모드 5가지(2026-12-16 paper·forest 추가)는 같은 배치, 색·글꼴만 다름
 - 참고 이미지의 사진·문구·로고는 사용하지 않음. 가운데 그래프는 실제 기록 데이터로 코드가 그림
 
 ## 모드 (src/styles/global.css, `html[data-theme]`)
@@ -30,14 +30,15 @@
 | `--head` | IBM Plex Sans KR 700 | IBM Plex Sans KR 700 | Noto Serif KR 300 | 제목 글꼴 |
 
 - 첫 방문 모드: config/site.yaml `theme` (system이면 기기 설정에 따라 light·dark). 방문자가 고른 모드는 브라우저에 저장
-- 상단 `모드 전환` 버튼: light → dark → blue 순환. 버튼의 세 칸 중 현재 모드만 채움
+- 상단 `모드 전환` 버튼: light → dark → blue → paper → forest 순환. 버튼의 다섯 칸 중 현재 모드만 채움
+- paper(미색 종이·검정·빨강 #c8241b), forest(짙은 초록 #10261d·연두 #c6f24e, 3D 빛 번짐). 토큰 값은 global.css
 - 그림자는 `--shadow`(강조색 4px 어긋난 면) 하나
 
 ## 글꼴 (Google Fonts, Base.astro의 link)
 
 - 본문: IBM Plex Sans KR 400·500·700
 - 라벨·날짜·수치·버튼: IBM Plex Mono (`.mono`, `.label`, `.pill`, `.chip`, `.panel-h`)
-- blue 모드 제목: Noto Serif KR 300
+- 모드별 글꼴 (`--head` 제목 / `--font-sans` 본문): light Plex Sans KR / Plex Sans KR · dark Orbit / Plex Sans KR · blue Noto Serif KR 300 / Noto Serif KR · paper Hahmlet 700 / Gowun Batang · forest Gowun Batang 700 / Gowun Dodum. 라벨·숫자 칸은 모든 모드 IBM Plex Mono
 - 크기 단계: `.display` clamp(44px, 7vw, 96px) / `.h2` clamp(30px, 4.2vw, 52px) / `.h3` 19~23px 700 / 본문 16px 행간 1.6 / 라벨 13px
 - 한국어 줄바꿈: `word-break: keep-all`, 제목 `text-wrap: balance`
 - 금지: 제목 일부 단어만 색 바꾸기. 01·02 번호는 대표 순서(featured_rank)에만
@@ -62,7 +63,7 @@
 - 메인 이후: 대표 경험(1번 넓게) → 대표 이미지 → 사례 연구 고정 섹션 → 카테고리 진열대 → 프로필 → 최근 기록
 - 상세: 머리말 → 핵심 수치 패널 → 대표 이미지 → 왼쪽 목차 + 본문(직접 한 일 패널, 어려웠던 점·해결, 문제-해결-결과, 결과(반전 패널), 배운 점, 상세 기록, 자료)
 - 카테고리 layout별 화면: `src/pages/category/[id].astro`
-- 375·390·1440px, 세 모드 모두 확인
+- 375·390·1440px, 다섯 모드 모두 확인
 
 ## 모션
 

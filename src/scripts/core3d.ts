@@ -10,16 +10,18 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { navigate } from 'astro:transitions/client';
 
 type CNode = { id: string; label: string; cat: string; color: string; href: string; big: boolean };
-type Mode = 'light' | 'dark' | 'blue';
+type Mode = 'light' | 'dark' | 'blue' | 'paper' | 'forest';
 
 let stop: (() => void) | null = null;
 document.addEventListener('astro:before-swap', () => stop?.());
 
-// 모드별 색. dark만 빛 번짐 + 더하기 섞기, 나머지는 종이 위 잉크처럼 보통 섞기
+// 모드별 색. glow 모드(dark·forest)는 빛 번짐 + 더하기 섞기, 나머지는 종이 위 잉크처럼 보통 섞기
 // star·starA: 뒤쪽 별 입자, grid·gridA: 궤도 아래 바닥 격자 (가운데 기둥보다 훨씬 옅게)
-const THEME: Record<Mode, { cold: number; hot: number; spark: number; warm: number; ring: number; strand: number; spk: number; ringA: number; node: 'cat' | number; star: number; starA: number; grid: number; gridA: number }> = {
-  dark: { cold: 0x2a6cff, hot: 0xb8fff0, spark: 0xe6fff8, warm: 0x4dffc3, ring: 0x4dffc3, strand: 0.1, spk: 0.7, ringA: 0.4, node: 'cat', star: 0xcfeaff, starA: 0.6, grid: 0x4dffc3, gridA: 0.075 },
+const THEME: Record<Mode, { cold: number; hot: number; spark: number; warm: number; ring: number; strand: number; spk: number; ringA: number; node: 'cat' | number; star: number; starA: number; grid: number; gridA: number; glow?: boolean }> = {
+  dark: { cold: 0x2a6cff, hot: 0xb8fff0, spark: 0xe6fff8, warm: 0x4dffc3, ring: 0x4dffc3, strand: 0.1, spk: 0.7, ringA: 0.4, node: 'cat', star: 0xcfeaff, starA: 0.6, grid: 0x4dffc3, gridA: 0.075, glow: true },
   light: { cold: 0x111111, hot: 0xf26b1d, spark: 0xf26b1d, warm: 0x111111, ring: 0x111111, strand: 0.16, spk: 0.9, ringA: 0.35, node: 0xf26b1d, star: 0x111111, starA: 0.22, grid: 0x111111, gridA: 0.09 },
+  paper: { cold: 0x141414, hot: 0xc8241b, spark: 0xc8241b, warm: 0x141414, ring: 0x141414, strand: 0.15, spk: 0.85, ringA: 0.35, node: 0xc8241b, star: 0x141414, starA: 0.22, grid: 0x141414, gridA: 0.09 },
+  forest: { cold: 0x2f7a4f, hot: 0xe8ffb0, spark: 0xf4ffd8, warm: 0xc6f24e, ring: 0xc6f24e, strand: 0.1, spk: 0.7, ringA: 0.38, node: 0xc6f24e, star: 0xe8f5d0, starA: 0.5, grid: 0xc6f24e, gridA: 0.07, glow: true },
   blue: { cold: 0x2236c8, hot: 0x7d8cff, spark: 0x2236c8, warm: 0x5f6cc4, ring: 0x2236c8, strand: 0.15, spk: 0.85, ringA: 0.35, node: 0x2236c8, star: 0x2236c8, starA: 0.28, grid: 0x2236c8, gridA: 0.11 },
 };
 
@@ -340,7 +342,7 @@ export function initCore3d() {
   const applyMode = (m: Mode) => {
     mode = m;
     const th = THEME[m];
-    const glow = m === 'dark';
+    const glow = !!th.glow;
     const blend = glow ? THREE.AdditiveBlending : THREE.NormalBlending;
     const bg = new THREE.Color(getComputedStyle(document.documentElement).getPropertyValue('--panel').trim() || '#000');
     // dark는 빛 번짐 때문에 불투명 바탕, 나머지는 투명(뒤 격자가 보이게)
@@ -460,12 +462,12 @@ export function initCore3d() {
       arr.setXYZ(0, x.sprite.position.x, 0, x.sprite.position.z);
       arr.setXYZ(1, Math.cos(a) * 0.25, 0.55 + 0.25 * Math.sin(i * 1.7), Math.sin(a) * 0.25);
       arr.needsUpdate = true;
-      (x.line.material as THREE.LineBasicMaterial).opacity = on ? 0.85 : mode === 'dark' ? 0.28 : 0.22;
+      (x.line.material as THREE.LineBasicMaterial).opacity = on ? 0.85 : mode && THEME[mode].glow ? 0.28 : 0.22;
       x.sprite.getWorldPosition(v).project(camera);
       screen[i] = [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h];
     });
     controls.update();
-    if (mode === 'dark') composer.render();
+    if (mode && THEME[mode].glow) composer.render();
     else renderer.render(scene, camera);
 
     if (tip) {
