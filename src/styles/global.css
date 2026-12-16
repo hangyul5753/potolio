@@ -451,7 +451,7 @@
   .c1 { right: 5%; top: 15%; }
   .c2 { left: 6%; top: 44%; }
   .c3 { right: 7%; top: 52%; }
-  .c4 { left: 30%; bottom: 6%; }
+  .c4 { left: 30%; bottom: max(9%, 80px); }
   .hud-core { position: absolute; z-index: 2; left: 28px; bottom: 28px; width: 250px; }
   .hud-me { position: absolute; z-index: 2; right: 28px; bottom: 28px; width: 270px; }
   .hud-hint { display: block; position: absolute; z-index: 2; left: 50%; bottom: 14px; transform: translateX(-50%); }
@@ -484,3 +484,33 @@ body.is-fixed { height: 100svh; overflow: hidden; }
   border: 1px solid var(--line);
   padding: 2px 8px;
 }
+/* 메인 연도 이동 (행성 = 연도) */
+.hud-years { display: flex; justify-content: center; gap: 6px; }
+.year-btn {
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink-2);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  transition: background 0.2s, color 0.2s;
+}
+.year-btn:hover { color: var(--ink); }
+.year-btn[aria-current='true'] { background: var(--ink); border-color: var(--ink); color: var(--panel); }
+.hud-hint { text-align: center; }
+.hud-empty {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  z-index: 2;
+  transform: translateX(-50%);
+  pointer-events: none;
+  white-space: nowrap;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 4px 12px;
+  color: var(--ink-2);
+}
+.hud-call { transition: opacity 0.4s; }
+.hud-call.is-off { opacity: 0; pointer-events: none; }
