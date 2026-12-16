@@ -461,8 +461,9 @@
 }
 .hud-lines path.on { stroke: var(--accent); stroke-width: 1.5; }
 /* 메인 한 화면 고정: 스크롤 없음, 3D가 화면을 채움 */
-body.is-fixed { height: 100svh; overflow: hidden; }
-.hud-fixed { height: calc(100svh - 57px); overflow: clip; -webkit-user-select: none; user-select: none; } /* 끌어서 회전할 때 글자 선택 막기 */
+body.is-fixed { height: 100svh; overflow: hidden; -webkit-user-select: none; user-select: none; } /* 메인: 끌어서 회전할 때 메뉴·글자 선택 막기 */
+body.is-fixed input, body.is-fixed textarea { -webkit-user-select: text; user-select: text; }
+.hud-fixed { height: calc(100svh - 57px); overflow: clip; }
 .hud-fixed [data-hero-line] { white-space: nowrap; } /* 제목 항상 두 줄 (크기는 core3d.ts fitTitle) */
 @media (max-width: 1023px) {
   .hud-fixed { display: block; padding: 0; }
