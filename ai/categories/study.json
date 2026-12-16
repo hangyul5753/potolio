@@ -14,7 +14,7 @@
     "order": 3,
     "show_in_nav": true
   },
-  "count": 12,
+  "count": 15,
   "experiences": [
     {
       "id": "study-2026-2-c-programming",
@@ -109,6 +109,102 @@
       "period": "2026.09",
       "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-english-comm2/",
       "body_markdown": "## 다룬 내용\n\n- 시제 요약\n- Unit 1 Review: Be동사와 Do동사\n- Unit 2–3 What are you doing?: 현재진행 vs 현재\n- Unit 4–5 과거: Were you a student? / What did you do last month?\n- Unit 6 Review: 현재·현재진행·과거 섞기\n- Unit 7 What are you going to do tomorrow?: be going to\n- Unit 8 What will you do?: will\n- Unit 9 be going to + will 함께 쓰기\n- Unit 10 Review: 네 시제 모두\n- 대화 모델 (말하기 평가용)\n- 자가점검 15문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/english-comm2.html)에서.",
+      "raw": null,
+      "ai_generated": null
+    },
+    {
+      "id": "study-2026-2-physics-ch15-20",
+      "title": "일반물리학 15~20장 정리",
+      "category": "study",
+      "date": {
+        "start": "2026-09",
+        "ongoing": false
+      },
+      "visibility": "public",
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "일반물리학"
+      ],
+      "skills": [],
+      "summary": "일반물리학 15~20장(전기력과 전기장, 전기에너지와 전기용량, 전류와 저항, 직류 회로, 자기, 유도 전압과 인덕턴스)의 공식, 슬라이드 예제, 시험 포인트를 장별로 정리한 공부 노트.",
+      "actions": [],
+      "challenges": [],
+      "solutions": [],
+      "results": [],
+      "learnings": [],
+      "metrics": [],
+      "cases": [],
+      "media": [],
+      "links": [
+        {
+          "label": "정리 페이지",
+          "url": "https://hangyul5753.github.io/potolio/study/2026-2/physics-ch15-20.html"
+        }
+      ],
+      "related": [],
+      "course": {
+        "semester": "2026-2학기"
+      },
+      "source": {
+        "type": "import",
+        "ref": "hangyul5753/-/study/2026-2/physics-ch15-20.html",
+        "imported_at": "2026-12-16"
+      },
+      "updated": "2026-12-16",
+      "source_path": "content/experiences/study-2026-2-physics-ch15-20/index.md",
+      "category_name": "대학 생활·학습",
+      "period": "2026.09",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-physics-ch15-20/",
+      "body_markdown": "## 다룬 내용\n\n- 계산용 상수 (교수님 지정값)\n- 15장 전기력과 전기장\n- 16장 전기에너지와 전기용량\n- 17장 전류와 전기 저항\n- 18장 직류 회로\n- 19장 자기\n- 20장 유도 전압과 인덕턴스\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/physics-ch15-20.html)에서.",
+      "raw": null,
+      "ai_generated": null
+    },
+    {
+      "id": "study-2026-2-physics-ch15-20-practice",
+      "title": "일반물리학 15~20장 연습문제",
+      "category": "study",
+      "date": {
+        "start": "2026-09",
+        "ongoing": false
+      },
+      "visibility": "public",
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "일반물리학"
+      ],
+      "skills": [],
+      "summary": "일반물리학 15~20장 강의 예제를 숫자만 바꾼 연습문제 30개.",
+      "actions": [],
+      "challenges": [],
+      "solutions": [],
+      "results": [],
+      "learnings": [],
+      "metrics": [],
+      "cases": [],
+      "media": [],
+      "links": [
+        {
+          "label": "정리 페이지",
+          "url": "https://hangyul5753.github.io/potolio/study/2026-2/physics-ch15-20-practice.html"
+        }
+      ],
+      "related": [],
+      "course": {
+        "semester": "2026-2학기"
+      },
+      "source": {
+        "type": "import",
+        "ref": "hangyul5753/-/study/2026-2/physics-ch15-20-practice.html",
+        "imported_at": "2026-12-16"
+      },
+      "updated": "2026-12-16",
+      "source_path": "content/experiences/study-2026-2-physics-ch15-20-practice/index.md",
+      "category_name": "대학 생활·학습",
+      "period": "2026.09",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-physics-ch15-20-practice/",
+      "body_markdown": "## 다룬 내용\n\n- 15장 전기력과 전기장\n- 16장 전기에너지와 전기용량\n- 17장 전류와 전기 저항\n- 18장 직류 회로\n- 19장 자기\n- 20장 유도 전압과 인덕턴스\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/physics-ch15-20-practice.html)에서.",
       "raw": null,
       "ai_generated": null
     },
@@ -301,6 +397,54 @@
       "period": "2026.09",
       "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-writing2-w1-7/",
       "body_markdown": "## 다룬 내용\n\n- 1주차 오리엔테이션\n- 2주차 독서와 설명하기의 이해\n- 3주차 책에서 발견한 나의 질문과 답\n- 4주차 개요 작성과 초고 1~2문단\n- 5주차 초고 3~5문단 완성\n- 6주차 고쳐 쓰기와 발표 준비\n- 7주차 1분 스피치\n- 자가점검 14문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/writing2-w1-7.html)에서.",
+      "raw": null,
+      "ai_generated": null
+    },
+    {
+      "id": "study-2026-2-writing2-w9-14",
+      "title": "의사소통과 글쓰기2 · 9~14주차 정리",
+      "category": "study",
+      "date": {
+        "start": "2026-09",
+        "ongoing": false
+      },
+      "visibility": "public",
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "의사소통과 글쓰기2"
+      ],
+      "skills": [],
+      "summary": "대학 교양 글쓰기 수업 후반부(설득과 토론) 9~14주차 내용을 주차별로 정리한 공부 노트.",
+      "actions": [],
+      "challenges": [],
+      "solutions": [],
+      "results": [],
+      "learnings": [],
+      "metrics": [],
+      "cases": [],
+      "media": [],
+      "links": [
+        {
+          "label": "정리 페이지",
+          "url": "https://hangyul5753.github.io/potolio/study/2026-2/writing2-w9-14.html"
+        }
+      ],
+      "related": [],
+      "course": {
+        "semester": "2026-2학기"
+      },
+      "source": {
+        "type": "import",
+        "ref": "hangyul5753/-/study/2026-2/writing2-w9-14.html",
+        "imported_at": "2026-12-16"
+      },
+      "updated": "2026-12-16",
+      "source_path": "content/experiences/study-2026-2-writing2-w9-14/index.md",
+      "category_name": "대학 생활·학습",
+      "period": "2026.09",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-writing2-w9-14/",
+      "body_markdown": "## 다룬 내용\n\n- 기말고사 안내 (13주차 공지)\n- 9주차 읽은 글을 토론할 문제로 바꾸기\n- 10주차 논제 조건, 토론 이해, 자료 검증\n- 11주차 설득의 이해와 논증\n- 12주차 자료 선별과 논설문 서론 준비\n- 13주차 PREP 입론과 논설문 서론 + 본론\n- 14주차 결론 작성과 최종본 완성\n- 자가 점검 시험 대비 문제\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/writing2-w9-14.html)에서.",
       "raw": null,
       "ai_generated": null
     },
