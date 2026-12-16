@@ -21,8 +21,8 @@ document.addEventListener('astro:before-swap', () => stop?.());
 // star·starA: 뒤쪽 별 입자, grid·gridA: 궤도 아래 바닥 격자 (가운데 기둥보다 훨씬 옅게)
 const THEME: Record<Mode, { cold: number; hot: number; spark: number; warm: number; ring: number; strand: number; spk: number; ringA: number; node: 'cat' | number; star: number; starA: number; grid: number; gridA: number; glow?: boolean }> = {
   dark: { cold: 0x2a6cff, hot: 0xb8fff0, spark: 0xe6fff8, warm: 0x4dffc3, ring: 0x4dffc3, strand: 0.1, spk: 0.7, ringA: 0.4, node: 'cat', star: 0xcfeaff, starA: 0.6, grid: 0x4dffc3, gridA: 0.075, glow: true },
-  light: { cold: 0x111111, hot: 0xf26b1d, spark: 0xf26b1d, warm: 0x111111, ring: 0x111111, strand: 0.16, spk: 0.9, ringA: 0.35, node: 0xf26b1d, star: 0x111111, starA: 0.22, grid: 0x111111, gridA: 0.09 },
-  paper: { cold: 0x141414, hot: 0xc8241b, spark: 0xc8241b, warm: 0x141414, ring: 0x141414, strand: 0.15, spk: 0.85, ringA: 0.35, node: 0xc8241b, star: 0x141414, starA: 0.22, grid: 0x141414, gridA: 0.09 },
+  light: { cold: 0x111111, hot: 0xf26b1d, spark: 0xf26b1d, warm: 0x111111, ring: 0x111111, strand: 0.16, spk: 0.9, ringA: 0.35, node: 0xf26b1d, star: 0x111111, starA: 0.5, grid: 0x111111, gridA: 0.2 },
+  paper: { cold: 0x141414, hot: 0xc8241b, spark: 0xc8241b, warm: 0x141414, ring: 0x141414, strand: 0.15, spk: 0.85, ringA: 0.35, node: 0xc8241b, star: 0x141414, starA: 0.45, grid: 0x141414, gridA: 0.18 },
   forest: { cold: 0x2f7a4f, hot: 0xe8ffb0, spark: 0xf4ffd8, warm: 0xc6f24e, ring: 0xc6f24e, strand: 0.1, spk: 0.7, ringA: 0.38, node: 0xc6f24e, star: 0xe8f5d0, starA: 0.5, grid: 0xc6f24e, gridA: 0.07, glow: true },
   blue: { cold: 0x2236c8, hot: 0x7d8cff, spark: 0x2236c8, warm: 0x5f6cc4, ring: 0x2236c8, strand: 0.15, spk: 0.85, ringA: 0.35, node: 0x2236c8, star: 0x2236c8, starA: 0.28, grid: 0x2236c8, gridA: 0.11 },
 };
@@ -179,6 +179,22 @@ export function initCore3d() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = innerWidth < 760;
 
+  // 제목: 모드마다 글꼴 폭이 달라도 항상 두 줄 (줄바꿈 없이, 넘치면 글자 크기만 줄임)
+  const h1 = stage.querySelector<HTMLElement>('.hud-title .display');
+  const fitTitle = () => {
+    if (!h1) return;
+    h1.style.fontSize = '';
+    const lines = [...h1.querySelectorAll<HTMLElement>('[data-hero-line]')];
+    const widest = Math.max(...lines.map((l) => l.scrollWidth));
+    const avail = h1.parentElement!.clientWidth;
+    if (widest > avail) h1.style.fontSize = `${(parseFloat(getComputedStyle(h1).fontSize) * avail) / widest}px`;
+  };
+  fitTitle();
+  document.fonts?.ready.then(fitTitle);
+  const titleObs = new MutationObserver(() => requestAnimationFrame(fitTitle));
+  titleObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  addEventListener('resize', fitTitle);
+
   // 현지 시각
   const clk = stage.querySelector<HTMLElement>('[data-clock]');
   const fmt = new Intl.DateTimeFormat('ko-KR', { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false });
@@ -193,6 +209,8 @@ export function initCore3d() {
     stage.classList.add('core-nogl');
     stop = () => {
       clearInterval(iv);
+      titleObs.disconnect();
+      removeEventListener('resize', fitTitle);
       stop = null;
     };
     return;
@@ -433,7 +451,7 @@ export function initCore3d() {
   // 휠: 한 번 굴림 = 한 해. 트랙패드 관성으로 여러 해를 건너뛰지 않도록 멈출 때까지 잠금
   let acc = 0, lockUntil = 0;
   const onWheel = (e: WheelEvent) => {
-    if (e.ctrlKey) return;
+    if (e.ctrlKey || (e.target as Element).closest?.('dialog, #site-menu')) return;
     e.preventDefault();
     const now = performance.now();
     if (now < lockUntil) {
@@ -447,7 +465,7 @@ export function initCore3d() {
       lockUntil = now + 700;
     }
   };
-  stage.addEventListener('wheel', onWheel, { passive: false });
+  addEventListener('wheel', onWheel, { passive: false }); // 화면 어디서 굴려도 (메인은 스크롤 없음)
   const onKey = (e: KeyboardEvent) => {
     if ((e.target as HTMLElement).closest('input, textarea, select, dialog') || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowDown' || e.key === 'PageDown') go(cur + 1);
@@ -595,7 +613,9 @@ export function initCore3d() {
   stop = () => {
     cancelAnimationFrame(raf);
     clearInterval(iv);
-    stage.removeEventListener('wheel', onWheel);
+    removeEventListener('wheel', onWheel);
+    titleObs.disconnect();
+    removeEventListener('resize', fitTitle);
     document.removeEventListener('keydown', onKey);
     ro.disconnect();
     controls.dispose();
