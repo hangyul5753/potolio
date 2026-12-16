@@ -458,14 +458,14 @@ export function initCore3d() {
       lockUntil = Math.max(lockUntil, now + 180);
       return;
     }
-    acc += e.deltaY;
+    acc += e.deltaY * (e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? 800 : 1); // Firefox 등은 줄 단위(deltaMode 1)로 3 정도만 옴
     if (Math.abs(acc) > 30) {
       go(cur + Math.sign(acc));
       acc = 0;
       lockUntil = now + 700;
     }
   };
-  addEventListener('wheel', onWheel, { passive: false }); // 화면 어디서 굴려도 (메인은 스크롤 없음)
+  addEventListener('wheel', onWheel, { passive: false, capture: true }); // 화면 어디서 굴려도 (메인은 스크롤 없음). capture: 다른 요소가 먼저 막아도 받음
   const onKey = (e: KeyboardEvent) => {
     if ((e.target as HTMLElement).closest('input, textarea, select, dialog') || e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === 'ArrowDown' || e.key === 'PageDown') go(cur + 1);
@@ -613,7 +613,7 @@ export function initCore3d() {
   stop = () => {
     cancelAnimationFrame(raf);
     clearInterval(iv);
-    removeEventListener('wheel', onWheel);
+    removeEventListener('wheel', onWheel, { capture: true });
     titleObs.disconnect();
     removeEventListener('resize', fitTitle);
     document.removeEventListener('keydown', onKey);
