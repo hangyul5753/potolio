@@ -33,7 +33,7 @@ const used = categories.filter((c) => all.some((e) => e.data.category === c.id))
               <span class="absolute top-7 left-0 size-4 border-[3px] border-bg bg-ink md:-left-[1px]" aria-hidden="true"></span>
               <a href={url(`category/${GROUPED_CATEGORY}/`)} class="group tile block p-6 md:p-8">
                 <p class="text-[15px] text-ink-2">{r.g.semester} · {categoryName(GROUPED_CATEGORY)}</p>
-                <h3 class="h3 mt-1 group-hover:text-accent-ink">공부 정리 {r.g.items.length}과목</h3>
+                <h3 class="h3 mt-1 group-hover:text-accent-ink">공부 정리 {r.g.items.length}건</h3>
                 <p class="mt-2 max-w-[62ch] text-[16px] leading-relaxed text-ink-2">{r.g.items.map((e) => e.data.title.replace(/\s*(기말\s*)?정리$/, '')).join(', ')}</p>
               </a>
             </li>

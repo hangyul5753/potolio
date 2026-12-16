@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일반물리학 15~20장 연습문제</title>
+<meta name="claude:search" content="일반물리학 15~20장 강의 예제를 숫자만 바꾼 연습문제 30개. 문제 그림과 접히는 정답·풀이, 교수님 지정 상수 사용.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mut:light-dark(#5b5f6b,#a3a6b8);--acc:light-dark(#0b4fa8,#8fb6ff);--pale:light-dark(#eef0ff,#171a33);--line:light-dark(#dfe1ea,#2a2d45);--band:#0b4fa8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+a{color:var(--acc)}
+header{background:var(--band);color:#fff}
+header a{color:#fff}
+.hero{max-width:1080px;margin:auto;padding:40px 20px 32px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+h1{font:600 clamp(32px,5vw,50px)/1.05 Spectral,"Noto Sans KR",serif;margin:0 0 14px}
+.hero p{margin:0 0 10px;max-width:36em;color:#dfe3ff}
+.hero svg{width:100%;height:auto}
+.crumb{font-size:14px;margin:0 0 10px;opacity:.85}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1080px;margin:auto;padding:8px 16px;overflow-x:auto;white-space:nowrap}
+nav a{flex:none;padding:9px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--pale);outline:none}
+@media(max-width:900px){nav{position:static}.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:420px}}
+main{max-width:1080px;margin:auto;padding:8px 20px 60px}
+section{padding:36px 0 14px;border-bottom:1px solid var(--line)}
+h2{font:600 clamp(26px,3.4vw,36px)/1.15 Spectral,"Noto Sans KR",serif;margin:0 0 14px}
+h2 small{display:block;font:400 15px/1.4 "Noto Sans KR",sans-serif;color:var(--mut);margin-top:6px}
+h3{font-size:18px;margin:28px 0 8px;color:var(--acc)}
+p{margin:8px 0}
+ul,ol{padding-left:1.2em;margin:6px 0}li{margin:4px 0}li p{margin:0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:10px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+.box{display:block;background:var(--pale);border-radius:12px;padding:8px 18px;margin:10px 0;overflow-x:auto;overflow-y:hidden}
+.exam{border-left:4px solid var(--acc);background:var(--pale);padding:12px 18px;margin:22px 0 6px;border-radius:0 12px 12px 0}
+.exam b{color:var(--acc)}
+.katex{font-size:1.06em}
+.q{border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin:16px 0}
+.q:target{border-color:var(--acc)}
+.qh{margin-top:0}
+.num{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;margin-right:8px;border-radius:8px;background:var(--band);color:#fff;font-weight:700;font-size:15px}
+.qh strong{color:var(--acc);margin-right:4px}
+figure{margin:12px 0;background:#fff;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+figure img{display:block;width:100%;height:auto;max-width:760px;margin:auto}
+details{border-radius:10px;background:var(--pale);margin:10px 0 0}
+summary{cursor:pointer;font-weight:600;padding:10px 14px;color:var(--acc);min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--acc)}
+.ans{padding:0 14px 10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.tools button{font:inherit;font-size:14px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--pale);color:var(--ink);cursor:pointer}
+.tools button:hover{border-color:var(--acc)}
+footer{max-width:1080px;margin:auto;padding:24px 20px 50px;color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13.5px}.q{padding:14px}}
+@media print{nav,.tools{display:none}details{background:none}details:not([open])>*:not(summary){display:block}}
+</style>
+<script>addEventListener('DOMContentLoaded',()=>{
+const o=document.getElementById('openall'),c=document.getElementById('closeall');
+if(o){o.onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true);c.onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=false)}})</script>
+</head>
+<body>
+<header><div class="hero">
+<div>
+<p class="crumb"><a href="../../index.html">공부 정리</a> · 2026-2 · 일반물리학</p>
+<h1>일반물리학 15~20장 연습문제</h1>
+<p>강의 예제를 숫자와 조건만 바꾼 30문제입니다. 먼저 풀어 보고 <b>정답과 풀이</b>를 열어 확인하세요.</p><p>계산 상수: k = 9×10⁹, ε₀ = 9×10⁻¹², e = 1.6×10⁻¹⁹ C, m_p = 1.6×10⁻²⁷ kg, μ₀ = 4π×10⁻⁷. 개념 복습은 <a href="physics-ch15-20.html">15~20장 정리</a>에서.</p>
+</div>
+<svg viewBox="0 0 420 240" role="img" aria-label="전지, 저항, 커패시터가 연결된 회로">
+<g fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round">
+<path d="M70 60 H160 l8 -14 16 28 16 -28 16 28 16 -28 16 28 8 -14 H350 V105"/>
+<path d="M350 135 V180 H70 V135"/><path d="M70 105 V60"/></g>
+<g stroke="#ffd84d" stroke-width="4"><line x1="325" y1="105" x2="375" y2="105"/><line x1="325" y1="135" x2="375" y2="135"/>
+<line x1="45" y1="105" x2="95" y2="105"/><line x1="58" y1="135" x2="82" y2="135" stroke-width="6"/></g>
+<text x="20" y="112" fill="#ffd84d" font-size="16" font-family="Noto Sans KR,sans-serif">ε</text>
+<text x="205" y="105" fill="#fff" font-size="16" text-anchor="middle" font-family="Noto Sans KR,sans-serif">R</text>
+<text x="390" y="126" fill="#fff" font-size="16" font-family="Noto Sans KR,sans-serif">C</text>
+<text x="210" y="222" text-anchor="middle" fill="#fff" font-size="16" font-family="Noto Sans KR,sans-serif">τ = RC · q = Q(1 − e^(−t/τ))</text>
+</svg>
+</div></header>
+<nav><div class="scroll"><a href="#c15">15장 전기력과 전기장</a><a href="#c16">16장 전기에너지와 전기용량</a><a href="#c17">17장 전류와 전기 저항</a><a href="#c18">18장 직류 회로</a><a href="#c19">19장 자기</a><a href="#c20">20장 유도 전압과 인덕턴스</a></div></nav>
+<main>
+<div class="tools"><button type="button" id="openall">풀이 모두 펼치기</button><button type="button" id="closeall">모두 접기</button></div>
+
+<section id="c15"><h2>15장 전기력과 전기장<small>전하, 쿨롱의 법칙, 전기장과 전기장선, 도체, 가우스 법칙</small></h2>
+<div class="q" id="q1"><p class="qh"><span class="num">1</span><strong>(예제 15.1 유형)</strong> +3.0 μC와 −6.0 μC의 점전하가
+0.30 m 떨어져 있다. 두 전하 사이에 작용하는 전기력의 크기를 구하고,
+인력인지 척력인지 답하라.</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<p>F = k_e|q₁||q₂|/r² = (9 × 10⁹)(3.0 × 10⁻⁶)(6.0 × 10⁻⁶)/(0.30)² = 1.8
+N. 부호가 반대이므로 인력이다.</p></div></details>
+</div><div class="q" id="q2"><p class="qh"><span class="num">2</span><strong>(예제 15.2 유형)</strong> 양전하 q₂ = 4.0 μC가 원점에,
+양전하 q₁ = 16 μC가 x = 4.0 m에 있다. 음전하 q₃를 x축 위 어디에 두어야
+q₃가 받는 알짜 힘이 0이 되는가?</p>
+<figure>
+<a href="img/physics-practice/fig01.webp" title="크게 보기"><img src="img/physics-practice/fig01.webp" alt="문제 2 · x축 위의 두 양전하와 음전하 q₃" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<p>같은 부호 두 전하 사이, 작은 전하 쪽에 평형점이 있다. k q₂q₃/x² = k
+q₁q₃/(4.0 − x)² 에서 2/x = 4/(4.0 − x), 따라서 6x = 8, x ≈ 1.33 m. q₃의
+크기와 부호는 답에 영향을 주지 않는다.</p>
+<figure>
+<p><a href="img/physics-practice/fig02.webp" title="크게 보기"><img src="img/physics-practice/fig02.webp" alt="풀이 2 · q₃에서 두 인력의 크기가 같아 상쇄된다" loading="lazy"></a></p>
+</figure></div></details>
+</div><div class="q" id="q3"><p class="qh"><span class="num">3</span><strong>(연습문제 8 유형)</strong> 크기 4.0 × 10⁵ N/C의 전기장이
+동쪽을 향한다. 이 점에 놓인 −2.5 μC 전하가 받는 힘의 크기와 방향은?</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<p>F = |q|E = (2.5 × 10⁻⁶)(4.0 × 10⁵) = 1.0 N. 음전하이므로 전기장과
+반대인 서쪽이다.</p></div></details>
+</div><div class="q" id="q4"><p class="qh"><span class="num">4</span><strong>(예제 15.6 유형)</strong> 도체 구 껍질(안쪽 반지름 a,
+바깥쪽 반지름 b)에 전체 전하 +3Q가 있고, 중심에 점전하 −Q가 있다. (a) r
+&gt; b에서 전기장 (b) a &lt; r &lt; b에서 전기장 (c) 안쪽 면과 바깥쪽
+면의 전하를 구하라.</p>
+<figure>
+<a href="img/physics-practice/fig03.webp" title="크게 보기"><img src="img/physics-practice/fig03.webp" alt="문제 4 · 중심에 −Q가 있는 도체 구 껍질" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>가우스면 안의 알짜 전하는 −Q + 3Q = +2Q이므로 E = k_e(2Q)/r²,
+바깥쪽을 향한다. (b) 도체 내부이므로 E = 0. (c) 도체 내부 E = 0이 되려면
+안쪽 면에 +Q가 유도된다. 나머지 3Q − Q = +2Q는 바깥쪽 면에 있다.</li>
+</ol>
+<figure>
+<p><a href="img/physics-practice/fig04.webp" title="크게 보기"><img src="img/physics-practice/fig04.webp" alt="풀이 4 · 안쪽 면 +Q, 바깥쪽 면 +2Q, 도체 속 E = 0" loading="lazy"></a></p>
+</figure></div></details>
+</div><div class="q" id="q5"><p class="qh"><span class="num">5</span><strong>(예제 15.7 유형)</strong> 전하 밀도 σ = 1.8 × 10⁻⁶ C/m²로
+대전된 무한 부도체 평면판 옆의 전기장 크기는? 같은 크기의 반대 부호로
+대전된 판을 평행하게 놓으면 두 판 사이 전기장은?</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<p>한 장: E = σ/(2ε₀) = 1.8 × 10⁻⁶/(2 × 9 × 10⁻¹²) = 1.0 × 10⁵ N/C.
+평행판 사이: E = σ/ε₀ = 2.0 × 10⁵ N/C.</p></div></details>
+</div></section><section id="c16"><h2>16장 전기에너지와 전기용량<small>퍼텐셜 에너지, 전위, 등전위면, 커패시터 연결과 에너지</small></h2>
+<div class="q" id="q6"><p class="qh"><span class="num">6</span><strong>(예제 16.1 유형)</strong> +x 방향으로 3.00 × 10³ N/C인
+균일한 전기장 안에서 (a) 양성자가 x = 0에서 x = 5.00 cm로 움직일 때 (b)
+전자가 같은 경로로 움직일 때, 각각 전기 퍼텐셜 에너지 변화를 구하라.</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<p>ΔPE = −qEΔx, Δx = 0.0500 m. (a) ΔPE = −(1.6 × 10⁻¹⁹)(3.00 ×
+10³)(0.0500) = −2.4 × 10⁻¹⁷ J (감소). (b) 전하 부호가 반대이므로 ΔPE =
++2.4 × 10⁻¹⁷ J (증가).</p></div></details>
+</div><div class="q" id="q7"><p class="qh"><span class="num">7</span><strong>(예제 16.2 유형)</strong> 4.00 cm 떨어진 두 판 사이로
+양성자가 2.00 × 10⁶ m/s로 들어와 4.00 × 10⁶ m/s로 나간다. (a) 두 판 사이
+전위차 (b) 균일한 전기장의 크기를 구하라. (e = 1.6 × 10⁻¹⁹ C, m_p = 1.6
+× 10⁻²⁷ kg)</p>
+<figure>
+<a href="img/physics-practice/fig05.webp" title="크게 보기"><img src="img/physics-practice/fig05.webp" alt="문제 7 · 두 판 사이를 지나며 가속되는 양성자" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>ΔKE = ½(1.6 × 10⁻²⁷)[(4.00 × 10⁶)² − (2.00 × 10⁶)²] = 9.6 × 10⁻¹⁵ J.
+ΔPE = −ΔKE이므로 ΔV = ΔPE/q = −9.6 × 10⁻¹⁵/1.6 × 10⁻¹⁹ = −6.0 × 10⁴ V.
+양성자는 높은 전위에서 낮은 전위로 간다. (b) E = |ΔV|/d = 6.0 ×
+10⁴/0.0400 = 1.5 × 10⁶ V/m.</li>
+</ol></div></details>
+</div><div class="q" id="q8"><p class="qh"><span class="num">8</span><strong>(예제 16.3 유형)</strong> q₁ = 6.0 μC가 원점에, q₂ = −4.0
+μC가 (4.0, 0) m에 있다. (a) 점 P (0, 3.0) m의 전위 (b) 2.0 μC 전하를
+무한히 먼 곳에서 P까지 가져오는 데 필요한 일을 구하라.</p>
+<figure>
+<a href="img/physics-practice/fig06.webp" title="크게 보기"><img src="img/physics-practice/fig06.webp" alt="문제 8 · 두 점전하와 점 P의 위치" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>r₁ = 3.0 m, r₂ = √(4.0² + 3.0²) = 5.0 m. V_P = k_e(q₁/r₁ + q₂/r₂) =
+(9 × 10⁹)(6.0 × 10⁻⁶/3.0 − 4.0 × 10⁻⁶/5.0) = 1.08 × 10⁴ V. (b) W = qV_P
+= (2.0 × 10⁻⁶)(1.08 × 10⁴) ≈ 2.2 × 10⁻² J.</li>
+</ol></div></details>
+</div><div class="q" id="q9"><p class="qh"><span class="num">9</span><strong>(예제 16.4 유형)</strong> 넓이 3.0 × 10⁻⁴ m², 간격 1.5 ×
+10⁻³ m인 평행판 커패시터를 6.0 V 배터리에 연결했다. (a) 전기용량 (b)
+판의 전하 (c) 판 사이 전기장 (d) 저장된 에너지를 구하라. (ε₀ = 9 ×
+10⁻¹²)</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>C = ε₀A/d = (9 × 10⁻¹²)(3.0 × 10⁻⁴)/(1.5 × 10⁻³) = 1.8 × 10⁻¹² F.
+(b) Q = CΔV = 1.08 × 10⁻¹¹ C. (c) E = ΔV/d = 6.0/1.5 × 10⁻³ = 4.0 × 10³
+V/m. (d) U = ½C(ΔV)² = ½(1.8 × 10⁻¹²)(36) ≈ 3.2 × 10⁻¹¹ J.</li>
+</ol></div></details>
+</div><div class="q" id="q10"><p class="qh"><span class="num">10</span><strong>(예제 16.5·16.6 유형)</strong> 2.0 μF, 3.0 μF, 6.0 μF
+커패시터가 있다. (a) 세 개를 직렬로 12 V에 연결했을 때 등가 전기용량, 각
+전하, 각 전압 (b) 병렬로 12 V에 연결했을 때 등가 전기용량과 전체 전하를
+구하라.</p>
+<figure>
+<a href="img/physics-practice/fig07.webp" title="크게 보기"><img src="img/physics-practice/fig07.webp" alt="문제 10 · 커패시터 세 개의 직렬(a)과 병렬(b) 연결" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>1/C_eq = 1/2.0 + 1/3.0 + 1/6.0 = 1, C_eq = 1.0 μF. 직렬은 전하가
+같으므로 Q = 12 μC씩. 전압은 Q/C로 2.0 μF에 6.0 V, 3.0 μF에 4.0 V, 6.0
+μF에 2.0 V (합 12 V). (b) C_eq = 2.0 + 3.0 + 6.0 = 11 μF, Q = 132
+μC.</li>
+</ol>
+<figure>
+<p><a href="img/physics-practice/fig08.webp" title="크게 보기"><img src="img/physics-practice/fig08.webp" alt="풀이 10 · 직렬은 Q가 같고, 병렬은 ΔV가 같다" loading="lazy"></a></p>
+</figure></div></details>
+</div><div class="q" id="q11"><p class="qh"><span class="num">11</span><strong>(예제 16.8 유형)</strong> 제세동기의 5.0 × 10⁻⁵ F
+커패시터에 1.0 × 10⁴ J을 저장하려면 전압이 얼마여야 하는가? 그중 400 J이
+2.0 ms 동안 방전될 때 평균 전력은?</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<p>U = ½C(ΔV)²에서 ΔV = √(2U/C) = √(2 × 1.0 × 10⁴/5.0 × 10⁻⁵) = √(4.0 ×
+10⁸) = 2.0 × 10⁴ V. P = 400 J/2.0 × 10⁻³ s = 2.0 × 10⁵ W.</p></div></details>
+</div></section><section id="c17"><h2>17장 전류와 전기 저항<small>전류, 유동 속력, 옴의 법칙, 비저항, 전력, 초전도</small></h2>
+<div class="q" id="q12"><p class="qh"><span class="num">12</span><strong>(예제 17.1 유형)</strong> 전구 필라멘트를 3.00 s 동안
+2.40 C이 지나간다. (a) 평균 전류 (b) 5.00 s 동안 지나가는 전자 수 (c)
+9.00 V 배터리로 켤 때 3.00 s 동안 소비되는 에너지와 평균 전력을
+구하라.</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>I = ΔQ/Δt = 2.40/3.00 = 0.800 A. (b) Q = (0.800)(5.00) = 4.00 C, N =
+Q/e = 4.00/1.6 × 10⁻¹⁹ = 2.5 × 10¹⁹개. (c) E = QΔV = (2.40)(9.00) = 21.6
+J, P = 21.6/3.00 = 7.20 W.</li>
+</ol></div></details>
+</div><div class="q" id="q13"><p class="qh"><span class="num">13</span><strong>(예제 17.2 유형)</strong> 비저항 1.5 × 10⁻⁶ Ω·m, 단면적
+5.0 × 10⁻⁷ m²인 니크롬선이 있다. (a) 단위 길이당 저항 (b) 2.0 m 도선
+양단에 12 V를 걸 때 전류 (c) 부피를 그대로 두고 길이를 3배로 늘이면
+저항은 몇 배가 되는가?</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>R/l = ρ/A = 1.5 × 10⁻⁶/5.0 × 10⁻⁷ = 3.0 Ω/m. (b) R = 6.0 Ω, I =
+12/6.0 = 2.0 A. (c) 길이 3배, 단면적 1/3배이므로 R = ρl/A는 3 × 3 =
+9배.</li>
+</ol></div></details>
+</div><div class="q" id="q14"><p class="qh"><span class="num">14</span><strong>(예제 17.3 유형)</strong> 220 V 회로의 최대 전류가 20.0
+A이다. (a) 100 W 전구를 몇 개까지 켤 수 있는가? (b) 그 전구를 모두
+5.00시간 켜면 kWh당 100원일 때 요금은?</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>P_max = IΔV = (20.0)(220) = 4400 W, 4400/100 = 44개. (b) 4.40 kW ×
+5.00 h = 22.0 kWh, 22.0 × 100원 = 2,200원.</li>
+</ol></div></details>
+</div><div class="q" id="q15"><p class="qh"><span class="num">15</span><strong>(개념)</strong> 같은 220 V에 연결된 100 W 전구와 60 W
+전구 중 저항이 더 큰 것은? 두 전구를 직렬로 연결하면 어느 쪽이 더
+밝은가?</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<p>R = (ΔV)²/P이므로 60 W 전구의 저항이 더 크다. 직렬에서는 전류가
+같아서 P = I²R이 큰 쪽, 즉 60 W 전구가 더 밝다.</p></div></details>
+</div></section><section id="c18"><h2>18장 직류 회로<small>기전력과 내부 저항, 직렬·병렬, 키르히호프 법칙, RC 회로</small></h2>
+<div class="q" id="q16"><p class="qh"><span class="num">16</span><strong>(예제 18.1 유형)</strong> 기전력 12.0 V, 내부 저항 0.50
+Ω인 전지에 2.0 Ω, 4.0 Ω, 5.5 Ω 저항이 직렬로 연결되어 있다. (a) 회로의
+전류 (b) 전지의 단자 전압 (c) 전지 전력 중 부하 저항에 전달되는 비율을
+구하라.</p>
+<figure>
+<a href="img/physics-practice/fig09.webp" title="크게 보기"><img src="img/physics-practice/fig09.webp" alt="문제 16 · 내부 저항이 있는 전지와 직렬 저항 세 개" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>R = 2.0 + 4.0 + 5.5 = 11.5 Ω, I = ε/(R + r) = 12.0/12.0 = 1.0 A. (b)
+ΔV = ε − Ir = 12.0 − 0.50 = 11.5 V. (c) f = R/(R + r) = 11.5/12.0 ≈
+0.958, 약 95.8%.</li>
+</ol></div></details>
+</div><div class="q" id="q17"><p class="qh"><span class="num">17</span><strong>(예제 18.2 유형)</strong> 3.0 Ω, 6.0 Ω, 12 Ω 저항이
+병렬로 연결되고 양단에 24 V가 걸려 있다. (a) 각 저항의 전류 (b) 각
+저항의 전력과 전체 전력 (c) 등가 저항을 구하라.</p>
+<figure>
+<a href="img/physics-practice/fig10.webp" title="크게 보기"><img src="img/physics-practice/fig10.webp" alt="문제 17 · 병렬로 연결된 저항 세 개" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>병렬은 전압이 같으므로 I = 24/R: 8.0 A, 4.0 A, 2.0 A. (b) P = IΔV:
+192 W, 96 W, 48 W, 전체 336 W. (c) 1/R_eq = 1/3 + 1/6 + 1/12 = 7/12,
+R_eq = 12/7 ≈ 1.71 Ω. 확인: (24)²/1.71 ≈ 336 W.</li>
+</ol></div></details>
+</div><div class="q" id="q18"><p class="qh"><span class="num">18</span><strong>(예제 18.4 유형)</strong> 두 점 a(위)와 b(아래) 사이에 세
+가지가 병렬로 있다. 왼쪽 가지는 12 V 전지(+극이 a 쪽)와 2.0 Ω, 가운데
+가지는 4.0 Ω, 오른쪽 가지는 6.0 V 전지(+극이 a 쪽)와 2.0 Ω이다. 각
+가지의 전류를 구하라.</p>
+<figure>
+<a href="img/physics-practice/fig11.webp" title="크게 보기"><img src="img/physics-practice/fig11.webp" alt="문제 18 · 두 점 a, b 사이의 세 가지" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<p>V = V_a − V_b로 두면 왼쪽 가지에서 a로 올라가는 전류 I₁ = (12 −
+V)/2.0, 오른쪽 I₃ = (6.0 − V)/2.0, 가운데로 내려가는 전류 I₂ = V/4.0.
+분기점 법칙 I₁ + I₃ = I₂: (18 − 2V)/2 = V/4 → V = 7.2 V. I₁ = 2.4
+A(위로), I₂ = 1.8 A(아래로), I₃ = −0.60 A. 음수이므로 실제로는 6.0 V
+전지 쪽으로 0.60 A가 내려간다(이 전지는 충전된다). 확인: 2.4 − 0.60 =
+1.8 A.</p>
+<figure>
+<p><a href="img/physics-practice/fig12.webp" title="크게 보기"><img src="img/physics-practice/fig12.webp" alt="풀이 18 · 실제 전류: a로 들어온 2.4 A가 1.8 A와 0.60 A로 나뉜다" loading="lazy"></a></p>
+</figure>
+<p><strong>고리 법칙으로 단계별 풀이</strong></p>
+<p>1단계, 전류 방향 가정: I₁(왼쪽, 위로), I₂(가운데, 아래로), I₃(오른쪽,
+위로). 틀려도 괜찮다. 틀리면 답이 음수로 나온다.</p>
+<p>2단계, 분기점 a: I₁ + I₃ = I₂</p>
+<p>3단계, 왼쪽 고리(b → 왼쪽 가지 위로 → a → 가운데 아래로 → b): 12 V
+전지를 −에서 +로 지나 +12, 2.0 Ω를 전류 방향으로 지나 −2I₁, 4.0 Ω를 전류
+방향으로 지나 −4I₂. → 12 − 2I₁ − 4I₂ = 0</p>
+<p>4단계, 오른쪽 고리(b → 오른쪽 가지 위로 → a → 가운데 아래로 → b): 6 −
+2I₃ − 4I₂ = 0</p>
+<p>5단계, 풀기: 3단계에서 I₁ = 6 − 2I₂, 4단계에서 I₃ = 3 − 2I₂. 2단계에
+넣으면 (6 − 2I₂) + (3 − 2I₂) = I₂ → 9 = 5I₂ → I₂ = 1.8 A, I₁ = 2.4 A, I₃
+= −0.60 A.</p>
+<p>6단계, 해석: I₃가 음수이므로 오른쪽 가지에서는 실제로 0.60 A가 아래로
+흐른다. a의 전위(7.2 V)가 6.0 V 전지보다 높아서 이 전지를 거꾸로
+충전하는 것이다.</p></div></details>
+</div><div class="q" id="q19"><p class="qh"><span class="num">19</span><strong>(예제 18.6 유형)</strong> 충전되지 않은 4.0 μF 커패시터와
+5.0 × 10⁵ Ω 저항이 9.0 V 전지에 직렬로 연결된다. (a) 시간 상수 (b) 최대
+전하 (c) 2.0 s 후 전하 (d) 4.0 s 후 저항 양단 전압과 전류를 구하라.</p>
+<figure>
+<a href="img/physics-practice/fig13.webp" title="크게 보기"><img src="img/physics-practice/fig13.webp" alt="문제 19 · RC 충전 회로" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>τ = RC = (5.0 × 10⁵)(4.0 × 10⁻⁶) = 2.0 s. (b) Q = Cε = 36 μC. (c) t
+= τ이므로 q = Q(1 − e⁻¹) = 36 × 0.632 ≈ 22.8 μC. (d) ΔV_R = εe^(−t/τ) =
+9.0e⁻² ≈ 9.0 × 0.135 ≈ 1.22 V, I = 1.22/5.0 × 10⁵ ≈ 2.4 μA.</li>
+</ol>
+<figure>
+<p><a href="img/physics-practice/fig14.webp" title="크게 보기"><img src="img/physics-practice/fig14.webp" alt="풀이 19 · τ가 지나면 전하는 63.2%, 2τ가 지나면 저항 전압은 13.5%" loading="lazy"></a></p>
+</figure></div></details>
+</div></section><section id="c19"><h2>19장 자기<small>자기력, 원운동, 도선의 힘과 토크, 앙페르 법칙, 솔레노이드</small></h2>
+<div class="q" id="q20"><p class="qh"><span class="num">20</span><strong>(예제 19.1 유형)</strong> 양성자가 +x 방향 5.0 × 10⁶
+m/s로 +z 방향 0.40 T 자기장에 들어간다. (a) 자기력의 크기와 방향 (b)
+가속도 (c) 원운동 반지름을 구하라.</p>
+<figure>
+<a href="img/physics-practice/fig15.webp" title="크게 보기"><img src="img/physics-practice/fig15.webp" alt="문제 20 · 자기장 영역으로 들어가는 양성자" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>F = qvB = (1.6 × 10⁻¹⁹)(5.0 × 10⁶)(0.40) = 3.2 × 10⁻¹³ N. x̂ × ẑ =
+−ŷ이므로 −y 방향. (b) a = F/m = 3.2 × 10⁻¹³/1.6 × 10⁻²⁷ = 2.0 × 10¹⁴
+m/s². (c) r = mv/(qB) = (1.6 × 10⁻²⁷)(5.0 × 10⁶)/[(1.6 × 10⁻¹⁹)(0.40)] =
+0.125 m.</li>
+</ol>
+<figure>
+<p><a href="img/physics-practice/fig16.webp" title="크게 보기"><img src="img/physics-practice/fig16.webp" alt="풀이 20 · 힘은 −y 방향, 양성자는 시계 방향으로 돈다" loading="lazy"></a></p>
+</figure></div></details>
+</div><div class="q" id="q21"><p class="qh"><span class="num">21</span><strong>(예제 19.4 유형)</strong> 지구 자기장이 수평으로 북쪽을
+향하고 크기는 0.50 × 10⁻⁴ T이다. (a) 10.0 A가 서에서 동으로 흐르는 20.0
+m 도선에 작용하는 힘의 크기와 방향 (b) 전류가 남에서 북으로 흐를 때의
+힘을 구하라.</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>F = BIl = (0.50 × 10⁻⁴)(10.0)(20.0) = 1.0 × 10⁻² N. 동 × 북 =
+위쪽이므로 위 방향. (b) 전류가 자기장과 평행(θ = 0)하므로 F = 0.</li>
+</ol>
+<figure>
+<p><a href="img/physics-practice/fig17.webp" title="크게 보기"><img src="img/physics-practice/fig17.webp" alt="풀이 21 · 동쪽 전류는 위로 힘을 받고, 북쪽 전류는 힘이 0" loading="lazy"></a></p>
+</figure></div></details>
+</div><div class="q" id="q22"><p class="qh"><span class="num">22</span><strong>(예제 19.5 유형)</strong> 한 변 0.50 m인 정사각형 코일을
+10번 감았고 3.0 A가 흐른다. B = 0.20 T이고 코일면의 법선이 B와 60°를
+이룬다. (a) 자기 모멘트 (b) 토크 (c) 토크가 최대가 되는 각과 그 크기를
+구하라.</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>μ = NIA = (10)(3.0)(0.25) = 7.5 A·m². (b) τ = μB sinθ =
+(7.5)(0.20)(sin60°) ≈ 1.3 N·m. (c) θ = 90°(코일면이 B와 평행)일 때 τ_max
+= 1.5 N·m.</li>
+</ol></div></details>
+</div><div class="q" id="q23"><p class="qh"><span class="num">23</span><strong>(예제 19.6 유형)</strong> 동축 케이블의 안쪽 도선에 4.0
+A, 바깥 원통에 반대 방향으로 1.5 A가 흐른다. (a) 두 도체 사이 r = 1.0 cm
+(b) 케이블 밖 r = 3.0 cm에서 자기장을 구하라.</p>
+<figure>
+<a href="img/physics-practice/fig18.webp" title="크게 보기"><img src="img/physics-practice/fig18.webp" alt="문제 23 · 동축 케이블의 단면" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<p>B = μ₀I_in/(2πr) = (2 × 10⁻⁷)I_in/r. (a) 앙페르 고리가 안쪽 전류만
+감싼다: B = (2 × 10⁻⁷)(4.0)/0.010 = 8.0 × 10⁻⁵ T. (b) 알짜 전류 4.0 −
+1.5 = 2.5 A: B = (2 × 10⁻⁷)(2.5)/0.030 ≈ 1.7 × 10⁻⁵ T.</p>
+<figure>
+<p><a href="img/physics-practice/fig19.webp" title="크게 보기"><img src="img/physics-practice/fig19.webp" alt="풀이 23 · 앙페르 고리가 감싼 전류만 B를 정한다" loading="lazy"></a></p>
+</figure></div></details>
+</div><div class="q" id="q24"><p class="qh"><span class="num">24</span><strong>(예제 19.7 유형)</strong> 단위 길이당 무게가 2.0 × 10⁻⁴
+N/m인 도선이 다른 도선 바로 위 0.20 m에 떠 있다. 두 도선에 같은 크기의
+전류가 흐를 때 (a) 전류의 방향 관계 (b) 전류의 크기를 구하라.</p>
+<figure>
+<a href="img/physics-practice/fig20.webp" title="크게 보기"><img src="img/physics-practice/fig20.webp" alt="문제 24 · 위 도선이 공중에 떠 있는 평행한 두 도선" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>위 도선을 밀어 올려야 하므로 척력, 즉 전류는 서로 반대 방향. (b)
+μ₀I²/(2πd) = 2.0 × 10⁻⁴ → I² = (2.0 × 10⁻⁴)(0.20)/(2 × 10⁻⁷) = 200, I ≈
+14 A.</li>
+</ol>
+<figure>
+<p><a href="img/physics-practice/fig21.webp" title="크게 보기"><img src="img/physics-practice/fig21.webp" alt="풀이 24 · 반대 방향 전류의 척력이 무게와 평형을 이룬다" loading="lazy"></a></p>
+</figure></div></details>
+</div><div class="q" id="q25"><p class="qh"><span class="num">25</span><strong>(예제 19.8 유형)</strong> 길이 20.0 cm, 400회 감은
+솔레노이드에 2.00 A가 흐른다. (a) 내부 자기장 (b) 내부에서 반지름 0.050
+m 원운동을 하는 양성자의 운동량 (c) 솔레노이드 반지름이 4.00 cm일 때
+필요한 도선 길이를 구하라.</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>n = 400/0.200 = 2000 /m, B = μ₀nI = (4π × 10⁻⁷)(2000)(2.00) ≈ 5.0 ×
+10⁻³ T. (b) qvB = mv²/r → p = qBr = (1.6 × 10⁻¹⁹)(5.03 × 10⁻³)(0.050) ≈
+4.0 × 10⁻²³ kg·m/s. (c) 400 × 2π(0.0400) ≈ 101 m.</li>
+</ol></div></details>
+</div></section><section id="c20"><h2>20장 유도 전압과 인덕턴스<small>자기선속, 패러데이·렌츠 법칙, 운동 기전력, RL 회로</small></h2>
+<div class="q" id="q26"><p class="qh"><span class="num">26</span><strong>(예제 20.2 유형, 출제 가능성 표시)</strong> 한 변 4.00
+cm인 정사각형 코일을 50번 감았고 전체 저항은 2.00 Ω이다. 코일면에 수직인
+자기장이 0.400 s 동안 0.200 T에서 0.800 T로 증가한다. (a) 유도 기전력
+(b) 유도 전류 (c) 자기장이 같은 비율로 감소한다면 전류 방향은 어떻게
+되는가?</p>
+<figure>
+<a href="img/physics-practice/fig22.webp" title="크게 보기"><img src="img/physics-practice/fig22.webp" alt="문제 26 · 커지는 자기장 안의 정사각형 코일" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>A = (0.0400)² = 1.60 × 10⁻³ m², ΔΦ_B = (0.600)(1.60 × 10⁻³) = 9.60 ×
+10⁻⁴ Wb. |ε| = NΔΦ_B/Δt = (50)(9.60 × 10⁻⁴)/0.400 = 0.120 V. (b) I =
+0.120/2.00 = 0.0600 A = 60.0 mA. (c) 증가할 때는 기존 자기장과 반대 방향
+자기장을 만드는 전류가, 감소할 때는 같은 방향 자기장을 만드는 전류가
+흐른다. 즉 방향이 반대가 된다(렌츠 법칙).</li>
+</ol>
+<figure>
+<p><a href="img/physics-practice/fig23.webp" title="크게 보기"><img src="img/physics-practice/fig23.webp" alt="풀이 26 · 유도 전류는 선속의 변화를 되돌리는 방향으로 흐른다" loading="lazy"></a></p>
+</figure></div></details>
+</div><div class="q" id="q27"><p class="qh"><span class="num">27</span><strong>(예제 20.4 유형)</strong> 길이 0.400 m인 막대가 0.500 T
+자기장 속 레일 위를 3.00 m/s로 미끄러진다. 회로 저항은 0.600 Ω이다. (a)
+운동 기전력 (b) 전류와 저항의 전력 (c) 막대에 작용하는 자기력 (d) 등속을
+유지하는 데 필요한 힘을 구하라.</p>
+<figure>
+<a href="img/physics-practice/fig24.webp" title="크게 보기"><img src="img/physics-practice/fig24.webp" alt="문제 27 · 자기장 속 레일 위를 미끄러지는 막대" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>ε = Blv = (0.500)(0.400)(3.00) = 0.600 V. (b) I = 0.600/0.600 = 1.00
+A, P = I²R = 0.600 W. (c) F = BIl = (0.500)(1.00)(0.400) = 0.200 N,
+운동을 방해하는 방향. (d) 크기가 같은 0.200 N. 확인: P = Fv =
+(0.200)(3.00) = 0.600 W로 (b)와 같다.</li>
+</ol>
+<figure>
+<p><a href="img/physics-practice/fig25.webp" title="크게 보기"><img src="img/physics-practice/fig25.webp" alt="풀이 27 · 전류는 반시계 방향, 자기력은 운동을 방해한다" loading="lazy"></a></p>
+</figure></div></details>
+</div><div class="q" id="q28"><p class="qh"><span class="num">28</span><strong>(예제 20.5 유형)</strong> 길이 20.0 cm, 단면적 5.00 ×
+10⁻⁴ m², 400회 감은 솔레노이드가 있다. (a) 인덕턴스 (b) 전류가 20.0
+A/s로 증가할 때 자체 유도 기전력을 구하라.</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>L = μ₀N²A/l = (4π × 10⁻⁷)(400)²(5.00 × 10⁻⁴)/0.200 ≈ 5.03 × 10⁻⁴ H.
+(b) |ε_L| = L(ΔI/Δt) = (5.03 × 10⁻⁴)(20.0) ≈ 1.01 × 10⁻² V.</li>
+</ol></div></details>
+</div><div class="q" id="q29"><p class="qh"><span class="num">29</span><strong>(예제 20.6 유형)</strong> 6.00 V 전지, 30.0 mH 인덕터,
+0.200 Ω 저항이 직렬로 연결되고 t = 0에 스위치를 닫는다. (a) 시간 상수
+(b) t = τ일 때 전류 (c) t = 0과 t = τ일 때 저항 전압 (d) t = τ일 때
+전류의 변화율을 구하라.</p>
+<figure>
+<a href="img/physics-practice/fig26.webp" title="크게 보기"><img src="img/physics-practice/fig26.webp" alt="문제 29 · RL 회로" loading="lazy"></a>
+</figure>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>τ = L/R = 0.0300/0.200 = 0.150 s. (b) I_max = ε/R = 30.0 A, I(τ) =
+30.0 × 0.632 ≈ 19.0 A. (c) t = 0에서는 전류가 0이므로 0 V, t = τ에서는
+(19.0)(0.200) ≈ 3.79 V. (d) dI/dt = (ε/L)e^(−t/τ) = (6.00/0.0300)(0.368)
+≈ 73.6 A/s.</li>
+</ol>
+<figure>
+<p><a href="img/physics-practice/fig27.webp" title="크게 보기"><img src="img/physics-practice/fig27.webp" alt="풀이 29 · 전류는 τ = 0.150 s에 최대값의 63.2%인 19.0 A" loading="lazy"></a></p>
+</figure></div></details>
+</div><div class="q" id="q30"><p class="qh"><span class="num">30</span><strong>(예제 20.7 유형)</strong> 12.0 V 전지, 30.0 Ω 저항, 4.00
+H 인덕터가 직렬로 연결되어 있다. (a) 최대 전류 (b) 그때 인덕터에 저장된
+에너지 (c) 전류 변화율이 1.50 A/s일 때 저장된 에너지를 구하라.</p>
+<details><summary>정답과 풀이</summary><div class="ans">
+<ol type="a">
+<li>I_max = ε/R = 12.0/30.0 = 0.400 A. (b) PE_L = ½LI² = ½(4.00)(0.400)²
+= 0.320 J. (c) 고리 법칙 ε − IR − L(dI/dt) = 0: 12.0 − 30.0I −
+(4.00)(1.50) = 0 → I = 0.200 A. PE_L = ½(4.00)(0.200)² = 0.0800 J.</li>
+</ol></div></details>
+</div></section>
+</main>
+<footer>2026-12-09 Claude 문서로 만든 정리를 옮긴 페이지입니다. · <a href="../../index.html">목록으로</a></footer>
+</body>
+</html>

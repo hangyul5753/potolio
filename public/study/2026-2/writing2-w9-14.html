@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>의사소통과 글쓰기2 9~14주차 정리</title>
+<meta name="claude:search" content="대학 교양 글쓰기 수업 후반부(설득과 토론) 9~14주차 내용을 주차별로 정리한 공부 노트. 질문 만들기, 논제 유형과 조건, 토론 형식, 자료 검증, 논증 구조, PREP 입론, 논설문 서론·본론·결론 작성법과 출처 표기법을 담고 있다. 흰 바탕의 노트 형식에 빨간펜 강조, 접히는 자가 점검 문제가 있다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#16181d);--card:light-dark(#fff,#1f2229);--ink:light-dark(#1b1d22,#eceae4);--mut:light-dark(#5d6270,#a4a8b3);--line:light-dark(#e3e0d8,#333744);--red:light-dark(#d2352b,#ff7a6e);--blue:light-dark(#1f4fbf,#8fb0ff);--hl:light-dark(#fff1a8,#4a4418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px}
+.w{max-width:1100px;margin:0 auto;padding:0 18px}
+header{padding:44px 0 28px;border-bottom:2px solid var(--ink)}
+h1{font:700 clamp(30px,5vw,48px)/1.1 "Gowun Batang",serif;margin:0 0 10px}
+.sub{color:var(--mut);margin:0}
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:28px 0 8px}
+.flow a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 10px;min-height:118px}
+.flow a:hover,.flow a:focus-visible{border-color:var(--red);outline:none}
+.flow b{display:block;color:var(--red);font-size:14px}
+.flow span{display:block;font-weight:800;line-height:1.3;margin:4px 0}
+.flow small{color:var(--mut);font-size:13px;line-height:1.4;display:block}
+@media(max-width:760px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px 0}
+nav a{flex:none;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
+nav a:hover,nav a:focus-visible{background:var(--hl);outline:none}
+@media(max-width:900px){nav{position:static}}
+section{padding:40px 0 10px;border-bottom:1px solid var(--line)}
+h2{font:700 clamp(24px,3.4vw,32px)/1.2 "Gowun Batang",serif;margin:0 0 6px}
+h2 em{font-style:normal;color:var(--red)}
+.goal{color:var(--mut);margin:0 0 20px}
+h3{font-size:18px;margin:26px 0 10px}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.c h4{margin:0 0 6px;font-size:16px}
+.c p{margin:0}
+ul,ol{padding-left:1.3em;margin:6px 0}
+li{margin:3px 0}
+mark{background:var(--hl);color:inherit;padding:0 2px}
+.key{border-left:4px solid var(--red);background:var(--card);padding:12px 16px;margin:16px 0;border-radius:0 8px 8px 0}
+.key b{color:var(--red)}
+.ex{font-size:15px;color:var(--mut);border:1px dashed var(--line);padding:10px 14px;border-radius:8px;margin:8px 0}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.steps span{background:var(--card);border:1.5px solid var(--blue);color:var(--blue);border-radius:6px;padding:4px 10px;font-weight:600;font-size:15px}
+.steps i{color:var(--mut);font-style:normal}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--hl)}
+.tip{font-size:14px;color:var(--mut)}
+details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0}
+summary{cursor:pointer;padding:12px 14px;font-weight:600;min-height:44px}
+summary:focus-visible{outline:2px solid var(--red)}
+details div{padding:0 14px 12px;border-top:1px dashed var(--line)}
+.exam{background:var(--red);color:#fff;border-radius:12px;padding:20px 22px;margin:28px 0 0}
+.exam h2{color:#fff}
+.exam .g3 div{background:rgba(255,255,255,.14);border-radius:8px;padding:10px 12px}
+.exam b{display:block;font-size:22px}
+.crumb{font-size:14px;color:var(--mut);margin:0 0 12px}.crumb a{color:var(--blue)}
+footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="w">
+<p class="crumb"><a href="../../index.html">공부 정리</a> · 2026-2 · 의사소통과 글쓰기2 · <a href="writing2-w1-7.html">1~7주차 정리 보기</a></p>
+<h1>의사소통과 글쓰기2 · 9~14주차 정리</h1>
+<p class="sub">2부 설득과 토론. 읽은 글에서 질문을 뽑아 논제로 다듬고, 자료로 논증해 논설문 한 편을 완성하는 흐름입니다.</p>
+<div class="flow">
+<a href="#w9"><b>9주</b><span>질문 → 논제</span><small>외적 독서, 토론과 토의</small></a>
+<a href="#w10"><b>10주</b><span>논제 평가 · 자료 검증</span><small>토론 절차와 종류</small></a>
+<a href="#w11"><b>11주</b><span>설득과 논증</span><small>논점 · 논지 · 논거</small></a>
+<a href="#w12"><b>12주</b><span>자료 선별 · 서론 재료</span><small>출처·객관성·유관성·한계</small></a>
+<a href="#w13"><b>13주</b><span>PREP · 서론 + 본론</span><small>출처 표기법</small></a>
+<a href="#w14"><b>14주</b><span>결론 · 최종본</span><small>반론 재반박, 퇴고</small></a>
+</div>
+<div class="exam">
+<h2>기말고사 안내 (13주차 공지)</h2>
+<div class="g3">
+<div><b>40분 내외</b>우리 강의실, 정시 전 입실</div>
+<div><b>5~10문항</b>객관식 · 단답형 · 서술형 혼합</div>
+<div><b>9~14주차 전부</b>수업 내용 + 이클래스 학습자료실 자료</div>
+</div>
+</div>
+</div></header>
+
+<nav><div class="w scroll">
+<a href="#w9">9주차</a><a href="#w10">10주차</a><a href="#w11">11주차</a><a href="#w12">12주차</a><a href="#w13">13주차</a><a href="#w14">14주차</a><a href="#quiz">자가 점검</a>
+</div></nav>
+
+<main class="w">
+
+<section id="w9">
+<h2><em>9주차</em> 읽은 글을 토론할 문제로 바꾸기</h2>
+<p class="goal">읽기 자료: 마이클 샌델 『정의란 무엇인가』 중 「철로를 이탈한 전차」, 「도덕적 딜레마」</p>
+
+<h3>내적 독서와 외적 독서</h3>
+<div class="g2">
+<div class="c"><h4>내적 독서</h4><p>책의 주제, 정보, 내용, 작가 의도 같은 <b>객관적 사실</b>을 파악.</p><p class="tip">방법: 육하원칙으로 쓰기, 줄거리 요약, 주요 정보 마인드맵</p></div>
+<div class="c"><h4>외적 독서 (발산적 읽기)</h4><p>의견, 상상, 감상, 다른 상황에 적용하며 <b>이해의 영역을 확장</b>.</p><p class="tip">방법: 상상·연상·비교·추론·해석·평가·비평하기</p></div>
+</div>
+<div class="key"><b>핵심</b> 외적 독서는 텍스트에서 멀어지는 것이 아니라 텍스트를 <mark>넓혀 읽는 것</mark>이다. 독서 = 질문에 대한 답.</div>
+
+<h3>질문의 방법 (흥부전 · 전차 사례)</h3>
+<table class="stack"><thead><tr><th>질문 종류</th><th>구분</th><th>전차 사례 예</th></tr></thead><tbody>
+<tr><td>내용 확인</td><td>내적 독서</td><td>두 상황에서 제시된 조건과 결과는 무엇인가?</td></tr>
+<tr><td>조건 변경</td><td>외적 독서</td><td>희생 대상이 자원했다면 판단은 달라지는가?</td></tr>
+<tr><td>현실 적용</td><td>외적 독서</td><td>공동의 이익을 위해 개인에게 어디까지 부담을 요구할 수 있는가?</td></tr>
+<tr><td>판단 검토</td><td>외적 독서</td><td>좋은 결과만으로 행위가 정당화되는가?</td></tr>
+</tbody></table>
+<p class="tip">토론 주제로 발전하기 쉬운 질문은 <b>현실 적용</b>과 <b>판단 검토</b>. [활동 3] 질문 3개는 조건 변경 · 현실 연결 · 판단 기준 검토 방향으로 작성.</p>
+
+<h3>전차 문제 배경</h3>
+<ul>
+<li>철학의 사고실험. <b>1967년 필리파 풋</b>이 처음 제시, <b>1976·1985년 주디스 자비스 톰슨</b>이 '전차 문제'로 이름 붙이고 다리 위 사례로 확장.</li>
+<li>대립 구도: 결과를 따지는 <mark>결과주의</mark> vs 행위 자체의 옳고 그름을 따지는 <mark>의무론</mark>.</li>
+<li>질문이 논제가 되는 과정: 질문 → 핵심 기준 찾기(본인 동의) → 현실의 공동 문제로(장기기증 동의) → 범위 좁히기("생전 장기기증 희망 등록자는 유가족이 반대해도 기증을 시행해야 하는가?")</li>
+</ul>
+
+<h3>토론과 토의</h3>
+<div class="g2">
+<div class="c"><h4>토론 (debate)</h4><p>찬반 의견이 분명한 사람들이 각자 주장을 논리적으로 내세워 그것이 옳음을 <b>입증</b>하는 의사소통 과정.</p><p class="tip">예: 조별과제 개인 성적에 동료평가를 반영해야 하는가? → 할지 말지 <b>결정</b></p></div>
+<div class="c"><h4>토의 (discussion)</h4><p>공동 관심사의 가장 바람직한 해결 방안을 찾기 위해 집단 성원이 <b>협동적으로</b> 의견을 나누는 과정.</p><p class="tip">예: 동료평가 편향을 줄이려면 어떻게 운영할까? → 최선의 방안 <b>모색</b></p></div>
+</div>
+<p class="tip">글 (가) 주의점: 토론은 감정에 치우쳐 적대관계가 되기 쉬우므로 사전 준비를 철저히 하고 인신공격·감정적 비판을 피한다. 토의는 여러 측면에서 문제를 이해하고 다양한 방안 중 최선을 결정할 수 있다.</p>
+
+<h3>논제의 세 유형</h3>
+<table class="stack"><thead><tr><th>유형</th><th>무엇에 대한 판단</th><th>예</th></tr></thead><tbody>
+<tr><td>사실 논제</td><td>실제 현상·인과. 확인된 사실은 투표로 정하지 않으며, 자료 해석이나 원인 설명에 논쟁이 있을 때 토론이 됨</td><td>SNS 사용 시간이 대학생의 학업 성취를 떨어뜨리는가?</td></tr>
+<tr><td>가치 논제</td><td>무엇이 좋은지·더 정당한지. 쟁점이 명확해 교육 토론에 많이 쓰임. 다른 가치관을 수용하며 토론</td><td>사랑이 돈보다 중요한가?</td></tr>
+<tr><td>정책 논제</td><td>누가 무엇을 시행해야 하는가. 비용·편익과 실효성을 토론</td><td>전면 무상 급식을 시행해야 하는가?</td></tr>
+</tbody></table>
+
+<h3>토론 주제를 정할 때</h3>
+<ul>
+<li><b>내용</b>: 찬반이 가능한 내용</li>
+<li><b>형식</b>: 논점은 <mark>의문문</mark>("영어 공부를 어릴 때부터 시작해야 하는가?"), 논지는 <mark>평서문</mark>으로 내 입장("영어 공부는 어릴 때부터 시작해야 한다.")</li>
+<li><b>주의</b>: 하나의 내용만 담기(✕ "AI를 허용하고 시험을 없애야 한다" → 두 논제로 분리), 용어 정의를 정확히('AI 허용'이 맞춤법 교정인지, 초안 작성인지, 전체 대리 작성인지)</li>
+</ul>
+<div class="g3">
+<div class="c"><h4>시의성</h4><p>지금 논쟁이 가능하고 판단이 필요한 문제인가? (뉴스에 나왔는지만이 아님)</p></div>
+<div class="c"><h4>공공성</h4><p>공동의 규칙·권리·이해관계와 관련되는가? 특정 학생 집단의 권리도 공적 문제</p></div>
+<div class="c"><h4>대립성</h4><p>합리적인 찬반 대립이 존재하는가? 반대할 사람을 상상할 수 없다면 다시 다듬기</p></div>
+</div>
+<details><summary>논제 정비소: 어느 조건을 어겼을까? (풀이 보기)</summary><div>
+<p class="tip">슬라이드에는 정답이 없어 수업 기준(범위·하나의 쟁점·합리적 대립·공공성·용어 정의)으로 풀이한 것입니다.</p>
+<ul>
+<li>A "SNS는 나쁜가?" → 용어·범위가 모호 (무엇이, 누구에게, 어떤 점에서 나쁜지 불분명)</li>
+<li>B "대학은 AI를 허용하고 시험을 없애야 하는가?" → 쟁점이 두 개 (하나의 쟁점 위반)</li>
+<li>C "학교폭력은 나쁜가?" → 합리적 대립이 없음</li>
+<li>D "내 룸메이트는 나에게 사과해야 하는가?" → 공공성 없음 (사적 문제)</li>
+<li>E "대학생의 자유는 보장되어야 하는가?" → 용어·범위 모호, 사실상 대립도 약함 (10주차판 E "조선시대 기생의 혼인은 허용되어야 하는가?"는 시의성 없음)</li>
+</ul></div></details>
+<p class="tip">[활동 3] 4번 셀프 체크: 의문문인가 · 쟁점이 하나인가 · 찬반 대립이 가능한가 · 용어·범위가 분명한가 · 자료를 찾을 수 있는가</p>
+</section>
+
+<section id="w10">
+<h2><em>10주차</em> 논제 조건, 토론 이해, 자료 검증</h2>
+<p class="goal">토론/토의 복습 → 논제 유형·평가 → 토론 절차와 종류 → 자료가 말해 주는 범위</p>
+
+<h3>복습 퀴즈: 토론 vs 토의</h3>
+<table class="stack"><thead><tr><th>기준</th><th>토론</th><th>토의</th></tr></thead><tbody>
+<tr><td>목적</td><td>나의 견해와 주장으로 상대방을 '설득'</td><td>여러 사람과의 의논·협의로 최선의 방안 모색</td></tr>
+<tr><td>출발점</td><td>결론을 정하고 출발</td><td>결론을 도출하기 위해 출발</td></tr>
+<tr><td>사고</td><td>의견 대립, 논증, 변증법적 사고</td><td>협의, 집단적·협력적 사고</td></tr>
+<tr><td>진행</td><td>규칙, 절차</td><td>자유</td></tr>
+</tbody></table>
+
+<details><summary>논제 유형 찾기 예문 (풀이 보기)</summary><div>
+<p class="tip">수업 예문을 세 유형 정의로 분류한 풀이입니다.</p>
+<ol>
+<li>담배는 건강을 해친다 → 사실</li>
+<li>개인의 이익보다 단체의 이익이 우선이다 → 가치</li>
+<li>한국의 의무교육을 확대해야 한다 → 정책</li>
+<li>사형제도를 시행해야 한다 → 정책</li>
+<li>반값 등록금 제도를 전 대학에 강제적으로 시행해야 한다 → 정책</li>
+<li>저출산 문제를 해결하기 위해서는 청년층의 3포 문제부터 해결해야 한다 → 정책 ('~해야 한다'는 시행 판단)</li>
+</ol></div></details>
+
+<h3>논제 평가: 같은 문제를 검토하도록 맞추기</h3>
+<div class="steps"><span>유형</span><i>·</i><span>대상</span><i>·</i><span>핵심 용어</span><i>·</i><span>범위</span><i>·</i><span>쟁점</span></div>
+<ul>
+<li>찬성 측은 '맞춤법 교정', 반대 측은 '전체 대리 작성'을 떠올리면 토론이 계속 어긋난다 → 용어를 먼저 맞춘다.</li>
+<li>가치 논제 → <b>판단 기준</b>을 정하기. 정책 논제 → <b>누가 무엇을 시행</b>하고 <b>현행과 무엇이 달라지는지</b> 판단하기.</li>
+</ul>
+<div class="key"><b>'쟁점' 칸이 막힐 때 다섯 질문</b><br>① 문제(사람들이 느끼는 문제점) ② 파장(사회적 파장·파생 문제) ③ 원인 ④ 대안(해결 방안) ⑤ 근거(찬/반 각 입장의 근거)</div>
+<p class="tip">모둠 토론용 논제 = 관심도 + 적합성 + 자료 접근성. 하트가 많다고 가장 좋은 논제는 아니다. 논제 수정 시 기록: 범위를 좁혔다 · 용어를 정의했다 · 반론을 발견했다 · 조사할 자료를 찾았다.</p>
+
+<h3>토론의 절차</h3>
+<div class="steps"><span>입론</span><i>→</i><span>심문</span><i>→</i><span>반박</span><i>→</i><span>판정</span></div>
+<div class="g2">
+<div class="c"><h4>입론 · 심문</h4><p>입론: 주장·이유·근거를 연결해 설득. 심문: 용어·자료·추론의 빈틈 확인.<br><mark>심문 ≠ 비난</mark> — "그 자료는 틀렸어요"보다 "어느 집단을 조사한 자료인가요?"</p></div>
+<div class="c"><h4>반박 · 판정</h4><p>반박: 상대의 심문(핵심 논거)에 대한 응답. 판정: 논리의 승패.<br><mark>반박 ≠ 내 주장 반복</mark> — 상대 논거를 먼저 짚고 직접 답하기</p></div>
+</div>
+
+<h3>토론의 종류</h3>
+<table class="stack"><thead><tr><th>종류</th><th>인원</th><th>특징</th></tr></thead><tbody>
+<tr><td>찬반 대립 토론</td><td>개인/집단</td><td>입론-심문-반박-판정. 긍정 의견 → 부정 심문 → 부정 의견 → 긍정 심문 → 긍정 반박 → 부정 반박 → 긍정 반박의 <b>7단계</b></td></tr>
+<tr><td>링컨-더글라스 토론</td><td>1:1</td><td><b>가치 토론</b>에서 주로 사용</td></tr>
+<tr><td>CEDA 토론</td><td>2:2</td><td><b>정책 토론</b>·대학 토론 대회. 입론-심문을 교차하며 <b>12단계</b> (입론 4, 심문 4, 반박 4; 반박은 부정 측 1번부터)</td></tr>
+<tr><td>의회 토론</td><td>2:2</td><td>영국 의회 토론. 정부 1 → 야당 1 → 정부 2 → 야당 2 입론, 야당 1 → 정부 1 반론</td></tr>
+<tr><td>칼 포퍼 토론</td><td>3:3</td><td>정책/가치 토론. 입론·심문·반론이 교차, 3번 토론자가 심문과 마지막 반론 담당</td></tr>
+</tbody></table>
+
+<h3>자료는 어디까지 말해 주는가</h3>
+<p>"학생 100명 중 70명이 조별과제가 도움이 된다고 답했다" → 찬성 측은 "다수가 효과 인정", 반대 측은 "30%는 아니라고 했고 '도움'이 성적인지 친목인지 모른다". <b>같은 자료가 양쪽 근거가 될 수 있고, 자료만으로 주장이 증명되지 않는다.</b></p>
+<table class="stack"><thead><tr><th>자료가 보여 주는 것</th><th>주장하고 싶은 것</th><th>허점</th></tr></thead><tbody>
+<tr><td>수업 만족도가 높았다</td><td>성적이 향상되었다</td><td>만족 ≠ 성과</td></tr>
+<tr><td>한 대학 학생 50명이 찬성했다</td><td>대학생 대부분이 찬성한다</td><td>일부 ≠ 전체</td></tr>
+<tr><td>도입한 학교에서 지각이 줄었다</td><td>정책 덕분에 지각이 줄었다</td><td>함께 일어남 ≠ 원인</td></tr>
+</tbody></table>
+
+<h3>출처가 있어도 좋은 근거는 아닐 수 있다: 4가지 점검</h3>
+<div class="g2">
+<div class="c"><h4>① 누가 만들었는가? — 출처 분명</h4><p>작성자 · 기관 · 날짜</p></div>
+<div class="c"><h4>② 어떻게 조사했는가? — 객관성</h4><p>조사 대상 · 방법 · 규모</p></div>
+<div class="c"><h4>③ 내 논제와 직접 관련되는가? — 유관성</h4><p>같은 대상 · 같은 쟁점</p></div>
+<div class="c"><h4>④ 어디까지 말할 수 있는가? — 한계</h4><p>말할 수 없는 것은 무엇인가</p></div>
+</div>
+<div class="key"><b>공식</b> 자료 + 연결 설명 = <mark>논거</mark>. 검색 요약·AI 답변은 원자료를 찾는 <b>단서</b>로만.</div>
+<p><b>자료 카드 항목</b>: 출처(작성자·기관·제목·날짜·위치) / 핵심 내용(내 말로 요약) / 활용(어떤 주장·이유를 뒷받침) / 연결(왜 도움이 되는가) / 한계(조사 범위·누락·다른 해석). AI 답변 속 수치 1개는 원자료까지 추적해 다른 점을 기록.</p>
+</section>
+
+<section id="w11">
+<h2><em>11주차</em> 설득의 이해와 논증</h2>
+<p class="goal">설득·주장·비판적 사고·논증의 정의, 논점·논지·논거 찾기, [실습 2-1] 토론 개요서</p>
+
+<h3>예문: 「취향을 두고 논쟁하지 말라」</h3>
+<p>독일 학생 '뮌헨'(보수적인 남부)은 피어싱을 여러 개 한 당원을 보고 "미친 짓"이라며 "그 돈으로 아프리카 어린이를 후원하라"고 했다. '함부르크'가 "귀걸이 한 쌍은 괜찮은데 왜 열 개는 비정상인가? 기준이 뭐야?"라고 묻자 논쟁은 <b>뮌헨의 패배</b>로 끝났다. 이유는 뮌헨이 <mark>욕설에 깔린 가치 판단의 정당성을 논증할 수 없었기 때문</mark>이다.</p>
+<p class="tip">생각할 점: 취향 고백과 주장 제기의 차이 / 타인을 설득하기 위해 주장이 갖춰야 할 조건 / 주장의 타당성을 어떻게 검증할 것인가. 감정이 아니라 이성적 사유에 기대어 소통하려면 논리적으로 말하고 써야 한다.</p>
+
+<h3>설득하는 글의 네 가지 개념 (예문 A)</h3>
+<div class="g2">
+<div class="c"><h4>설득</h4><p>상대편이 이쪽 편의 이야기를 따르도록 여러 가지로 깨우쳐 말하는 것. <b>설득이 주장보다 범위가 넓다.</b></p></div>
+<div class="c"><h4>주장</h4><p>자신의 의견이나 뜻을 굳게 내세우는 것. <b>가치 판단이 포함</b>되며 반드시 <b>진리 값(참/거짓)</b>을 가져야 한다. 질문·인사·명령·부탁은 주장이 아니다.</p></div>
+<div class="c"><h4>비판적 사고</h4><p>주장을 받아들일지·거부할지·유보할지 정하기 위해 그 주장을 뒷받침하는 <b>이유나 근거의 타당성을 살펴보는</b> 사고 과정.</p></div>
+<div class="c"><h4>논증</h4><p>이유나 근거를 제시하며 주장이 옳음을 증명하는 것. 추론의 형식이지만 <b>입증할 결론(주장)이 이미 있다</b>는 점에서 추론과 다르다. 요소: <b>주장(결론) + 하나 이상의 근거(전제) + 증명 과정</b>.</p></div>
+</div>
+<p class="tip">이유·근거가 객관적이고 충분하면 주장은 논리적이고 타당하다 = 설득력이 높다.</p>
+
+<h3>논점 · 논지 · 논거</h3>
+<table class="stack"><thead><tr><th>용어</th><th>뜻</th><th>표현</th></tr></thead><tbody>
+<tr><td>논점 (논제)</td><td>글 전체와 관련된 주요 논란거리</td><td>이건 그런가? 안 그런가?</td></tr>
+<tr><td>논지 (주장, 결론)</td><td>글쓴이의 관점</td><td>나는 ~라고 생각한다.</td></tr>
+<tr><td>논거 (근거, 전제)</td><td>주장을 뒷받침하는 이유와 근거</td><td>(이유) ~기 때문이다. (근거) 예를 들어~</td></tr>
+</tbody></table>
+<div class="key"><b>논점 찾는 법</b> 논증의 결론(주장) 마지막 부분을 '<mark>-인지 아닌지</mark>', '<mark>-인가 아닌가</mark>'로 바꾼다. "논점에 충실하라(stick to the issue)."<br>예) 논지 "생성형 AI는 대학생의 글쓰기 능력을 약화시킬 것이다." → 논점 "생성형 AI가 대학생의 글쓰기 능력을 약화시킬 것인지 아닌지?"</div>
+<details><summary>예문 1~4 분석 (풀이 보기)</summary><div>
+<ul>
+<li><b>예문 1</b> 논지: 정부가 외환 시장에 개입해 환율 상승을 억제하는 것이 현명하다. 논거: ① 지금 환율은 경기 침체로 외환 수요가 위축된 데서 비롯되어 원화의 정상 가치를 반영하지 못함 ② 수출 경쟁력을 떨어뜨려 수출 저하를 가져옴.</li>
+<li><b>예문 2</b> 논지: 담배는 판매하면 안 되는 제품이다. 논거: 정신적·육체적 건강을 해치는 독극물 / 62종의 발암 물질, 아편 정도의 니코틴 중독성.</li>
+<li><b>예문 3</b> 논지: 초등학교 앞 문구점은 불량 식품을 팔면 안 된다. 논거: 건강을 해침 / 저가·화려한 색소·성분 표시 미비 / 접근성이 가장 높은 곳 / 초등학생은 안전성을 판단할 나이가 아님.</li>
+<li><b>예문 4</b> 논지: 인간은 사회적 동물이다. 논거: 혼자 살 수 없음(인류 생존 불가) / 생산물 교환으로 노동에서 자유로워짐 / 권위 인용(아리스토텔레스, 사르트르).</li>
+</ul></div></details>
+
+<h3>토론+논설문 자료 준비 유의사항</h3>
+<ul>
+<li><b>객관성</b>: 사실 기반 정보 (실험 데이터, 조사 결과)</li>
+<li><b>유관성</b>: 주제와 관련성 높은 자료, 출처 분명</li>
+<li><b>전문 자료</b>: 책, 논문, 신문 기사, 뉴스, 보고서, 통계, 전문가 인터뷰 원문, 정책 자료 등</li>
+<li><b>찬성 + 반대 입장 모두 확보</b>: 균형 있는 시각과 논리 강화를 위해</li>
+</ul>
+<p class="tip">공통 주제 후보 중 1가지를 골라 11~14주차 활동에 사용. [실습 2-1]: 의사소통교육부 홈페이지 11주차 양식에 찬성·반대 입장의 이유·근거를 조사해 제출.</p>
+</section>
+
+<section id="w12">
+<h2><em>12주차</em> 자료 선별과 논설문 서론 준비</h2>
+<p class="goal">자료 조사·근거 선별 4가지 유의사항 → [실습 2-2] 조별 자유 토의 → 서론 재료</p>
+
+<h3>자료 준비 유의사항 4가지 (사례 중심)</h3>
+<table class="stack"><thead><tr><th>기준</th><th>좋은 예</th><th>나쁜 예</th><th>핵심 점검</th></tr></thead><tbody>
+<tr><td>1. 출처 분명</td><td>"대학생 77.8%가 글쓰기·보고서 과제에 생성형 AI 활용" (한국직업능력연구원, 『KRIVET Issue Brief 307호』, 2025.09.25.)</td><td>"블로그와 AI 요약에 따르면 대학생 90%가…" (네이버 검색/AI 답변)</td><td>작성자(기관) · 자료명 · 발표 날짜 3요소 필수. AI가 알려준 수치는 원문으로 재확인</td></tr>
+<tr><td>2. 객관성</td><td>전국 4~6년제 대학생 726명 구조화 설문 (KRIVET 2025)</td><td>우리 학과 단톡방 투표 25명 중 80% 찬성</td><td>누구를, 몇 명이나, 어떻게 조사했는가? 인용 시 대상·규모·방법을 함께 적어야 반론 방어 가능</td></tr>
+<tr><td>3. 유관성</td><td>대학생 91.7%가 과제 자료 수집에 AI 활용, 69%가 윤리적 책임 이해 (대상·쟁점 일치)</td><td>초·중·고 AI 디지털교과서 연구(대상 불일치), 직장인 보고서 시간 단축 기사(쟁점 불일치)</td><td>대상(누구) · 쟁점(무엇) · 시기(언제) 일치. 초중고·해외 사례를 그대로 대입 금지</td></tr>
+<tr><td>4. 한계 점검</td><td>"대학생의 학업 피로도와 카페인 의존 경향을 보여준다"까지</td><td>"고카페인 음료를 마시면 성적이 오른다", "대학생 전체 질환 급증"</td><td>함께 일어남 ≠ 원인, 체감·소비 ≠ 객관적 성과. 단정 표현을 피하고 부족한 인과는 추가 근거로 보완</td></tr>
+</tbody></table>
+
+<h3>[실습 2-2] 자유 토의 3단계</h3>
+<div class="steps"><span>1. 조사 자료 개별 소개</span><i>→</i><span>2. 이유·근거 검증 토의</span><i>→</i><span>3. 서론 쓸 내용 개인 정리</span></div>
+<p>원칙: 상대 말을 꺾는 토론이 아니라 <b>서로의 자료 허점을 찾아 보완</b>해 주는 협력 활동(토의).</p>
+<div class="g3">
+<div class="c"><h4>공통점 찾기</h4><p>여러 자료가 함께 가리키는 문제 상황, 정의가 필요한 핵심 용어</p></div>
+<div class="c"><h4>장점 선별</h4><p>출처 분명하고 객관적인 통계·연구, 내 주장을 직접 뒷받침하는 자료</p></div>
+<div class="c"><h4>공격받을 지점</h4><p>표본 부족·일부 사례 일반화, 반대 측이 가장 먼저 제기할 반박</p></div>
+</div>
+<div class="key"><b>토의 결과 → 서론 재료</b><br>공통 배경·현상 → ① 사회·문화적 배경 / 모호한 핵심 개념 → ② 핵심 용어 정의("여기서 '__'이란 __을 말한다") / 검증된 입장 → ③ 나의 주장(미괄식). 예상 반론은 13~14주차 결론용으로 메모.</div>
+</section>
+
+<section id="w13">
+<h2><em>13주차</em> PREP 입론과 논설문 서론 + 본론</h2>
+<p class="goal">입론 구조 이해 → [활동 5] 입론서 분석 → 본론 작성법과 출처 표기 → [실습 2-3] 서론 + 본론1</p>
+
+<h3>PREP 기법 (입론의 구조)</h3>
+<div class="g2">
+<div class="c">
+<div class="steps"><span>P 주장</span><i>→</i><span>R 이유</span><i>→</i><span>E 사례</span><i>→</i><span>P 강조</span></div>
+<ul>
+<li><b>Point</b>: 핵심 의견(입장 + 주장)</li>
+<li><b>Reason</b>: 뒷받침하는 견해</li>
+<li><b>Example</b>: 구체적 사례, 객관적 데이터</li>
+<li><b>Point</b>: 요약하며 강조</li>
+</ul>
+<p class="tip">주장 · 이유 · 근거가 논리적 과정으로 연결되도록 할 것.</p>
+</div>
+<div class="c"><h4>예: 휴대폰 사 줘</h4>
+<p>주장: 엄마, 휴대폰 사 줘 / 이유: 우리 반 애들 다 있어 / 사례: 가은이, 나은이, 다은이 / 강조: 그러니까 사 줘!</p>
+<p class="tip">반론도 PREP: 사 줄 수 없어 / 없는 애들도 많더라 / 하은이, 차식이는 없던데? / 그러니까 안 돼.</p></div>
+</div>
+
+<h3>입론서 분석 사례: 남녀공학 찬성</h3>
+<ol>
+<li>문장별로 P · R · E · P 표시</li>
+<li><b>가장 약한 곳 찾기</b>: E1이 '토론자의 형' <mark>개인 일화</mark>에 의존 → 일반화하기 어려움</li>
+<li><b>R2 + E2 제안</b>: 남녀평등 의식 고취 + 남고·여고·공학 학생 1000명 설문에서 공학 학생의 남녀평등 인식이 더 높음 (객관적 데이터)</li>
+</ol>
+<p class="tip">R1+E1, R2+E2 구조가 곧 <b>본론 1·2문단의 원형</b>. 사례2(무상 급식 학생 글)는 서두가 배경 나열로 길고, 세 번째 이유에 개인 소감과 감정적 표현이 섞여 논증이 약해지는 점을 분석해 보는 자료.</p>
+
+<h3>논설문 작성 과정과 구성</h3>
+<div class="steps"><span>1 주장 정하기</span><i>→</i><span>2 자료 수집·정리</span><i>→</i><span>3 내용 조직</span><i>→</i><span>4 초고 작성</span><i>→</i><span>5 고쳐 쓰기</span></div>
+<table class="stack"><thead><tr><th>부분</th><th>들어갈 내용</th></tr></thead><tbody>
+<tr><td>서론</td><td>주제가 등장한 배경 / 핵심 용어 개념 정의 / 주장을 뒷받침할 문제 상황 / 주장 제시</td></tr>
+<tr><td>본론</td><td>이유와 근거 세트 1, 2 (3)</td></tr>
+<tr><td>결론</td><td>반론 소개 / 반론의 문제점·허점 + 재반박 / 본론 이유 요약 및 주장 강조</td></tr>
+</tbody></table>
+
+<h3>서론: 배경 → 정의 → 주장</h3>
+<div class="key"><b>서론은 미괄식</b> 주장 문장은 문단 <mark>마지막</mark>에 둔다 (최종본 평가 조건).</div>
+<ul>
+<li>논제는 가능하면 <b>중립적으로, 평서형으로</b> 쓴다. 예) 전면 무상 급식을 시행해야 한다.</li>
+<li>용어 정의 예) 무상 급식은 세금을 재원으로 학생들에게 학교 급식을 무상으로 제공하는 것.</li>
+<li>배경: 실제 사건·연구 결과를 검색해 인용 가능.</li>
+</ul>
+<div class="ex">서론 사례(동료평가): 조별과제 '무임승차' 문제가 꾸준히 제기(배경) → 동료평가란 각 구성원의 역할·참여를 조원들이 정해진 기준으로 평가하는 방식(정의) → 따라서 대학은 조별과제 개인 성적에 동료평가 결과를 반영해야 한다(주장, 마지막).</div>
+
+<h3>본론 한 문단 공식: R + E + P</h3>
+<div class="g3">
+<div class="c"><h4>① 이유 (Reason)</h4><p>문단 첫머리에 "그 이유로 첫째, ~하기 때문이다."</p></div>
+<div class="c"><h4>② 근거 (Example)</h4><p>통계·연구·사례의 핵심 수치를 <b>출처(외각주/내각주)</b>와 함께</p></div>
+<div class="c"><h4>③ 해석·연결 (Point)</h4><p>"이처럼 ~은 ~임을 보여준다."로 근거가 이유와 주장을 입증함을 정리</p></div>
+</div>
+<p class="tip">본론 사례: 이유가 몇 가지인지 명시하고, "첫째 … 이처럼", "두 번째 이유로는 … 이처럼" 형태로 이유 하나당 한 문단.</p>
+
+<h3>출처 표시: 외각주와 내각주</h3>
+<div class="g2">
+<div class="c"><h4>외각주</h4><p>인용이 끝난 곳에 커서 → <b>Ctrl + N, N</b> (또는 입력-주석-각주) → 각주에 자료 유형별 형식으로 작성</p></div>
+<div class="c"><h4>내각주</h4><p>인용이 끝난 곳에 소괄호로 작성. 예) (이필성, 「서울 구로 일대 KT 인터넷 장애 발생」, 대한신문, 2021.11.11., URL)</p></div>
+</div>
+<table class="stack"><thead><tr><th>자료</th><th>형식</th><th>예</th></tr></thead><tbody>
+<tr><td>단행본</td><td>저자(출판연도), 『책 제목』, 출판사.</td><td>이태준(1947), 『文章講話』, 박문출판사. / 정희모·이재성(2005), 『글쓰기의 전략』, 들녘.</td></tr>
+<tr><td>저자 4인 이상</td><td>첫 저자 외 n인</td><td>성환갑 외 18인(2005), 『현대인을 위한 글쓰기 기술』, …</td></tr>
+<tr><td>편저 · 번역서</td><td>~ 편 / 원저자 저, 역자 역</td><td>빌렘 플루서 저, 윤종석 역(2002), 『디지털 시대의 글쓰기』, 문예출판사.</td></tr>
+<tr><td>논문</td><td>저자(발행연도), 「논제」, 『수록지명』 권/호, 발행기관.</td><td>강유진(2008), 「근대 주체로서의 성장과 가족로망스」, 『어문논집』 39, 중앙어문학회.</td></tr>
+<tr><td>학위 논문</td><td>저자(연도), 「제목」, 대학 대학원 학위논문.</td><td>유홍준(1998), 「…」, 동국대학교 대학원 박사학위논문.</td></tr>
+<tr><td>신문 기사</td><td>필자명, 「기사명」, 신문명, 연월일, 전자 주소.</td><td>이필성, 「서울 구로 일대 KT 인터넷 장애 발생」, 대한신문, 2021.11.11., URL</td></tr>
+<tr><td>그 외 온라인</td><td>필자명, 「자료 제목」, 출처, 연월일, 전자 주소.</td><td>김산, 「각주 표기법, 어떻게 활용할까?」, 대한보건학회 홈페이지, 2021.10.20., URL</td></tr>
+</tbody></table>
+<p class="tip">책·학술지 이름은 『 』, 논문·기사 제목은 「 」.</p>
+</section>
+
+<section id="w14">
+<h2><em>14주차</em> 결론 작성과 최종본 완성</h2>
+<p class="goal">본론2 · 결론 작성법 → [실습 2-4] 3~4문단 작성 + 고쳐 쓴 최종본 제출 (8점)</p>
+
+<h3>작성 전 점검: 서론과 본론이 만나는가?</h3>
+<ol><li>서론의 주장 문장에 밑줄</li><li>본론 각 문단의 이유 문장에 동그라미</li><li>주장의 범위와 이유의 범위가 같은가? 예) 서론은 '우리 대학 출석 정책'인데 본론은 '한국 대학 전체' → 한쪽으로 맞추기</li></ol>
+
+<h3>결론 4단계 표현 패턴</h3>
+<table class="stack"><thead><tr><th>단계</th><th>문장 패턴</th></tr></thead><tbody>
+<tr><td>1 반론 소개</td><td>"물론 ______이라는 반론이 있다."</td></tr>
+<tr><td>2 허점 제시</td><td>"그러나 이 반론은 ~라는 점에서 ______을 간과한다."</td></tr>
+<tr><td>3 재반박</td><td>"오히려 ______."</td></tr>
+<tr><td>4 요약·강조</td><td>"앞서 본 ___과 ___을 고려하면, ______해야 한다."</td></tr>
+</tbody></table>
+<div class="key"><b>완전히 논박하기 어렵다면</b> "___한 경우에는 반론이 타당하므로, 내 주장은 ___ 조건에서 유효하다" (반대 입장의 일부 수용)</div>
+<div class="ex">결론 예(동료평가): 친분·감정으로 왜곡될 수 있다는 반론(소개) → 기준 없는 방식으로만 가정한다는 한계(허점) → 항목 구체화·익명 운영·교수자 조정으로 왜곡을 줄일 수 있다(재반박) → 무임승차를 줄이고 협업 과정을 반영하므로 기준을 갖춘 동료평가를 반영해야 한다(요약·강조).</div>
+<div class="ex">결론 예(대학 글쓰기 교육): 중·고교에서 충분히 배웠다는 반론 → 글쓰기를 단순 문장·형식 훈련으로 오해 → 대학 글쓰기는 학문적 사고·비판적 분석·설득력 있는 표현이라는 고차적 역량 → 학업 기반, 비판적 리터러시, 소통 역량 세 측면 요약 후 주장 강조.</div>
+
+<h3>최종본 평가 조건 (실습 2-4 양식)</h3>
+<div class="g2">
+<div class="c"><h4>작성 조건</h4>
+<ul>
+<li>1문단 서론: 논지 도입 배경 / 핵심 개념 설명 / 주장</li>
+<li>2~3문단 본론: "이유1-근거1", "이유2-근거2"</li>
+<li>4문단 결론: 반대 입장 일부 수용 / 재반박 / 논거 요약과 논지 강조</li>
+<li><mark>서론 · 결론 미괄식</mark></li>
+<li>통일성 · 긴밀성 · 완결성, 논설문 장르 특성</li>
+<li>각 문단 <mark>최소 300자 이상</mark>(띄어쓰기 포함), 미만이면 감점</li>
+</ul></div>
+<div class="c"><h4>채점 항목 (감점)</h4>
+<ul>
+<li>전체 흐름: 서론-본론-결론 구분, 완결성·통일성·긴밀성 (각 −1~−3)</li>
+<li>논지: 주제와 설득 목적의 일관성, 주제문 (−0~−2)</li>
+<li>서론: 입장·배경·핵심 개념을 미괄식으로 (−1~−3)</li>
+<li>본론: 이유의 객관성·논리, 근거의 적절성과 정확한 출처, 논거 전개의 긴밀성 (각 −1~−3)</li>
+<li>결론: 작성 조건 충족 (−1~−3)</li>
+<li>조건: 분량, 기한 내 제출 (−0~−2) / 표현: 국어정서법 (−0~−2)</li>
+</ul></div>
+</div>
+
+<h3>퇴고 체크리스트</h3>
+<p>1회차는 <b>소리 내어</b> 읽으며 끊기는 문장 표시, 2회차는 <b>눈으로</b> 읽으며 체크리스트 적용.</p>
+<div class="g3">
+<div class="c">주장이 한 문장으로 보이는가</div>
+<div class="c">각 문단에 이유가 하나씩인가</div>
+<div class="c">근거마다 출처가 있는가</div>
+<div class="c">반론을 다뤘는가</div>
+<div class="c">서론 · 결론이 미괄식인가</div>
+<div class="c">각 문단 300자 이상인가</div>
+</div>
+<div class="key"><b>최소 3곳 수정</b> 연결 설명 1 + 반론 보강 1 + 표현 1</div>
+
+<h3>출처 표시 유의사항</h3>
+<ol>
+<li>외각주와 내각주 중 <b>한 가지 형식으로 통일</b></li>
+<li>내각주를 (필자명, 발행 연도: 쪽수) 예) (홍길동, 2024: 56) 형식으로만 쓰면 <b>결론 뒤에 참고 자료 목록</b>을 반드시 따로 작성 (서지 정보 전부)</li>
+<li>온라인 자료에 게시일이 없으면 URL 뒤 마지막에 <b>검색일</b> 기재 예) (검색일: 2026.12.02.)</li>
+</ol>
+</section>
+
+<section id="quiz">
+<h2><em>자가 점검</em> 시험 대비 문제</h2>
+<p class="goal">객관식·단답형·서술형 혼합 대비. 답을 떠올린 뒤 펼쳐 보세요.</p>
+<div id="q"></div>
+</section>
+</main>
+<footer><div class="w">9~14주차 수업 자료(PDF 6개) 기준 정리. 풀이로 표시한 부분은 슬라이드에 정답이 없어 수업 기준에 맞춰 정리한 것입니다. · <a href="../../index.html">목록으로</a></div></footer>
+
+<script>
+{
+const qs=[
+["외적 독서란 무엇이며, 내적 독서와 어떻게 다른가?","내적 독서는 주제·정보·작가 의도 같은 객관적 사실을 파악하는 읽기, 외적 독서는 의견·상상·감상·적용으로 이해를 확장하는 발산적 읽기. 외적 독서는 텍스트에서 멀어지는 게 아니라 넓혀 읽는 것."],
+["토론 주제로 발전하기 쉬운 질문 유형 두 가지는?","현실 적용 질문, 판단 검토 질문."],
+["토론과 토의의 차이를 목적·출발점·사고 방식으로 설명하라.","토론: 상대 설득, 결론을 정하고 출발, 대립·논증·변증법적 사고, 규칙과 절차. 토의: 협의로 최선의 방안 모색, 결론 도출을 위해 출발, 협력적·집단적 사고, 자유로운 진행."],
+["논제의 세 유형과 각 예는?","사실(SNS 사용 시간이 학업 성취를 떨어뜨리는가?), 가치(사랑이 돈보다 중요한가?), 정책(전면 무상 급식을 시행해야 하는가?)."],
+["좋은 토론 주제의 세 조건은?","시의성, 공공성, 대립성."],
+["'대학은 AI를 허용하고 시험을 없애야 하는가?'의 문제점은?","하나의 논제에 두 쟁점이 들어 있음 → 두 논제로 분리. 'AI 허용'의 용어 정의도 필요."],
+["토론의 절차 4단계와 심문·반박의 주의점은?","입론 → 심문 → 반박 → 판정. 심문 ≠ 비난(빈틈을 질문으로 확인), 반박 ≠ 내 주장 반복(상대 논거를 짚고 직접 답하기)."],
+["1:1 가치 토론, 2:2 정책 토론(12단계), 3:3 토론의 이름은?","링컨-더글라스 토론, CEDA 토론, 칼 포퍼 토론. (의회 토론은 2:2 영국 의회식)"],
+["'수업 만족도가 높았다 → 성적이 올랐다'의 허점은? 나머지 두 가지 허점도 말하라.","만족 ≠ 성과. 그 밖에 일부 ≠ 전체, 함께 일어남 ≠ 원인."],
+["출처가 있어도 좋은 근거인지 점검하는 4가지 기준은?","출처 분명(작성자·기관·날짜), 객관성(대상·방법·규모), 유관성(같은 대상·쟁점), 한계(말할 수 없는 범위)."],
+["'자료 + ____ = 논거'의 빈칸은?","연결 설명."],
+["주장의 조건(예문 A)과, 주장이 아닌 말의 예는?","가치 판단을 포함하고 진리 값(참/거짓)을 가져야 함. 질문, 인사, 명령, 부탁은 주장이 아님."],
+["비판적 사고와 논증의 정의는? 논증이 추론과 다른 점은?","비판적 사고: 주장을 뒷받침하는 이유·근거의 타당성을 살피는 사고. 논증: 이유·근거를 들어 주장이 옳음을 증명하는 것. 입증할 결론(주장)이 이미 있다는 점에서 추론과 다르다. 구성: 주장(결론) + 근거(전제) + 증명 과정."],
+["논점·논지·논거를 각각 설명하고, 논점을 찾는 방법은?","논점=논란거리(그런가 안 그런가), 논지=주장·결론(글쓴이 관점), 논거=이유와 근거. 결론 끝을 '-인지 아닌지/-인가 아닌가'로 바꾸면 논점."],
+["「취향을 두고 논쟁하지 말라」에서 뮌헨이 진 이유는?","욕설에 깔린 가치 판단(정상/비정상의 기준)의 정당성을 논증할 수 없었기 때문."],
+["PREP의 각 글자는?","Point(주장) - Reason(이유) - Example(사례·데이터) - Point(강조·요약)."],
+["남녀공학 찬성 입론서의 가장 약한 곳과 보완 방법은?","E1이 '토론자의 형' 개인 일화에 의존. 1000명 설문 같은 객관적 데이터를 근거로 한 R2+E2 추가."],
+["논설문 서론의 세 요소와 순서, 주장의 위치는?","사회·문화적 배경 → 핵심 용어 정의 → 나의 주장. 주장은 문단 마지막(미괄식)."],
+["본론 한 문단의 구성 공식은?","이유(R) 제시 → 근거(E) 인용 + 출처 → 해석·연결(P) '이처럼 ~은 ~임을 보여준다'."],
+["결론의 4단계는?","반론 소개 → 반론의 허점 제시 → 재반박 → 본론 이유 요약 및 주장 강조."],
+["논문과 신문 기사의 출처 표기 형식은?","논문: 저자(발행연도), 「논제」, 『수록지명』 권/호, 발행기관. 신문: 필자명, 「기사명」, 신문명, 연월일, 전자 주소."],
+["출처 표시 유의사항 3가지는?","외각주·내각주 중 하나로 통일 / (필자, 연도: 쪽) 내각주만 쓰면 결론 뒤 참고 자료 목록 필수 / 게시일 없는 온라인 자료는 URL 뒤 검색일 기재."],
+["최종본의 분량 조건과 퇴고 시 최소 수정 3곳은?","각 문단 300자 이상(띄어쓰기 포함). 연결 설명 1 + 반론 보강 1 + 표현 1."],
+["서술형 대비: 다음 자료를 논거로 쓸 때의 문제를 지적하라. '우리 학과 단톡방 25명 중 80%가 AI 과제 허용에 찬성 → 대학생 대부분이 찬성'","객관성 부족(표본이 작고 특정 학과에 치우침)과 일부 ≠ 전체의 성급한 일반화. 조사 대상·규모·방법이 명시된 전국 단위 조사(예: KRIVET 726명)로 바꾸고 대상·규모를 함께 적어야 한다."]
+];
+document.getElementById('q').innerHTML=qs.map((x,i)=>`<details><summary>Q${i+1}. ${x[0]}</summary><div>${x[1]}</div></details>`).join('');
+}
+</script>
+</body>
+</html>

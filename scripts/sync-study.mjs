@@ -4,7 +4,7 @@
 //   study/<파일>.html          → study-<파일 이름>          (2026-1학기)
 //   study/2026-2/<파일>.html   → study-2026-2-<파일 이름>   (폴더 이름 = 학기)
 // - 학기는 course.semester('2026-2학기')에, 기록 날짜는 그 학기 시작 달(1학기 3월, 2학기 9월)
-// - 정리 페이지 원본은 public/study/ 로 같은 폴더 구조 그대로 복사 → 사이트 주소 /study/<경로>.html 에서 그대로 열림
+// - 정리 페이지 원본(+ 그림 등 자료)은 public/study/ 로 같은 폴더 구조 그대로 복사 → 사이트 주소 /study/<경로>.html 에서 그대로 열림
 // - 이 스크립트가 만든 기록(source.type: import, ref가 공부정리 저장소)만 다시 씀. 직접 만든 기록은 건드리지 않음
 // - 공부정리에서 지운 페이지는 기록·복사본도 지움
 import fs from 'node:fs';
@@ -65,10 +65,18 @@ const isOurs = (dir) => {
 // study/ 아래 모든 .html (하위 폴더 포함), 경로는 '/' 구분
 const walk = (dir, base = '') =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
-    d.isDirectory() ? walk(path.join(dir, d.name), `${base}${d.name}/`) : d.name.endsWith('.html') ? [`${base}${d.name}`] : [],
+    d.isDirectory() ? walk(path.join(dir, d.name), `${base}${d.name}/`) : [`${base}${d.name}`],
   );
-const files = walk(path.join(src, 'study')).sort();
+// 정리 페이지가 쓰는 그림 등 (html 외) 공개 가능한 자료만 같이 복사
+const ASSET = /\.(webp|png|jpe?g|gif|svg|css|js)$/i;
+const allFiles = walk(path.join(src, 'study')).sort();
+const files = allFiles.filter((f) => f.endsWith('.html'));
+const assets = allFiles.filter((f) => ASSET.test(f));
 fs.mkdirSync(PUB, { recursive: true });
+for (const f of assets) {
+  fs.mkdirSync(path.dirname(path.join(PUB, f)), { recursive: true });
+  fs.copyFileSync(path.join(src, 'study', f), path.join(PUB, f));
+}
 const keep = new Set();
 let changed = 0;
 
@@ -87,7 +95,7 @@ for (const f of files) {
   const title = first(/<h1[^>]*>([\s\S]*?)<\/h1>/i, html) || first(/<title>([\s\S]*?)<\/title>/i, html) || f;
   const desc = first(/<meta\s+name="(?:claude:search|description)"\s+content="([^"]*)"/i, html);
   const sections = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => decode(m[1].replace(/<small[\s\S]*?<\/small>/i, ''))).filter(Boolean);
-  const subject = title.replace(/\s*(기말|중간)?\s*정리$/, '').replace(/\s*\d+~\d+(장|주차)$/, '').trim();
+  const subject = title.replace(/\s*(기말|중간)?\s*(정리|연습문제)$/, '').replace(/\s*\d+~\d+(장|주차)$/, '').replace(/[\s·:-]+$/, '').trim();
   const added = addedOn(`study/${f}`);
   const sem = semesterOf(f);
   const data = {
@@ -129,11 +137,13 @@ for (const d of fs.readdirSync(EXP_DIR)) {
   changed++;
   console.log(`삭제: ${d}`);
 }
-for (const f of walk(PUB)) if (!files.includes(f)) fs.rmSync(path.join(PUB, f));
-// 비게 된 하위 폴더 정리
-for (const d of fs.readdirSync(PUB, { withFileTypes: true })) {
-  const p = path.join(PUB, d.name);
-  if (d.isDirectory() && fs.readdirSync(p).length === 0) fs.rmdirSync(p);
-}
+const copied = new Set([...files, ...assets]);
+for (const f of walk(PUB)) if (!copied.has(f)) fs.rmSync(path.join(PUB, f));
+// 비게 된 하위 폴더 정리 (안쪽부터)
+const prune = (dir) => {
+  for (const d of fs.readdirSync(dir, { withFileTypes: true })) if (d.isDirectory()) prune(path.join(dir, d.name));
+  if (dir !== PUB && fs.readdirSync(dir).length === 0) fs.rmdirSync(dir);
+};
+prune(PUB);
 
 console.log(`공부정리 ${files.length}개 확인, 바뀐 기록 ${changed}개`);
