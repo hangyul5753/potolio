@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일반물리학 1~7장 정리</title>
+<meta name="claude:search" content="일반물리학 1장~7장(단위와 벡터, 일차원·이차원 운동, 뉴턴의 운동법칙, 에너지, 운동량과 충돌, 회전 운동과 중력)을 장별로 정리한 공부 노트. 공식, 슬라이드 예제 풀이, 시험 포인트, 접히는 자가점검 문제가 있다. 역학 요약, 치트시트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mut:light-dark(#5b5f6b,#a3a6b8);--acc:light-dark(#0b4fa8,#8fb6ff);--pale:light-dark(#eef0ff,#171a33);--line:light-dark(#dfe1ea,#2a2d45);--band:#0b4fa8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}
+header{background:var(--band);color:#fff}
+.hero{max-width:1240px;margin:auto;padding:40px 20px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+h1{font:600 clamp(32px,5vw,50px)/1.05 Spectral,"Noto Sans KR",serif;margin:0 0 14px}
+.hero p{margin:0 0 10px;max-width:34em;color:#dfe3ff}
+.hero svg{width:100%;height:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:auto;padding:8px 16px;white-space:nowrap}
+nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--pale);outline:none}
+@media(max-width:900px){nav{position:static}.hero{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1240px;margin:auto;padding:8px 20px 60px}
+section{padding:36px 0 12px;border-bottom:1px solid var(--line)}
+h2{font:600 clamp(26px,3.4vw,36px)/1.15 Spectral,"Noto Sans KR",serif;margin:0 0 6px}
+h2 small{display:block;font:400 15px/1.4 "Noto Sans KR",sans-serif;color:var(--mut);margin-top:6px}
+h3{font-size:18px;margin:26px 0 8px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 36px}
+.box{background:var(--pale);border-radius:12px;padding:14px 18px;margin:10px 0}
+.exam{border-left:4px solid var(--acc);background:var(--pale);padding:12px 18px;margin:18px 0;border-radius:0 12px 12px 0}
+.exam b{color:var(--acc)}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details[open] summary{margin-bottom:6px}
+.note{color:var(--mut);font-size:14px}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<style>pre{background:var(--pale);border-radius:10px;padding:12px 16px;overflow-x:auto;font:14.5px/1.5 ui-monospace,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}.hero p{color:#fff;opacity:.9}</style>
+<body>
+<header><div class="hero">
+<div>
+<h1>일반물리학 1~7장 정리</h1>
+<p>단위와 벡터에서 출발해 직선·포물체 운동, 뉴턴 법칙, 에너지, 운동량, 회전과 중력까지. 장마다 공식, 슬라이드 예제 풀이, 시험 포인트를 묶었습니다.</p>
+<p>2026-2 일반물리학 폴더의 Chapter 01~07 슬라이드 기준입니다. 15~20장(전기·자기)은 <a href="https://claude.ai/artifact/JyrW1CGAnxogDb7MAg3g5Q" style="color:#fff">따로 정리한 페이지</a>에 있습니다.</p>
+</div>
+<svg viewBox="0 0 420 260" role="img" aria-label="포물체 운동 궤적과 속도 성분">
+<line x1="20" y1="225" x2="405" y2="225" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<path d="M40 225 Q205 -45 370 225" fill="none" stroke="#fff" stroke-width="3.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+<circle cx="40" cy="225" r="7" fill="#ffd84d"/>
+<line x1="40" y1="225" x2="120" y2="225" stroke="#ffd84d" stroke-width="3"/>
+<line x1="40" y1="225" x2="40" y2="135" stroke="#ffd84d" stroke-width="3"/>
+<line x1="40" y1="225" x2="120" y2="135" stroke="#fff" stroke-width="3"/>
+<text x="58" y="216" fill="#ffd84d" font-size="15" font-family="Noto Sans KR,sans-serif">v₀cosθ</text>
+<text x="46" y="128" fill="#ffd84d" font-size="15" font-family="Noto Sans KR,sans-serif">v₀sinθ</text>
+<line x1="205" y1="90" x2="205" y2="225" stroke="#fff" stroke-opacity=".5" stroke-dasharray="4 5"/>
+<text x="212" y="160" fill="#fff" font-size="16" font-family="Noto Sans KR,sans-serif">h = v₀²sin²θ / 2g</text>
+<text x="150" y="250" fill="#fff" font-size="16" font-family="Noto Sans KR,sans-serif">R = v₀²sin2θ / g</text>
+<circle cx="205" cy="90" r="6" fill="#fff"/>
+</svg>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#c1">1장 단위·벡터</a><a href="#c2">2장 일차원 운동</a><a href="#c3">3장 이차원 운동</a><a href="#c4">4장 뉴턴 법칙</a><a href="#c5">5장 에너지</a><a href="#c6">6장 운동량</a><a href="#c7">7장 회전·중력</a><a href="#quiz">자가점검</a>
+</div></nav>
+
+<main>
+
+<section id="c1">
+<h2>1장 단위, 삼각함수, 벡터<small>SI 기본 단위, 차원 분석, 좌표계, 스칼라와 벡터, 벡터 성분</small></h2>
+<div class="grid">
+<div>
+<h3>1.1 표준과 SI 단위</h3>
+<ul>
+<li>SI 기본량 7개: 길이 m, 질량 kg, 시간 s, 온도 K, 전류 A, 광도 cd, 물질의 양 mol</li>
+<li>1 m = 빛이 진공에서 \(1/299\,792\,458\) s 동안 가는 거리 (1983년), \(c\approx3\times10^8\) m/s</li>
+<li>1 s = 세슘-133 복사 주기의 9 192 631 770배</li>
+<li>기본량(길이·질량·시간)과 유도량(넓이, 속력, 밀도 \(\rho=m/V\))</li>
+</ul>
+<h3>1.2 차원 분석</h3>
+<ul>
+<li>[길이]=L, [질량]=M, [시간]=T. 예: \([v]=L/T\), \([a]=L/T^2\)</li>
+<li>같은 차원끼리만 더하고 뺄 수 있고, 식의 양변 차원은 같아야 함</li>
+<li>예 1.1: \(v=v_0+at\) → \(L/T = L/T + (L/T^2)(T)\) 이므로 차원상 맞음</li>
+<li>예 1.2: \(a\propto v^n r^m\) → \(L/T^2 = L^{n+m}/T^n\) → \(n=2,m=-1\), 즉 \(a=v^2/r\)</li>
+</ul>
+</div>
+<div>
+<h3>1.3~1.5 좌표계와 벡터</h3>
+<ul>
+<li>직각좌표 \((x,y)\) ↔ 극좌표 \((r,\theta)\): \(x=r\cos\theta,\ y=r\sin\theta,\ r=\sqrt{x^2+y^2},\ \tan\theta=y/x\)</li>
+<li>θ는 +x축에서 반시계 방향이 양(+)</li>
+<li>스칼라: 크기만 (온도, 질량, 속력, 시간). 벡터: 크기와 방향 (변위, 속도, 힘, 전기장)</li>
+<li>크기와 방향이 같으면 같은 벡터 → 평행이동 가능. 덧셈은 교환법칙 성립, \(\vec A-\vec B=\vec A+(-\vec B)\)</li>
+<li>성분: \(A_x=A\cos\theta,\ A_y=A\sin\theta\), \(A=\sqrt{A_x^2+A_y^2}\)</li>
+<li>합: \(R_x=A_x+B_x,\ R_y=A_y+B_y\), 방향 \(\theta=\tan^{-1}(R_y/R_x)\) (사분면 확인)</li>
+<li>단위벡터: \(\vec A=A_x\hat i+A_y\hat j\), \(|\hat i|=|\hat j|=|\hat k|=1\)</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 차원 분석으로 식이 맞는지 판정하거나 지수 찾기(예 1.2), 벡터를 성분으로 쪼개 더한 뒤 크기·방향 구하기. \(\tan^{-1}\) 결과가 2·3사분면이면 180°를 더하는 것 잊지 않기.</div>
+</section>
+
+<section id="c2">
+<h2>2장 일차원 운동<small>변위·속도·가속도, 그래프 해석, 등가속도 운동, 자유낙하</small></h2>
+<div class="grid">
+<div>
+<h3>변위, 속도, 가속도</h3>
+<ul>
+<li>변위 \(\Delta x=x_f-x_i\) (벡터, ±), 경로 거리 \(d\) (스칼라, 항상 +)</li>
+<li>평균 속력 = 전체 거리/시간 (항상 +), 평균 속도 \(\bar v=\Delta x/\Delta t\) (±)</li>
+<li>순간 속도 \(v=\lim_{\Delta t\to0}\Delta x/\Delta t\) = x–t 그래프의 접선 기울기</li>
+<li>평균 가속도 \(\bar a=\Delta v/\Delta t\), 순간 가속도 = v–t 그래프의 접선 기울기</li>
+<li>v–t 그래프 아래 넓이 = 변위</li>
+</ul>
+<h3>자유낙하</h3>
+<ul>
+<li>공기 저항 무시, 중력만 받는 운동. \(g=9.80\) m/s², 위를 +로 잡으면 \(a=-g\)</li>
+<li>최고점에서 \(v=0\)이지만 가속도는 여전히 \(-g\)</li>
+<li>같은 높이로 돌아오면 속력은 처음과 같고 방향만 반대, 올라간 시간 = 내려온 시간</li>
+</ul>
+</div>
+<div>
+<h3>등가속도 운동 공식 (표 2.4)</h3>
+<div class="box">
+\[v=v_0+at\]
+\[\Delta x=v_0t+\tfrac12at^2\]
+\[v^2=v_0^2+2a\Delta x\]
+\[\Delta x=\tfrac12(v_0+v)t\quad(\bar v=\tfrac{v_0+v}2)\]
+</div>
+<p class="note">모르는 값과 없는 값을 보고 식을 고릅니다. 시간이 없으면 세 번째 식.</p>
+<h3>예제 풀이</h3>
+<ul>
+<li>예 2.4 (\(a=5,\ x=40\)): \(v=\sqrt{2\cdot5\cdot40}=20.0\) m/s, \(t=v/a=4.00\) s, 평균 속도 \(40/4=(0+20)/2=10.0\) m/s</li>
+<li>예 2.8 (60 m 건물, 위로 20 m/s): (a) \(t=20/9.8=2.04\) s (b) \(\Delta y=20^2/(2\cdot9.8)=20.4\) m → 지면에서 80.4 m (c) 4.08 s, \(-20.0\) m/s (d) \(-60=20t-4.9t^2\) → \(t=6.09\) s (e) \(t=5\): \(v=-29.0\) m/s, \(y=-22.5\) m</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 부호 약속(위 +, \(a=-g\))을 처음에 정하고 끝까지 유지. 근의 공식에서 음수 시간은 버리기. 최고점 \(v=0\) 조건, 왕복 대칭성.</div>
+</section>
+
+<section id="c3">
+<h2>3장 이차원 운동<small>2차원 변위·속도·가속도, 포물체 운동, 상대속도</small></h2>
+<div class="grid">
+<div>
+<h3>3.1 이차원 운동학</h3>
+<ul>
+<li>\(\vec v_{avg}=\Delta\vec r/\Delta t\), \(\vec a_{avg}=\Delta\vec v/\Delta t\)</li>
+<li>순간 속도 방향 = 경로의 접선 방향</li>
+<li>가속되는 세 경우: 속력이 변할 때, 방향만 변할 때(곡선 운동), 둘 다 변할 때</li>
+</ul>
+<h3>3.2 포물체 운동</h3>
+<ul>
+<li>수평 운동과 연직 운동은 서로 독립 (총을 쏘는 순간 떨어뜨린 표적도 맞음)</li>
+<li>x: \(a_x=0\), \(v_x=v_0\cos\theta\) 일정, \(x=v_0\cos\theta\,t\)</li>
+<li>y: \(a_y=-g\), \(v_y=v_0\sin\theta-gt\), \(y=v_0\sin\theta\,t-\tfrac12gt^2\)</li>
+</ul>
+<div class="box">같은 높이로 떨어질 때<br>
+최고점 시간 \(t_A=\dfrac{v_0\sin\theta}{g}\), 최대 높이 \(h=\dfrac{v_0^2\sin^2\theta}{2g}\)<br>
+수평 도달 거리 \(R=\dfrac{v_0^2\sin2\theta}{g}\) (45°에서 최대, θ와 90°−θ는 같은 R)</div>
+</div>
+<div>
+<h3>예제 풀이</h3>
+<ul>
+<li>예 3.1 (고도 125 m, 40 m/s 수평): \(t=\sqrt{2\cdot125/9.8}=5.05\) s, 수평거리 202 m, \(v_x=40.0,\ v_y=-49.5\) m/s, 수평 아래 51.1°</li>
+<li>예 3.4 (45 m 옥상, 20 m/s, 30°): \(v_x=17.3,\ v_{y0}=10.0\). \(-45=10t-4.9t^2\) → \(t=4.22\) s, 충돌 속력 35.9 m/s, 수평거리 73.1 m</li>
+<li>보충예제 (수평으로 v, 높이 h): \(t=\sqrt{2h/g}\), 속력 \(\sqrt{v^2+2gh}\)</li>
+</ul>
+<h3>3.3 상대속도</h3>
+<ul>
+<li>\(\vec v_{AE}=\vec v_{AB}+\vec v_{BE}\) (A의 지면 기준 속도 = A의 B 기준 속도 + B의 지면 기준 속도)</li>
+<li>강 건너기: 배 속도와 물 흐름 속도를 벡터로 더함. 수직으로 건너려면 상류 쪽으로 비스듬히</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> x, y를 따로 풀고 시간 \(t\)로 연결. 높이가 다른 포물체(예 3.4)는 \(R\) 공식을 쓰면 안 됨. 충돌 속력은 성분 합성 또는 에너지 보존으로 검산.</div>
+</section>
+
+<section id="c4">
+<h2>4장 뉴턴의 운동법칙<small>힘, 세 법칙, 중력과 무게, 수직항력, 마찰력, 장력, 응용</small></h2>
+<div class="grid">
+<div>
+<h3>4.1 힘</h3>
+<ul>
+<li>접촉력 vs 장힘(원격, 패러데이가 도입). 기본 힘 4가지: 강력, 전자기력, 약력, 중력</li>
+<li>두 힘이 수직이면 \(F=\sqrt{F_1^2+F_2^2}\), \(\theta=\tan^{-1}(F_1/F_2)\)</li>
+</ul>
+<h3>4.2 세 법칙</h3>
+<ul>
+<li>제1법칙(관성): 알짜힘이 0이면 속도 일정. 관성 기준틀에서 성립. 질량 = 관성의 크기</li>
+<li>제2법칙: \(\sum\vec F=m\vec a\), 성분별 \(\sum F_x=ma_x\) … 1 N = 1 kg·m/s²</li>
+<li>제3법칙: \(\vec F_{12}=-\vec F_{21}\), 크기 같고 방향 반대, <b>서로 다른 물체</b>에 작용하므로 상쇄되지 않음</li>
+<li>만유인력 \(F=G\dfrac{m_1m_2}{r^2}\), \(G=6.67\times10^{-11}\). 무게 \(w=mg\), \(g=GM_E/r^2\)</li>
+</ul>
+<h3>4.3~4.4 수직항력, 마찰력, 장력</h3>
+<ul>
+<li>수평면: \(n=mg\). 위로 \(\theta\) 당김: \(n=mg-F\sin\theta\). 아래로 밀면: \(n=mg+F\sin\theta\)</li>
+<li>경사면 θ: \(n=mg\cos\theta\), 경사 방향 성분 \(mg\sin\theta\)</li>
+<li>엘리베이터 가속 \(a\)(위 +): \(n=m(g+a)\)</li>
+<li>운동 마찰 \(f_k=\mu_kn\) (운동 반대 방향), 정지 마찰 \(f_s\le\mu_sn\), 보통 \(\mu_s>\mu_k\)</li>
+<li>가벼운 줄의 장력은 어디서나 같음</li>
+</ul>
+</div>
+<div>
+<h3>풀이 순서</h3>
+<ol>
+<li>그림 → 힘에 이름 붙이기</li>
+<li>물체별 자유물체도, 좌표축 선택 (경사면은 면에 평행하게)</li>
+<li>\(\sum F_x=ma_x,\ \sum F_y=ma_y\)</li>
+<li>미지수 풀고 수치 대입. 평형이면 \(a=0\)</li>
+</ol>
+<h3>예제 풀이</h3>
+<ul>
+<li>예 4.1 에어보트: \(a=700/350=2.00\) m/s², 10 m/s까지 5.00 s, 엔진 끈 뒤 감속 \(100/100=1\) m/s² → 저항력 350 N</li>
+<li>예 4.4: 질량 3배, 반지름 2배 → \(w_X=\frac{3}{4}w_E\)</li>
+<li>예 4.5 스케이터: 남자 \(+1.00\) m/s², 여자에게 \(-75.0\) N, 여자 \(-1.50\) m/s²</li>
+<li>예 4.7 썰매(30°, 70 N): \(T=70\sin30°=35.0\) N, \(n=70\cos30°=60.6\) N</li>
+<li>예 4.8: \(m=300/9.8=30.6\) kg, \(a=0.490\) m/s², 2 s 동안 0.980 m</li>
+<li>예 4.9 (30°, 10 m): \(a=g\sin30°=4.90\), \(t=2.02\) s, \(v=9.90\) m/s</li>
+<li>예 4.10 (40 N 물고기): 위로 2 m/s² → 48.2 N, 아래로 → 31.8 N, 자유낙하 → 0</li>
+<li>예 4.11 하키 퍽: \(a=20^2/200=2.00\), \(\mu_k=2/9.8=0.204\)</li>
+<li>애트우드: \(a=\dfrac{(m_2-m_1)g}{m_1+m_2},\ T=\dfrac{2m_1m_2g}{m_1+m_2}\)</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 자유물체도와 수직항력 구하기(각도 있는 당김, 경사면, 엘리베이터). 작용·반작용 쌍과 "한 물체에 작용하는 평형 힘"을 구분하는 개념 문제. 마찰 계수 구하기(예 4.11), 애트우드 기계.</div>
+</section>
+
+<section id="c5">
+<h2>5장 에너지<small>일, 운동에너지와 일-에너지 정리, 보존력, 중력·탄성 퍼텐셜 에너지, 에너지 보존</small></h2>
+<div class="grid">
+<div>
+<h3>5.1 일</h3>
+<ul>
+<li>\(W=Fd\cos\theta\) (θ: 힘과 변위 사이 각), 단위 J = N·m</li>
+<li>힘 ⟂ 변위 → \(W=0\) (수직항력, 등속 원운동의 구심력). 마찰력의 일은 음(−)</li>
+</ul>
+<h3>5.2 운동에너지</h3>
+<ul>
+<li>\(KE=\tfrac12mv^2\)</li>
+<li>일-에너지 정리 \(W_{net}=\Delta KE\)</li>
+<li>보존력(경로 무관: 중력, 용수철) vs 비보존력(마찰, 공기저항)</li>
+<li>\(W_{nc}=\Delta KE+\Delta PE\)</li>
+</ul>
+<h3>5.3~5.4 퍼텐셜 에너지</h3>
+<ul>
+<li>중력 \(PE=mgy\) (기준점은 자유), \(W_g=-\Delta PE\)</li>
+<li>훅의 법칙 \(F_s=-kx\), 탄성 \(PE_s=\tfrac12kx^2\)</li>
+<li>역학적 에너지 보존 (\(W_{nc}=0\)): \(KE_i+PE_i=KE_f+PE_f\)</li>
+<li>5.5: 고립계의 전체 에너지는 보존. 역학적 에너지가 줄면 내부에너지(열) 등으로 전환</li>
+</ul>
+</div>
+<div>
+<h3>예제 풀이</h3>
+<ul>
+<li>예 5.1 (120 N, 5 m): (a) 600 J (b) 30°면 \(120\cos30°\cdot5=520\) J (c) 마찰 45 N × 6 m → \(-270\) J</li>
+<li>예 5.2 (\(\mu_k=0.200\)): (a) \(n=490\) N, \(W_f=-490\) J, \(W_{net}=110\) J (b) \(n=490-60=430\) N, \(W_f=-430\) J, \(W_{net}\approx90\) J</li>
+<li>예 5.5 다이빙(10 m): 5 m 지점 \(\sqrt{2g\cdot5}=9.90\) m/s, 수면 14.0 m/s (질량 무관)</li>
+<li>예 5.6 메뚜기(45°, 높이 h): \(h=\dfrac{v_i^2\sin^245°}{2g}\) → \(v_i=2\sqrt{gh}\)</li>
+<li>예 5.7 (4 kg, \(k=400\), 6 cm): (a) \(v=x\sqrt{k/m}=0.600\) m/s (b) 3 cm에서 0.520 m/s (c) \(\mu_k=0.150\)이면 \(f=5.88\) N, \(\tfrac12kx^2-fx=0.72-0.353\) → 0.428 m/s</li>
+<li>예 5.9 (\(k=625\), 10 cm, 0.5 kg, 30°): \(\tfrac12kx^2=3.125\) J \(=mgh\) → \(h=0.638\) m, \(d=h/\sin30°=1.28\) m, 절반 높이에서 2.50 m/s</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 각도 있는 힘의 일과 마찰이 바뀐 수직항력(예 5.2 b). 에너지 보존으로 속력 구하기(질량이 지워지는지 확인). 용수철 + 마찰 + 경사면 결합 문제(예 5.7, 5.9).</div>
+</section>
+
+<section id="c6">
+<h2>6장 운동량, 충격량, 충돌<small>선운동량, 충격량-운동량 정리, 운동량 보존, 충돌의 종류, 로켓 추진</small></h2>
+<div class="grid">
+<div>
+<h3>6.1 운동량과 충격량</h3>
+<ul>
+<li>\(\vec p=m\vec v\) (kg·m/s, 벡터), \(KE=\dfrac{p^2}{2m}\)</li>
+<li>\(\vec F_{net}=\Delta\vec p/\Delta t\)</li>
+<li>충격량 \(\vec I=\vec F\Delta t=\Delta\vec p\) (충격량-운동량 정리), F–t 그래프 넓이</li>
+<li>충돌 시간을 늘리면(에어백, 범퍼) 같은 \(\Delta p\)에서 평균 힘이 작아짐</li>
+</ul>
+<h3>6.2 운동량 보존</h3>
+<ul>
+<li>알짜 외력이 0인 고립계: \(m_1v_{1i}+m_2v_{2i}=m_1v_{1f}+m_2v_{2f}\)</li>
+</ul>
+<h3>6.3 충돌</h3>
+<div class="scroll"><table>
+<thead><tr><th>종류</th><th>운동량</th><th>운동에너지</th></tr></thead>
+<tbody>
+<tr><td>탄성</td><td>보존</td><td>보존</td></tr>
+<tr><td>비탄성</td><td>보존</td><td>감소</td></tr>
+<tr><td>완전 비탄성 (붙음)</td><td>보존</td><td>최대 감소</td></tr>
+</tbody></table></div>
+<ul>
+<li>완전 비탄성: \(v_f=\dfrac{m_1v_{1i}+m_2v_{2i}}{m_1+m_2}\)</li>
+<li>1차원 탄성: \(v_{1i}-v_{2i}=-(v_{1f}-v_{2f})\) (상대속도 크기 같고 방향 반대)</li>
+</ul>
+</div>
+<div>
+<h3>6.4 로켓 추진</h3>
+<ul>
+<li>\(v_f-v_i=v_e\ln\dfrac{M_i}{M_f}\)</li>
+<li>추진력 \(=v_e\left|\dfrac{dM}{dt}\right|\)</li>
+</ul>
+<h3>예제 풀이</h3>
+<ul>
+<li>예 6.2 범퍼: \(I=1500\,(5-(-15))=3.00\times10^4\) kg·m/s, \(F_{av}=I/0.150=2.00\times10^5\) N (+x)</li>
+<li>예 6.3 궁사: \(0=0.030\cdot50+60\,v\) → \(v=-0.0250\) m/s</li>
+<li>예 6.4 트럭·소형차: \(v_f=(30000-15000)/3000=5.00\) m/s, \(\Delta v\): 트럭 \(-10.0\), 소형차 \(+20.0\) m/s, \(\Delta KE=-3.00\times10^5\) J</li>
+<li>예 6.5 탄동진자: 충돌 직후 \(V=\sqrt{2gh}=0.990\) m/s, 총알 \(v=\frac{1.000}{0.005}V=198\) m/s (충돌은 운동량, 상승은 에너지)</li>
+<li>예 6.7 SSTO: (a) \(5000\ln10=1.15\times10^4\) m/s (b) 연료 \(9\times10^4\) kg / 300 s = 300 kg/s → 추진력 \(1.50\times10^6\) N (c) \(a=(1.5\times10^6-9.8\times10^5)/10^5=5.20\) m/s²</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 충격량으로 평균 힘 구하기(튀어나올 때 속도 부호 주의). 완전 비탄성 충돌 후 속도와 에너지 손실. 탄동진자는 두 단계로 나눠 풀기.</div>
+</section>
+
+<section id="c7">
+<h2>7장 회전 운동과 중력<small>각변위·각속도·각가속도, 등각가속도, 접선·구심 가속도, 원운동의 힘, 만유인력</small></h2>
+<div class="grid">
+<div>
+<h3>7.1~7.2 회전 운동학</h3>
+<ul>
+<li>라디안: \(\theta=s/r\), 1 rev = \(2\pi\) rad = 360°</li>
+<li>\(\omega=\Delta\theta/\Delta t\) (rad/s), \(\alpha=\Delta\omega/\Delta t\) (rad/s²). 강체 안 모든 점은 같은 ω, α</li>
+</ul>
+<div class="scroll"><table>
+<thead><tr><th>직선 운동</th><th>회전 운동 (α 일정)</th></tr></thead>
+<tbody>
+<tr><td>\(v=v_0+at\)</td><td>\(\omega=\omega_0+\alpha t\)</td></tr>
+<tr><td>\(\Delta x=v_0t+\frac12at^2\)</td><td>\(\Delta\theta=\omega_0t+\frac12\alpha t^2\)</td></tr>
+<tr><td>\(v^2=v_0^2+2a\Delta x\)</td><td>\(\omega^2=\omega_0^2+2\alpha\Delta\theta\)</td></tr>
+</tbody></table></div>
+<h3>7.3 접선·구심 가속도</h3>
+<ul>
+<li>\(v_t=r\omega\), \(a_t=r\alpha\)</li>
+<li>구심 가속도 \(a_c=\dfrac{v^2}{r}=r\omega^2\) (중심 방향)</li>
+<li>전체 가속도 \(a=\sqrt{a_t^2+a_c^2}\)</li>
+</ul>
+<h3>7.4 원운동의 힘</h3>
+<ul>
+<li>\(F_c=ma_c=m\dfrac{v^2}{r}\). 구심력은 새로운 힘이 아니라 장력·마찰·중력 등이 그 역할</li>
+<li>평평한 커브: \(\mu_s mg\ge mv^2/r\) → \(\mu_s=v^2/(rg)\)</li>
+<li>수직 원 최고점 최저 속력: \(mg=mv^2/R\) → \(v=\sqrt{gR}\)</li>
+</ul>
+</div>
+<div>
+<h3>7.5 만유인력</h3>
+<ul>
+<li>\(F=G\dfrac{m_1m_2}{r^2}\), \(G=6.67\times10^{-11}\) N·m²/kg² (역제곱 법칙)</li>
+<li>구는 질량이 중심에 모인 것처럼 취급</li>
+<li>중력장 \(g=F_g/m=GM/r^2\). 지표: \(g=GM_E/R_E^2\approx9.8\) m/s²</li>
+<li>높이 h: \(g=\dfrac{GM_E}{(R_E+h)^2}\)</li>
+</ul>
+<h3>예제 풀이</h3>
+<ul>
+<li>예 7.1 헬리콥터: 360 rpm = \(12\pi=37.7\) rad/s, 300 s 동안 호 길이 \(2\cdot37.7\cdot300=2.26\times10^4\) m, 26 rev/3.6 s → 45.4 rad/s</li>
+<li>예 7.2 (\(\alpha=4,\omega_0=2\)): 2 s 동안 12.0 rad = 1.91 rev, \(\omega=10.0\) rad/s, 20 rad/s까지 37.5 rad = 5.97 rev</li>
+<li>예 7.3 CD: \(\alpha=60\) rad/s², 7.5 rad, \(v_t=0.08\cdot30=2.4\) m/s, \(a_t=4.8\) m/s²</li>
+<li>예 7.5 경주장(r=400 m, 50 m/s): \(a_c=6.25\), \(\omega=0.125\) rad/s, \(a_t=4.00\), \(a=7.42\) m/s²</li>
+<li>연습 7 (5 kg, 0.5 rev/s, 0.8 m): \(v_t=2.51\) m/s, \(a_c=7.90\) m/s², \(T_{max}=100\) N → \(v_{max}=4.00\) m/s</li>
+<li>예 7.6: \(\mu_s=20^2/(100\cdot9.8)=0.408\)</li>
+<li>예 7.8 롤러코스터: 최고점 \(\sqrt{gR}\), 최저점 \(\sqrt{5gR}\), 바닥 수직항력 \(6mg\)</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> rpm → rad/s 변환(\(\times2\pi/60\)), 선운동–회전운동 대응식. 구심력 역할을 하는 힘 찾기(마찰 계수, 최대 장력, 롤러코스터 최고점). 행성의 질량·반지름이 바뀔 때 g나 무게의 비율.</div>
+</section>
+
+<section id="quiz">
+<h2>자가점검 15문항<small>슬라이드 예제와 같은 유형입니다. 풀고 나서 펼쳐 확인하세요. g = 9.8 m/s².</small></h2>
+<div id="qs"></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const Q=[["\\(x\\)는 길이, \\(v\\)는 속도, \\(t\\)는 시간일 때 식 \\(x=vt^2\\)은 차원상 맞는가?", "틀림. 우변 차원은 \\((L/T)\\cdot T^2=LT\\)라 좌변 \\(L\\)과 다릅니다."], ["\\(\\vec A=3\\hat i-4\\hat j\\) (m)의 크기와 방향은?", "크기 5.00 m, 방향 +x축에서 \\(-53.1°\\) (4사분면)"], ["30.0 m/s로 달리던 차가 \\(-6.00\\) m/s²로 감속해 멈출 때까지 거리와 시간은?", "\\(\\Delta x=v_0^2/(2|a|)=75.0\\) m, \\(t=5.00\\) s"], ["공을 14.7 m/s로 연직 위로 던졌다. 최대 높이와 손으로 돌아오는 시간은?", "\\(h=14.7^2/19.6=11.0\\) m, 올라가는 데 1.50 s이므로 왕복 3.00 s"], ["평지에서 30.0 m/s, 30.0°로 쏜 포물체의 수평 도달 거리와 최대 높이는?", "\\(R=v_0^2\\sin60°/g=79.5\\) m, \\(h=v_0^2\\sin^230°/2g=11.5\\) m"], ["높이 20.0 m 절벽에서 수평으로 15.0 m/s로 던진 돌의 비행 시간과 수평 거리는?", "\\(t=\\sqrt{2h/g}=2.02\\) s, \\(x=15\\times2.02=30.3\\) m"], ["마찰 없는 바닥의 10.0 kg 상자를 수평 위 37°로 50.0 N 당긴다(sin37°=0.6). 가속도와 수직항력은?", "\\(a=50\\cdot0.8/10=4.00\\) m/s², \\(n=mg-F\\sin\\theta=98-30=68.0\\) N"], ["37° 경사면(\\(\\mu_k=0.25\\))을 미끄러져 내려가는 물체의 가속도는? (sin37°=0.6, cos37°=0.8)", "\\(a=g(\\sin\\theta-\\mu_k\\cos\\theta)=9.8(0.6-0.2)=3.92\\) m/s²"], ["60.0 kg인 사람이 아래로 2.00 m/s²로 가속하는 엘리베이터 안 저울 위에 있다. 저울 눈금(N)은?", "\\(n=m(g-a)=60\\times7.8=468\\) N"], ["2.00 kg 물체가 3.00 m/s로 움직이다 알짜일 16.0 J을 받았다. 나중 속력은?", "\\(KE_f=9+16=25\\) J → \\(v=5.00\\) m/s"], ["\\(k=200\\) N/m 용수철을 10.0 cm 압축해 0.500 kg 물체를 마찰 없이 발사했다. 발사 속력은?", "\\(\\tfrac12kx^2=\\tfrac12mv^2\\) → \\(v=x\\sqrt{k/m}=0.1\\times20=2.00\\) m/s"], ["0.150 kg 공이 40.0 m/s로 날아와 반대 방향 50.0 m/s로 튀었다. 접촉 시간 0.0100 s일 때 평균 힘은?", "\\(I=0.15\\times90=13.5\\) kg·m/s → \\(F=1.35\\times10^3\\) N (튀어나간 방향)"], ["4.00 m/s로 움직이던 3.00 kg 물체가 정지한 1.00 kg 물체에 붙었다. 나중 속도와 운동에너지 손실은?", "\\(v_f=12/4=3.00\\) m/s, \\(KE\\): 24.0 → 18.0 J, 손실 6.00 J"], ["120 rpm으로 돌던 바퀴가 일정하게 감속해 4.00 s 만에 멈췄다. 각가속도와 회전수는?", "\\(\\omega_0=4\\pi=12.6\\) rad/s, \\(\\alpha=-\\pi=-3.14\\) rad/s², \\(\\Delta\\theta=\\frac12\\omega_0t=8\\pi\\) rad = 4.00 rev"], ["질량이 지구의 2배, 반지름이 2배인 행성 표면의 중력 가속도는?", "\\(g\\propto M/R^2\\) → \\(2/4=\\frac12\\), 즉 4.90 m/s²"]];
+document.getElementById('qs').innerHTML=Q.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary>${q[1]}</details>`).join('');
+const go=()=>{try{renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false})}catch(e){}};
+if(window.renderMathInElement)go();else window.addEventListener('load',go);
+}
+</script>
+</body>
+</html>

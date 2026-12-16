@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>자기계발과 미래설계2 정리</title>
+<meta name="claude:search" content="자기계발과 미래설계2 학습자료 1~6(문제해결과 역량개발, 문제해결 과정과 로직 트리, 비판적 사고와 논증, 창의적 사고 기법, 의사소통과 갈등관리, 협력)을 정리한 공부 노트. 표, 시험 포인트, 접히는 자가점검 문제가 있다. 4C 역량 요약.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mut:light-dark(#5b5f6b,#a3a6b8);--acc:light-dark(#8a5a00,#ffc457);--pale:light-dark(#eef0ff,#171a33);--line:light-dark(#dfe1ea,#2a2d45);--band:#8a5a00}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}
+header{background:var(--band);color:#fff}
+.hero{max-width:1240px;margin:auto;padding:40px 20px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+h1{font:600 clamp(32px,5vw,50px)/1.05 Spectral,"Noto Sans KR",serif;margin:0 0 14px}
+.hero p{margin:0 0 10px;max-width:34em;color:#dfe3ff}
+.hero svg{width:100%;height:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:auto;padding:8px 16px;white-space:nowrap}
+nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--pale);outline:none}
+@media(max-width:900px){nav{position:static}.hero{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1240px;margin:auto;padding:8px 20px 60px}
+section{padding:36px 0 12px;border-bottom:1px solid var(--line)}
+h2{font:600 clamp(26px,3.4vw,36px)/1.15 Spectral,"Noto Sans KR",serif;margin:0 0 6px}
+h2 small{display:block;font:400 15px/1.4 "Noto Sans KR",sans-serif;color:var(--mut);margin-top:6px}
+h3{font-size:18px;margin:26px 0 8px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 36px}
+.box{background:var(--pale);border-radius:12px;padding:14px 18px;margin:10px 0}
+.exam{border-left:4px solid var(--acc);background:var(--pale);padding:12px 18px;margin:18px 0;border-radius:0 12px 12px 0}
+.exam b{color:var(--acc)}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details[open] summary{margin-bottom:6px}
+.note{color:var(--mut);font-size:14px}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<style>pre{background:var(--pale);border-radius:10px;padding:12px 16px;overflow-x:auto;font:14.5px/1.5 ui-monospace,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}.hero p{color:#fff;opacity:.9}</style>
+<body>
+<header><div class="hero">
+<div>
+<h1>자기계발과 미래설계2 정리</h1>
+<p>문제해결 역량을 중심으로 문제의 유형과 해결 과정, 그리고 미래 역량 4C(비판적 사고, 창의적 사고, 의사소통, 협력)를 학습자료 6개 순서대로 묶었습니다.</p>
+<p>2026-2 자계미2 폴더의 학습자료 1~6(강의노트) 기준입니다.</p>
+</div>
+<svg viewBox="0 0 420 260" role="img" aria-label="문제해결 5단계와 4C 역량">
+<g font-family="Noto Sans KR,sans-serif" text-anchor="middle">
+<g fill="#fff" fill-opacity=".16" stroke="#fff" stroke-width="2">
+<rect x="14" y="30" width="74" height="60" rx="10"/><rect x="96" y="30" width="74" height="60" rx="10"/><rect x="178" y="30" width="74" height="60" rx="10"/><rect x="260" y="30" width="74" height="60" rx="10"/><rect x="342" y="30" width="66" height="60" rx="10"/>
+</g>
+<g fill="#fff" font-size="14"><text x="51" y="57">문제</text><text x="51" y="76">인식</text><text x="133" y="57">문제</text><text x="133" y="76">도출</text><text x="215" y="57">원인</text><text x="215" y="76">분석</text><text x="297" y="57">해결안</text><text x="297" y="76">개발</text><text x="375" y="57">실행</text><text x="375" y="76">평가</text></g>
+<g fill="#ffd84d"><circle cx="84" cy="180" r="44" fill-opacity=".9"/><circle cx="168" cy="180" r="44" fill-opacity=".7"/><circle cx="252" cy="180" r="44" fill-opacity=".55"/><circle cx="336" cy="180" r="44" fill-opacity=".4"/></g>
+<g fill="#1b1b1b" font-size="14" font-weight="700"><text x="84" y="176">비판적</text><text x="84" y="194">사고</text><text x="168" y="176">창의적</text><text x="168" y="194">사고</text><text x="252" y="185">의사소통</text><text x="336" y="185">협력</text></g>
+</g>
+</svg>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#d1">1 문제해결과 역량</a><a href="#d2">2 문제해결 과정</a><a href="#d3">3 비판적 사고</a><a href="#d4">4 창의적 사고</a><a href="#d5">5 의사소통</a><a href="#d6">6 협력</a><a href="#quiz">자가점검</a>
+</div></nav>
+
+<main>
+
+<section id="d1">
+<h2>1. 문제해결과 역량개발<small>문제의 개념, 발생형·탐색형·설정형, 문제해결 기본요소 5가지, 요구역량 4C, 장애요인</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>대학에서는 지식 암기보다 응용·융합·소통·합리성, 즉 실질적 <b>역량</b>을 키워야 함</li>
+<li>문제 = 원하는 것(목표)과 실제 일어나는 것(현상)의 <b>차이</b></li>
+<li>문제해결 = "정해진 목표를 달성하기 위한 일련의 행위와 과정". 목표를 낮춰 해결하는 것보다 바람직한 해결을 지향</li>
+<li>"아무 문제 없다"는 현실 파악 부족이나 목표 부재일 수 있음 → 보이지 않는 문제를 찾는 문제의식</li>
+</ul>
+<h3>문제의 유형</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>유형</th><th>뜻</th><th>예</th></tr></thead>
+<tbody>
+<tr><td>발생형</td><td>유지되던 패턴에서 벗어난 문제, 눈에 보임. 원래대로 되돌리려 함</td><td>컴퓨터 고장, 매출 급감, 자살률 급증</td></tr>
+<tr><td>탐색형</td><td>현재를 개선·효율화하려는 문제, 기준이 높아짐. 잠재적이라 적극적으로 찾아야 함</td><td>"지난 학기 성적이 내 능력의 전부일까?"</td></tr>
+<tr><td>설정형</td><td>미래 조건을 상정할 때 생기는 문제. 개발형(목표·전략)과 회피형(위기·리스크)</td><td>"호감을 얻으려면?" / "여행 때 비가 오면?"</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>문제해결 기본요소 5</h3>
+<ol>
+<li>체계적인 교육 (심리적 타성·고정관념 극복)</li>
+<li>문제해결방법(모형)에 대한 지식</li>
+<li>문제 관련 분야의 지식과 경험</li>
+<li>도전의식과 끈기</li>
+<li>체계적·종합적 접근</li>
+</ol>
+<h3>요구역량 4C</h3>
+<ul>
+<li>비판적 사고: 합리적·성찰적 사고, 문제 인식의 출발점</li>
+<li>창의적 사고: 새 아이디어 생성. 없던 것보다 기존 것을 편집·융합·변형하는 것이 중요</li>
+<li>의사소통능력: 집단 문제해결에서 갈등 조율</li>
+<li>협력: 다양한 사람과 협동해 최고 성과를 내는 능력</li>
+</ul>
+<h3>문제해결 장애요인</h3>
+<ol>
+<li>문제 분석의 실패 (직관에 의존)</li>
+<li>고정관념</li>
+<li>쉽게 떠오르는 단순한 정보에 의존</li>
+<li>너무 많은 자료를 수집하려는 것</li>
+</ol>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 상황을 주고 발생형/탐색형/설정형 고르기(학습활동 1), 설정형의 개발형·회피형 구분, 기본요소 5가지와 장애요인 4가지.</div>
+</section>
+
+<section id="d2">
+<h2>2. 문제해결의 과정과 절차<small>5단계 문제처리과정, 로직 트리, MECE, What·Why 트리, 해결안 선정, 실행과 피드백</small></h2>
+<div class="grid">
+<div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>단계</th><th>내용</th></tr></thead>
+<tbody>
+<tr><td>① 문제 인식</td><td>전체 문제를 파악해 우선순위를 정하고 목표를 명확히</td></tr>
+<tr><td>② 문제 도출</td><td>선정 문제를 분해해 인과관계·구조 파악</td></tr>
+<tr><td>③ 원인 분석</td><td>핵심 문제의 근본 원인 도출</td></tr>
+<tr><td>④ 해결안 개발</td><td>해결안 도출 → 평가 → 최적안 선정</td></tr>
+<tr><td>⑤ 실행 및 평가</td><td>실행계획을 적용해 원인 제거, 피드백</td></tr>
+</tbody></table></div>
+<ul>
+<li>문제 인식 방법: 개인 진로라면 성찰·심리검사·조언, 조직이라면 설문·통계·인터뷰·문헌조사</li>
+<li>원인 파악 원칙: 현상이 아닌 본질, 한쪽이 아닌 다면적, 눈앞이 아닌 넓은 시야</li>
+</ul>
+</div>
+<div>
+<h3>로직 트리와 MECE</h3>
+<ul>
+<li>로직 트리: 과제를 나무 모양으로 분해·정리 (넓이와 깊이)</li>
+<li><b>MECE</b>(Mutually Exclusive, Collectively Exhaustive) = 중복과 누락이 없는 상태</li>
+<li>남/여로 나눔 ✔, 여자/노인/어린이 ✘(여자 어린이 중복, 성인 남자 누락), "160cm 이상/이하" ✘(160 중복) → "이상/미만" ✔</li>
+<li>주의: 전체 과제 명확히, 가지 수준 맞추기, 중복·누락 없이 합이 전체</li>
+<li>What 트리: 구성요소로 분해(문제 정의, 체크리스트) / Why 트리: "왜?"를 반복해 원인 탐색(인과관계가 핵심)</li>
+</ul>
+<h3>해결안과 실행</h3>
+<ul>
+<li>해결안 평가: 문제(what)·원인(why)·방법(how) 고려, 중요도와 실현가능성</li>
+<li>실행계획: 5W1H + 자원(인적·물적·예산·시간)</li>
+<li>Pilot test로 보완 후 전면 실시, 모니터링(목표 달성? 재발 없음? 기간·비용 준수? 새 문제?)</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 5단계 순서와 각 단계 설명 짝짓기, MECE 맞는/틀린 분류 판별, What 트리 vs Why 트리 용도.</div>
+</section>
+
+<section id="d3">
+<h2>3. 비판적 사고<small>듀이·글레이저의 정의, 구성요소(기술 7 + 태도 5), 명제와 논증, 자비의 원리, 연역·귀납, 적용 8원칙</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>존 듀이(1910): 성찰적 사고에서 출발. 믿음·지식을 근거에 비추어 적극적·지속적·주의 깊게 고찰. 수동적 수용과 대비되는 <b>능동적</b> 과정</li>
+<li>에드워드 글레이저(1941): 문제를 면밀히 따지려는 <b>경향</b> + 논리적 탐구·추론 방법에 관한 <b>지식</b> + 그것을 적용하는 기술. 실제로 사용하는 성향까지 가져야 함</li>
+</ul>
+<h3>비판적 사고 기술 7</h3>
+<ol>
+<li>사실과 의견 구별</li>
+<li>타당하고 충분한 근거로 주장·평가</li>
+<li>정보원의 신뢰성 비교, 믿을 만한 정보 선택</li>
+<li>다양한 관점으로 조망</li>
+<li>주장에 깔린 편견 탐지</li>
+<li>숨겨진 의미와 가정 확인</li>
+<li>문제 본질에 맞는 평가 준거 사용</li>
+</ol>
+<h3>비판적 태도 5</h3>
+<p>건전한 회의성, 지적 정직성, 객관성, 체계성, 철저성(속단의 유보)</p>
+</div>
+<div>
+<h3>추론과 논증</h3>
+<ul>
+<li>추론: 알고 있는 정보(전제)에서 결론을 이끄는 과정. 추론을 언어로 표현한 것이 <b>논증</b></li>
+<li>명제 = 참·거짓(진리값)을 가질 수 있는 문장. 의문문·명령문은 명제가 아님. 명제만이 논증의 재료</li>
+<li>논증 = 전제 + 결론. 전제 지시어 "왜냐하면, ~때문에", 결론 지시어 "그러므로, 따라서"</li>
+<li>자비의 원리: 전제가 빠져도 의도가 명확하면 좋은 논증이 되도록 보충해 이해</li>
+</ul>
+<div class="scroll"><table>
+<thead><tr><th></th><th>연역</th><th>귀납</th></tr></thead>
+<tbody>
+<tr><td>방향</td><td>일반 → 구체</td><td>구체 → 일반</td></tr>
+<tr><td>예</td><td>모든 사람은 죽는다 → 공자는 사람 → 공자는 죽는다(삼단논법)</td><td>참새·비둘기·앵무새가 난다 → 모든 조류는 난다</td></tr>
+<tr><td>특징</td><td>전제가 참이면 결론도 참</td><td>전제가 참이어도 결론이 거짓일 수 있음(타조)</td></tr>
+</tbody></table></div>
+<h3>적용 8원칙</h3>
+<p>문제를 정확히 읽기, 목적 파악, 시작점(당연한 전제) 재검토, 관련 정보 구별, 논리적·구체적 결론, 핵심 개념어로 정리, 함축 고려, 다양한 관점</p>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 명제 판별(사슴 ×, 3월은 33일 = 거짓 명제, 의문·명령 ×), 전제·결론 찾기, 연역/귀납 구분과 특징, 듀이와 글레이저 정의의 핵심어, 비판적 태도 5가지.</div>
+</section>
+
+<section id="d4">
+<h2>4. 창의적 사고<small>창의적 사고 능력 5가지, 창의적 문제해결, 확산적·수렴적 사고, 기법(브레인스토밍, 브레인라이팅, SCAMPER, PMI, ALU…)</small></h2>
+<div class="grid">
+<div>
+<h3>창의적 사고 능력</h3>
+<ol>
+<li>자유롭게 생각하는 능력</li>
+<li>질문할 줄 아는 능력</li>
+<li>시각을 바꾸어 보는 능력</li>
+<li>결합·조합의 융합(convergence) 능력</li>
+<li>문제를 발견하는 능력</li>
+</ol>
+<ul>
+<li>창의적 문제해결: 상황 인지 → 문제 발견 → 창의적 해결 방안 마련 → 실행. 동기, 지식·기능, 논리·분석적 사고가 통합될 때 나타남</li>
+<li><b>확산적 사고</b>: 광범위하게 탐색해 많은 아이디어 산출</li>
+<li><b>수렴적 사고</b>: 아이디어를 분석·평가해 최적안 선택·개선</li>
+</ul>
+</div>
+<div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>구분</th><th>기법</th><th>핵심</th></tr></thead>
+<tbody>
+<tr><td>확산</td><td>브레인스토밍</td><td>비판 금지, 자유롭게 많이</td></tr>
+<tr><td>확산</td><td>브레인라이팅</td><td>말 대신 글로, 6-3-5 기법(6명, 3개, 5분), 지배적 개인 영향 줄임</td></tr>
+<tr><td>확산</td><td>강제결합법</td><td>관계없는 것을 억지로 연결</td></tr>
+<tr><td>확산</td><td>SCAMPER</td><td>7가지 질문으로 다각적 사고</td></tr>
+<tr><td>확산</td><td>연꽃기법</td><td>연꽃 모양으로 아이디어 발산</td></tr>
+<tr><td>수렴</td><td>PMI</td><td>Plus(장점), Minus(단점), Interesting(흥미로운 점)을 철저히 분리</td></tr>
+<tr><td>수렴</td><td>ALU</td><td>Advantage, Limitation(+극복 방법), Unique Qualities</td></tr>
+<tr><td>수렴</td><td>평가행렬법</td><td>미리 정한 준거로 대안을 체계적으로 평가, 시간이 듦</td></tr>
+</tbody></table></div>
+<div class="box">SCAMPER: <b>S</b>ubstitute 대체 · <b>C</b>ombine 결합 · <b>A</b>dapt 적용 · <b>M</b>odify/Magnify/Minify 수정·확대·축소 · <b>P</b>ut to other use 다른 용도 · <b>E</b>liminate 제거 · <b>R</b>earrange/Reverse 재배치·거꾸로</div>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 기법을 확산/수렴으로 분류, SCAMPER 글자별 뜻과 예, PMI와 ALU 차이(ALU는 약점의 극복 방법까지), 6-3-5 기법.</div>
+</section>
+
+<section id="d5">
+<h2>5. 의사소통의 이해<small>정의와 어원, 언어·비언어, 공식·비공식, 의사소통 모형 7요소, 장애요인, 갈등관리 5방식, 공감</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>어원: 라틴어 communis(공통의, 공유) — community와 같은 뿌리</li>
+<li>정의: 두 사람 이상이 언어·비언어로 생각·감정·정보를 전달하고 <b>피드백</b>을 받으며 상호작용하는 과정</li>
+<li>대인: 언어적(말: 대화·발표 / 글: 회의록·보고서) + 비언어적(표정, 눈 맞춤, 제스처, 목소리, 공간)</li>
+<li>조직: 공식적(하향식 지시, 상향식 보고·제안, 수평식 협의) + 비공식적(그레이프바인, 루머, 잡담: 빠르지만 부정확, 응집력↑)</li>
+</ul>
+<h3>의사소통 모형</h3>
+<p>전달자 → 부호화 → 채널 → 해석 → 수신자 → 피드백, 전 과정에 장애(잡음)</p>
+<h3>장애요인</h3>
+<ul>
+<li>인지·심리적: 지각의 차이(선입견·고정관념), 신뢰 부족, 평가·조언 성향, 감정 상태</li>
+<li>물리적: 정보격차, 생략·누락, 타이밍, 정보 과중, 어의상 문제, 전문용어</li>
+</ul>
+</div>
+<div>
+<h3>갈등관리 5방식 (자신 관심 × 상대 관심)</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>방식</th><th>자신</th><th>상대</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td>통합</td><td>높음</td><td>높음</td><td>협동, 정보 교환, 모두 받아들일 해결 (가장 이상적)</td></tr>
+<tr><td>타협</td><td>중간</td><td>중간</td><td>주고받기, 차선책</td></tr>
+<tr><td>지배</td><td>높음</td><td>낮음</td><td>승패·경쟁, 제로섬, 강요</td></tr>
+<tr><td>양보</td><td>낮음</td><td>높음</td><td>관용, 자기희생</td></tr>
+<tr><td>회피</td><td>낮음</td><td>낮음</td><td>갈등 자체를 피함</td></tr>
+</tbody></table></div>
+<ul>
+<li>갈등: 목표·동기가 다른 사람들이 상호작용하며 상대가 내 목표를 좌절시킨다고 지각할 때 생기는 과정</li>
+<li>공감능력: 상대 감정을 정확히 지각하고, 그 입장에서 이해하고, 그것을 적절히 전달하는 능력. 통합방식의 기반</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 모형 요소 순서, 공식/비공식 예 구분, 장애요인 분류, 갈등관리 5방식을 관심 축으로 배치하기.</div>
+</section>
+
+<section id="d6">
+<h2>6. 협력<small>개방협력의 시대, 사회적 선호, 호혜적 이기심, 협력의 5가지 메커니즘, 공유자원 관리 원칙, 인재상, 자기혁신 지침</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>필요성: 자원을 공유하는 개방협력의 시대, 개인의 한계 극복, 집단 생명화</li>
+<li>사회적 선호: 협력에서 기쁨·도덕적 의무를 느끼고 무임승차자를 처벌하려 함</li>
+<li>호혜적 이기심: "내가 베풀면 다음에 돌아온다"는 신뢰. 눈앞 이익보다 장기 이익 → 신뢰 사회</li>
+</ul>
+<h3>협력의 5가지 메커니즘 (다차원 수준선택)</h3>
+<div class="scroll"><table class="stack">
+<thead><tr><th>메커니즘</th><th>한 줄</th></tr></thead>
+<tbody>
+<tr><td>직접 상호성</td><td>내가 너를 도우면 너도 나를 돕는다</td></tr>
+<tr><td>간접 상호성</td><td>내가 너를 도우면 누군가 나를 돕는다(평판)</td></tr>
+<tr><td>공간 선택</td><td>이웃·가까운 사람끼리 돕는다</td></tr>
+<tr><td>집단 선택</td><td>협력하는 집단이 이긴다</td></tr>
+<tr><td>혈연 선택</td><td>유전적으로 가까운 사람을 돕는다</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>협력의 조건 (공유자원 관리 원칙)</h3>
+<ol>
+<li>명확한 경계: 자원 범위와 사용자를 분명히</li>
+<li>사용·제공 규칙의 현지 부합성</li>
+<li>집합적 선택장치: 규칙에 영향받는 사람이 규칙 결정에 참여</li>
+<li>감시활동</li>
+<li>점증적 제재: 위반의 경중에 따라 단계적으로</li>
+<li>갈등해결 장치: 공동체 내부에서</li>
+<li>최소한의 자치권 보장</li>
+</ol>
+<h3>인재상과 자기혁신</h3>
+<ul>
+<li>과거 스펙형 인재(개인 스펙으로 우위 선점) → 미래 창조형 인재(융합과 협력으로 혁신)</li>
+<li>자기혁신 지침: ① 통합하라 ② 경험하라(칸트: 내용 없는 사고는 공허, 개념 없는 직관은 맹목) ③ 공감하라 ④ 팀을 구성하라 ⑤ 모호함을 포용하라 ⑥ 자꾸 실패하라</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 5가지 메커니즘 영어 문장과 짝짓기, 협력 조건(점증적 제재, 집합적 선택장치) 설명, 스펙형 vs 창조형 인재, 자기혁신 지침 순서.</div>
+</section>
+
+<section id="quiz">
+<h2>자가점검 14문항<small>학습자료 내용으로 만든 문제입니다. 답을 떠올린 뒤 펼쳐 확인하세요.</small></h2>
+<div id="qs"></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const Q=[["문제란 무엇이며, 문제해결은 어떻게 정의되는가?", "문제는 원하는 것(목표)과 실제 일어나는 것(현상) 사이의 차이. 문제해결은 정해진 목표를 달성하기 위한 일련의 행위와 과정"], ["학습활동 1의 상황을 유형으로 나누면? (1 친구의 갑작스러운 절교, 3 공기업 취업에 필요한 것 파악, 4 갑자기 늘어난 체중, 6 개강 후 용돈 부족 예상)", "1·4 발생형(패턴에서 벗어남), 3 설정형(개발형), 6 설정형(회피형, 미래 위험 상정). 2·5는 기준을 높이는 탐색형으로 볼 수 있음 (해설은 정리자 판단)"], ["문제해결 5단계를 순서대로 쓰면?", "문제 인식 → 문제 도출 → 원인 분석 → 해결안 개발 → 실행 및 평가"], ["MECE의 뜻과, \"키 160cm 이상 / 160cm 이하\" 분류가 MECE가 아닌 이유는?", "중복과 누락이 없는 상태. 160cm가 두 범주에 모두 포함되어 중복됨 → \"이상 / 미만\"으로 나눠야 함"], ["What 트리와 Why 트리는 각각 언제 쓰는가?", "What: 대상을 구성요소로 분해(문제 정의, 체크리스트). Why: \"왜?\"를 반복해 원인을 찾을 때(인과관계)"], ["다음 중 명제가 아닌 것은? (A 사슴 / B 2+2=4 / C 이번 주에 기말고사 있니? / D 3월은 33일까지 있다)", "A(문장이 아님), C(의문문이라 진리값 없음). D는 거짓인 명제"], ["연역 논증과 귀납 논증의 차이는?", "연역은 일반 → 구체, 전제가 참이면 결론도 참(삼단논법). 귀납은 구체 → 일반, 전제가 참이어도 결론이 거짓일 수 있음"], ["자비의 원리란?", "논증에 전제가 빠지는 등 미흡해도 말하려는 바가 명확하면, 그 사람 입장에서 좋은 논증이 되도록 보충해 이해하는 것"], ["비판적 사고의 태도(성향) 5가지는?", "건전한 회의성, 지적 정직성, 객관성, 체계성, 철저성(속단의 유보)"], ["확산적 사고와 수렴적 사고 기법을 각각 2개씩 들면?", "확산: 브레인스토밍, 브레인라이팅, 강제결합법, SCAMPER, 연꽃기법. 수렴: PMI, ALU, 평가행렬법"], ["SCAMPER에서 E와 R은 무엇인가?", "E = Eliminate(제거), R = Rearrange/Reverse(재배치·거꾸로 하기)"], ["갈등관리 방식 중 자신에 대한 관심은 높고 상대에 대한 관심은 낮은 방식은? 가장 이상적인 방식은?", "지배방식(승패·제로섬). 가장 이상적인 것은 통합방식"], ["의사소통 모형의 요소를 순서대로 쓰면?", "전달자 → 부호화 → 채널 → 해석 → 수신자 → 피드백 (+ 장애)"], ["협력의 메커니즘 중 \"I help you, somebody helps me\"는?", "간접 상호성"]];
+document.getElementById('qs').innerHTML=Q.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary>${q[1]}</details>`).join('');
+const go=()=>{try{renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false})}catch(e){}};
+if(window.renderMathInElement)go();else window.addEventListener('load',go);
+}
+</script>
+</body>
+</html>

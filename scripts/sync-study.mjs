@@ -1,7 +1,10 @@
 // 공부정리 저장소(hangyul5753/-)의 과목 정리 페이지 → '대학 생활·학습'(study) 기록
 // 사용: node scripts/sync-study.mjs <공부정리 저장소 폴더>
-// - <폴더>/study/*.html 하나 = 기록 하나 (content/experiences/study-<파일 이름>/index.md)
-// - 정리 페이지 원본은 public/study/ 로 복사 → 사이트 주소 /study/<파일>.html 에서 그대로 열림
+// - <폴더>/study/**/*.html 하나 = 기록 하나
+//   study/<파일>.html          → study-<파일 이름>          (2026-1학기)
+//   study/2026-2/<파일>.html   → study-2026-2-<파일 이름>   (폴더 이름 = 학기)
+// - 학기는 course.semester('2026-2학기')에, 기록 날짜는 그 학기 시작 달(1학기 3월, 2학기 9월)
+// - 정리 페이지 원본은 public/study/ 로 같은 폴더 구조 그대로 복사 → 사이트 주소 /study/<경로>.html 에서 그대로 열림
 // - 이 스크립트가 만든 기록(source.type: import, ref가 공부정리 저장소)만 다시 씀. 직접 만든 기록은 건드리지 않음
 // - 공부정리에서 지운 페이지는 기록·복사본도 지움
 import fs from 'node:fs';
@@ -19,6 +22,14 @@ if (!src || !fs.existsSync(path.join(src, 'study'))) {
 const site = YAML.parse(fs.readFileSync(path.join(ROOT, 'config', 'site.yaml'), 'utf8'));
 const pageUrl = (f) => `${site.site.replace(/\/$/, '')}${site.base === '/' ? '' : site.base}/study/${f}`;
 const PUB = path.join(ROOT, 'public', 'study');
+// study/ 바로 아래 파일의 학기 (공부정리 README 기준)
+const ROOT_SEMESTER = '2026-1';
+const SEMESTER_DIR = /^(\d{4})-([12])$/;
+const semesterOf = (rel) => {
+  const dir = path.posix.dirname(rel);
+  const m = SEMESTER_DIR.exec(dir === '.' ? ROOT_SEMESTER : dir.split('/')[0]);
+  return m ? { label: `${m[1]}-${m[2]}학기`, start: `${m[1]}-${m[2] === '1' ? '03' : '09'}` } : null;
+};
 
 const decode = (s) =>
   s
@@ -51,17 +62,23 @@ const isOurs = (dir) => {
   return data?.source?.type === 'import' && String(data?.source?.ref ?? '').startsWith(REPO);
 };
 
-const files = fs.readdirSync(path.join(src, 'study')).filter((f) => f.endsWith('.html')).sort();
+// study/ 아래 모든 .html (하위 폴더 포함), 경로는 '/' 구분
+const walk = (dir, base = '') =>
+  fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
+    d.isDirectory() ? walk(path.join(dir, d.name), `${base}${d.name}/`) : d.name.endsWith('.html') ? [`${base}${d.name}`] : [],
+  );
+const files = walk(path.join(src, 'study')).sort();
 fs.mkdirSync(PUB, { recursive: true });
 const keep = new Set();
 let changed = 0;
 
 for (const f of files) {
   const html = fs.readFileSync(path.join(src, 'study', f), 'utf8');
-  const slug = f.replace(/\.html$/, '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+  const slug = f.replace(/\.html$/, '').replace(/\//g, '-').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
   const id = `study-${slug}`;
   const dir = path.join(EXP_DIR, id);
   keep.add(id);
+  fs.mkdirSync(path.dirname(path.join(PUB, f)), { recursive: true });
   fs.copyFileSync(path.join(src, 'study', f), path.join(PUB, f));
   if (!isOurs(dir)) {
     console.log(`건너뜀 (직접 고친 기록): ${id}`);
@@ -70,13 +87,15 @@ for (const f of files) {
   const title = first(/<h1[^>]*>([\s\S]*?)<\/h1>/i, html) || first(/<title>([\s\S]*?)<\/title>/i, html) || f;
   const desc = first(/<meta\s+name="(?:claude:search|description)"\s+content="([^"]*)"/i, html);
   const sections = [...html.matchAll(/<h2[^>]*>([\s\S]*?)<\/h2>/gi)].map((m) => decode(m[1].replace(/<small[\s\S]*?<\/small>/i, ''))).filter(Boolean);
-  const subject = title.replace(/\s*(기말|중간)?\s*정리$/, '').trim();
+  const subject = title.replace(/\s*(기말|중간)?\s*정리$/, '').replace(/\s*\d+~\d+(장|주차)$/, '').trim();
   const added = addedOn(`study/${f}`);
+  const sem = semesterOf(f);
   const data = {
     id,
     title,
     category: 'study',
-    date: { start: added.slice(0, 7) },
+    date: { start: sem ? sem.start : added.slice(0, 7) },
+    ...(sem ? { course: { semester: sem.label } } : {}),
     visibility: 'public',
     featured: false,
     tags: ['공부 정리', subject],
@@ -110,6 +129,11 @@ for (const d of fs.readdirSync(EXP_DIR)) {
   changed++;
   console.log(`삭제: ${d}`);
 }
-for (const f of fs.readdirSync(PUB)) if (!files.includes(f)) fs.rmSync(path.join(PUB, f));
+for (const f of walk(PUB)) if (!files.includes(f)) fs.rmSync(path.join(PUB, f));
+// 비게 된 하위 폴더 정리
+for (const d of fs.readdirSync(PUB, { withFileTypes: true })) {
+  const p = path.join(PUB, d.name);
+  if (d.isDirectory() && fs.readdirSync(p).length === 0) fs.rmdirSync(p);
+}
 
 console.log(`공부정리 ${files.length}개 확인, 바뀐 기록 ${changed}개`);

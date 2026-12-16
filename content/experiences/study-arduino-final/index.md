@@ -3,7 +3,9 @@ id: study-arduino-final
 title: 컴퓨터공학 입문 기말 정리
 category: study
 date:
-  start: 2026-12
+  start: 2026-03
+course:
+  semester: 2026-1학기
 visibility: public
 featured: false
 tags:
@@ -17,7 +19,7 @@ source:
   type: import
   ref: hangyul5753/-/study/arduino-final.html
   imported_at: 2026-12-15
-updated: 2026-12-15
+updated: 2026-12-16
 ---
 
 ## 다룬 내용
