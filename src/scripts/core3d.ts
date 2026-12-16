@@ -16,10 +16,11 @@ let stop: (() => void) | null = null;
 document.addEventListener('astro:before-swap', () => stop?.());
 
 // 모드별 색. dark만 빛 번짐 + 더하기 섞기, 나머지는 종이 위 잉크처럼 보통 섞기
-const THEME: Record<Mode, { cold: number; hot: number; spark: number; warm: number; ring: number; strand: number; spk: number; ringA: number; node: 'cat' | number }> = {
-  dark: { cold: 0x2a6cff, hot: 0xb8fff0, spark: 0xe6fff8, warm: 0x4dffc3, ring: 0x4dffc3, strand: 0.1, spk: 0.7, ringA: 0.4, node: 'cat' },
-  light: { cold: 0x111111, hot: 0xf26b1d, spark: 0xf26b1d, warm: 0x111111, ring: 0x111111, strand: 0.16, spk: 0.9, ringA: 0.35, node: 0xf26b1d },
-  blue: { cold: 0x2236c8, hot: 0x7d8cff, spark: 0x2236c8, warm: 0x5f6cc4, ring: 0x2236c8, strand: 0.15, spk: 0.85, ringA: 0.35, node: 0x2236c8 },
+// star·starA: 뒤쪽 별 입자, grid·gridA: 궤도 아래 바닥 격자 (가운데 기둥보다 훨씬 옅게)
+const THEME: Record<Mode, { cold: number; hot: number; spark: number; warm: number; ring: number; strand: number; spk: number; ringA: number; node: 'cat' | number; star: number; starA: number; grid: number; gridA: number }> = {
+  dark: { cold: 0x2a6cff, hot: 0xb8fff0, spark: 0xe6fff8, warm: 0x4dffc3, ring: 0x4dffc3, strand: 0.1, spk: 0.7, ringA: 0.4, node: 'cat', star: 0xcfeaff, starA: 0.6, grid: 0x4dffc3, gridA: 0.075 },
+  light: { cold: 0x111111, hot: 0xf26b1d, spark: 0xf26b1d, warm: 0x111111, ring: 0x111111, strand: 0.16, spk: 0.9, ringA: 0.35, node: 0xf26b1d, star: 0x111111, starA: 0.22, grid: 0x111111, gridA: 0.09 },
+  blue: { cold: 0x2236c8, hot: 0x7d8cff, spark: 0x2236c8, warm: 0x5f6cc4, ring: 0x2236c8, strand: 0.15, spk: 0.85, ringA: 0.35, node: 0x2236c8, star: 0x2236c8, starA: 0.28, grid: 0x2236c8, gridA: 0.11 },
 };
 
 // 가닥: 아래 한 점에서 모여 올라가며 퍼졌다가 위에서 흩어지는 기둥
@@ -80,6 +81,54 @@ const sparkFrag = /* glsl */ `
   void main() {
     float g = smoothstep(0.5, 0.0, length(gl_PointCoord - 0.5));
     gl_FragColor = vec4(uColor, g * g * vA * uAlpha);
+  }
+`;
+
+// 뒤쪽 별: 멀리 큰 껍질 위 작은 점, 천천히 깜박임
+const starVert = /* glsl */ `
+  attribute float aSeed;
+  uniform float uTime;
+  uniform float uPx;
+  varying float vA;
+  void main() {
+    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vA = 0.35 + 0.65 * (0.5 + 0.5 * sin(uTime * (0.4 + aSeed * 0.8) + aSeed * 40.0));
+    gl_PointSize = uPx * (0.8 + 1.8 * fract(aSeed * 13.0)) * (30.0 / -mv.z);
+    gl_Position = projectionMatrix * mv;
+  }
+`;
+const starFrag = /* glsl */ `
+  uniform vec3 uColor;
+  uniform float uAlpha;
+  varying float vA;
+  void main() {
+    float g = smoothstep(0.5, 0.1, length(gl_PointCoord - 0.5));
+    gl_FragColor = vec4(uColor, g * vA * uAlpha);
+  }
+`;
+// 바닥 격자: 가운데에서 멀어질수록 사라지는 선 + 가끔 퍼져 나가는 옅은 원
+const gridVert = /* glsl */ `
+  varying vec2 vP;
+  void main() {
+    vP = position.xy;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+const gridFrag = /* glsl */ `
+  uniform vec3 uColor;
+  uniform float uAlpha;
+  uniform float uTime;
+  varying vec2 vP;
+  float lines(vec2 p, float step) {
+    vec2 g = abs(fract(p / step - 0.5) - 0.5) / fwidth(p / step);
+    return 1.0 - min(min(g.x, g.y), 1.0);
+  }
+  void main() {
+    float d = length(vP);
+    float fade = smoothstep(17.0, 3.0, d);
+    float l = max(lines(vP, 0.8) * 0.55, lines(vP, 4.0));
+    float pulse = smoothstep(0.35, 0.0, abs(d - mod(uTime * 1.6, 18.0))) * smoothstep(18.0, 4.0, d) * 0.3;
+    gl_FragColor = vec4(uColor, (l + pulse) * fade * uAlpha);
   }
 `;
 
@@ -215,6 +264,41 @@ export function initCore3d() {
   warm.rotation.y = 1.3;
   scene.add(warm);
 
+  // ── 뒤쪽 별 (멀리, 천천히 회전) ──
+  const S = small ? 320 : 900;
+  const stPos = new Float32Array(S * 3), stSeed = new Float32Array(S);
+  for (let i = 0; i < S; i++) {
+    const u = Math.random() * 2 - 1, th = Math.random() * Math.PI * 2, r = 16 + Math.random() * 22;
+    const q = Math.sqrt(1 - u * u);
+    stPos.set([Math.cos(th) * q * r, u * r * 0.7 + 2, Math.sin(th) * q * r], i * 3);
+    stSeed[i] = Math.random();
+  }
+  const stGeo = new THREE.BufferGeometry();
+  stGeo.setAttribute('position', new THREE.BufferAttribute(stPos, 3));
+  stGeo.setAttribute('aSeed', new THREE.BufferAttribute(stSeed, 1));
+  const stMat = new THREE.ShaderMaterial({
+    vertexShader: starVert,
+    fragmentShader: starFrag,
+    uniforms: { uTime, uPx, uColor: { value: new THREE.Color() }, uAlpha: { value: 0.5 } },
+    transparent: true,
+    depthWrite: false,
+  });
+  const stars = new THREE.Points(stGeo, stMat);
+  scene.add(stars);
+
+  // ── 바닥 격자 (궤도 아래) ──
+  const gMat = new THREE.ShaderMaterial({
+    vertexShader: gridVert,
+    fragmentShader: gridFrag,
+    uniforms: { uTime, uColor: { value: new THREE.Color() }, uAlpha: { value: 0.15 } },
+    transparent: true,
+    depthWrite: false,
+  });
+  const grid = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), gMat);
+  grid.rotation.x = -Math.PI / 2;
+  grid.position.y = -1.85;
+  scene.add(grid);
+
   // ── 궤도 + 기록 점 ──
   const R = 3.6;
   const orbit = new THREE.Group();
@@ -271,11 +355,15 @@ export function initCore3d() {
       u.uColor.value.set(col);
       u.uAlpha.value = th.spk;
     }
+    stMat.uniforms.uColor.value.set(th.star);
+    stMat.uniforms.uAlpha.value = th.starA;
+    gMat.uniforms.uColor.value.set(th.grid);
+    gMat.uniforms.uAlpha.value = th.gridA;
     ringMat.color.set(th.ring);
     ringMat.opacity = th.ringA;
     innerMat.color.set(th.ring);
     innerMat.opacity = th.ringA * 0.4;
-    for (const mat of [sMat, sparks.material, warm.material, ringMat, innerMat] as THREE.Material[]) {
+    for (const mat of [sMat, sparks.material, warm.material, ringMat, innerMat, stMat, gMat] as THREE.Material[]) {
       mat.blending = blend;
       mat.needsUpdate = true;
     }
@@ -361,6 +449,7 @@ export function initCore3d() {
     t += dt * (reduce ? 0.15 : 1);
     uTime.value = t;
     const spin = t * 0.05;
+    stars.rotation.y = t * 0.008;
     const w = box.clientWidth, h = box.clientHeight;
     nodes.forEach((x, i) => {
       const a = x.a + spin;

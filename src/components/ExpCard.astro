@@ -2,10 +2,11 @@
 // 기록 카드 (HUD 패널). 목록·메인 공용
 import type { Exp } from '../lib/site';
 import { url, categoryName, formatPeriod, cover } from '../lib/site';
-interface Props { e: Exp; variant?: 'large' | 'wide' | 'small' | 'dark' | 'list'; showImage?: boolean; index?: number }
-const { e, variant = 'small', showImage = false, index } = Astro.props;
+// mediaTop: 사진을 카드 맨 위 같은 크기(16:9)로. 사진이 없으면 같은 크기의 빈 칸 (카드 높이·구성 통일용)
+interface Props { e: Exp; variant?: 'large' | 'wide' | 'small' | 'dark' | 'list'; showImage?: boolean; index?: number; mediaTop?: boolean }
+const { e, variant = 'small', showImage = false, index, mediaTop = false } = Astro.props;
 const d = e.data;
-const img = showImage ? cover(e) : null;
+const img = showImage || mediaTop ? cover(e) : null;
 const metric = d.metrics[0];
 const big = variant === 'large';
 ---
@@ -20,13 +21,22 @@ const big = variant === 'large';
     <span class="truncate">{categoryName(d.category)} · {formatPeriod(d.date)}</span>
     {index !== undefined && <span>{String(index + 1).padStart(2, '0')}</span>}
   </div>
+  {mediaTop && (
+    <div class="aspect-[16/9] overflow-hidden border-b border-line bg-surface">
+      {img ? (
+        <img src={img.src} width={img.width} height={img.height} alt={img.alt} loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.03]" transition:name={`cover-${e.id}`} />
+      ) : (
+        <p class="mono grid h-full place-items-center text-ink-2">이미지 준비 중</p>
+      )}
+    </div>
+  )}
   <div class:list={['flex flex-1 flex-col justify-between gap-5', big ? 'p-6 md:p-8' : 'p-4 md:p-5']}>
     <div>
       {d.organization && <p class="label">{d.organization}</p>}
       <h3 class:list={[big ? 'h2 !text-[clamp(26px,3vw,38px)]' : 'h3', 'mt-1.5']} transition:name={`title-${e.id}`}>{d.title}</h3>
       {variant !== 'small' && d.summary && <p class="mt-3 line-clamp-3 max-w-[52ch] text-[15px] leading-relaxed text-ink-2">{d.summary}</p>}
     </div>
-    {img && (
+    {img && !mediaTop && (
       <div class="overflow-hidden border border-line bg-surface">
         <img src={img.src} width={img.width} height={img.height} alt={img.alt} loading="lazy" decoding="async" class="aspect-[16/9] w-full object-cover transition-transform duration-700 ease-[var(--ease)] group-hover:scale-[1.03]" transition:name={`cover-${e.id}`} />
       </div>

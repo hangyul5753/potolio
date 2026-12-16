@@ -8,8 +8,8 @@ type Row = { kind: 'exp'; start: string; e: (typeof all)[number] } | { kind: 'se
 const rows: Row[] = [
   ...all.filter((e) => !isGrouped(e)).map((e) => ({ kind: 'exp' as const, start: e.data.date.start, e })),
   ...semesterGroups(all).map((g) => ({ kind: 'sem' as const, start: g.start, g })),
-].sort((a, b) => b.start.localeCompare(a.start));
-const years = [...new Set(all.map((e) => e.data.date.start.slice(0, 4)))];
+].sort((a, b) => a.start.localeCompare(b.start)); // 오래된 것부터 위에서 아래로
+const years = [...new Set(all.map((e) => e.data.date.start.slice(0, 4)))].sort();
 const used = categories.filter((c) => all.some((e) => e.data.category === c.id));
 ---
 <Base title="타임라인" description="전체 활동을 시간 순서로 정리">
