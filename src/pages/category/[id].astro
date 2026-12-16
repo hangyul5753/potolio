@@ -87,8 +87,8 @@ const semesters = [...new Set(list.map((e) => e.data.course?.semester ?? formatP
   )}
 
   {list.length > 0 && !['shelf', 'map', 'semester'].includes(c.layout) && (
-    <section class="wrap grid gap-4 md:grid-cols-2">
-      {list.map((e, i) => <div class={i === 0 && list.length > 2 ? 'md:col-span-2 grid' : 'grid'}><ExpCard e={e} variant={i === 0 && list.length > 2 ? 'large' : 'list'} showImage={!!cover(e)} /></div>)}
+    <section class="wrap grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {list.map((e) => <div class="grid"><ExpCard e={e} variant="list" mediaTop /></div>)}
     </section>
   )}
 
