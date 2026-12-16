@@ -14,7 +14,7 @@ export function initSite() {
   document.querySelector('[data-row-next]')?.addEventListener('click', () => step(1));
 
   document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
-    const modes = ['light', 'dark', 'blue'];
+    const modes = ['light', 'dark', 'blue', 'paper', 'forest'];
     const next = modes[(modes.indexOf(d.dataset.theme || 'light') + 1) % modes.length];
     const apply = () => {
       d.dataset.theme = next;

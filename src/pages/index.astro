@@ -13,7 +13,7 @@ const heroLines = words.length > 2 ? [words.slice(0, half - 1).join(' '), words.
 
 // 지시선 패널: 대표 기록 최대 4개, 3D의 해당 기록 점에 연결
 const callouts = picks.slice(0, 4);
-// 3D 점 = 기록 1건. 색은 dark 모드에서 분야별 (light·blue는 모드 색)
+// 3D 점 = 기록 1건. 색은 dark 모드에서 분야별 (다른 모드는 모드 색)
 // 단, 대학 생활·학습(공부 정리)은 과목별로 나누지 않고 점 하나로 묶어 학습 페이지로 연결
 const COLORS = ['#38e1ff', '#ff4fa0', '#ffb547', '#3dff9e', '#a98bff', '#ff6b5a', '#5aa8ff', '#f2f26b'];
 const catColor = (id: string) => COLORS[Math.max(0, categories.findIndex((c) => c.id === id)) % COLORS.length];

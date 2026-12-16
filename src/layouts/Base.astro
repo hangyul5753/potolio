@@ -51,10 +51,10 @@ const isActive = (href: string) => path === href || (href !== url('') && path.st
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;600&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@300;400;600&family=Orbit&family=Hahmlet:wght@400;700&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" />
     <link rel="alternate" type="text/plain" title="llms.txt" href={url('llms.txt')} />
     <script is:inline>
-      // 모드(light·dark·blue): 저장된 값 → 설정 기본값 → 시스템
+      // 모드(light·dark·blue·paper·forest): 저장된 값 → 설정 기본값 → 시스템
       (function () {
         const apply = () => {
           const d = document.documentElement;
@@ -62,7 +62,7 @@ const isActive = (href: string) => path === href || (href !== url('') && path.st
           try { t = localStorage.getItem('theme'); } catch (e) {}
           const def = d.dataset.themeDefault;
           if (!t) t = def === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : def;
-          if (!['light', 'dark', 'blue'].includes(t)) t = 'light';
+          if (!['light', 'dark', 'blue', 'paper', 'forest'].includes(t)) t = 'light';
           d.dataset.theme = t;
         };
         apply();
@@ -83,7 +83,7 @@ const isActive = (href: string) => path === href || (href !== url('') && path.st
           ))}
         </nav>
         <button type="button" data-theme-toggle class="mono ml-2 flex h-9 items-center gap-2 border border-frame px-3 hover:bg-surface" aria-label="화면 모드 전환">
-          <span class="flex gap-[3px]" aria-hidden="true"><i data-mode-dot="light"></i><i data-mode-dot="dark"></i><i data-mode-dot="blue"></i></span>
+          <span class="flex gap-[3px]" aria-hidden="true"><i data-mode-dot="light"></i><i data-mode-dot="dark"></i><i data-mode-dot="blue"></i><i data-mode-dot="paper"></i><i data-mode-dot="forest"></i></span>
           <span class="hidden sm:inline">모드 전환</span>
         </button>
         <button type="button" data-open-search class="grid size-11 place-items-center hover:bg-surface" aria-label="기록 검색 (Ctrl+K)">
