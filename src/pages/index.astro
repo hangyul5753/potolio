@@ -14,17 +14,32 @@ const heroLines = words.length > 2 ? [words.slice(0, half - 1).join(' '), words.
 // 지시선 패널: 대표 기록 최대 4개, 3D의 해당 기록 점에 연결
 const callouts = picks.slice(0, 4);
 // 3D 점 = 기록 1건. 색은 dark 모드에서 분야별 (light·blue는 모드 색)
+// 단, 대학 생활·학습(공부 정리)은 과목별로 나누지 않고 점 하나로 묶어 학습 페이지로 연결
 const COLORS = ['#38e1ff', '#ff4fa0', '#ffb547', '#3dff9e', '#a98bff', '#ff6b5a', '#5aa8ff', '#f2f26b'];
 const catColor = (id: string) => COLORS[Math.max(0, categories.findIndex((c) => c.id === id)) % COLORS.length];
+const GROUPED = 'study';
+const grouped = all.filter((e) => e.data.category === GROUPED);
 const core = {
-  nodes: all.map((e) => ({
-    id: e.id,
-    label: e.data.title,
-    cat: categoryName(e.data.category),
-    color: catColor(e.data.category),
-    href: url(`archive/${e.id}/`),
-    big: e.data.featured,
-  })),
+  nodes: [
+    ...all.filter((e) => e.data.category !== GROUPED).map((e) => ({
+      id: e.id,
+      label: e.data.title,
+      cat: categoryName(e.data.category),
+      color: catColor(e.data.category),
+      href: url(`archive/${e.id}/`),
+      big: e.data.featured,
+    })),
+    ...(grouped.length
+      ? [{
+          id: `cat-${GROUPED}`,
+          label: `공부 정리 ${grouped.length}건`,
+          cat: categoryName(GROUPED),
+          color: catColor(GROUPED),
+          href: url(`category/${GROUPED}/`),
+          big: false,
+        }]
+      : []),
+  ],
 };
 const coreCats = categories.map((c) => ({ ...c, n: all.filter((e) => e.data.category === c.id).length })).filter((c) => c.n > 0);
 const maxCat = Math.max(1, ...coreCats.map((c) => c.n));
@@ -43,7 +58,7 @@ const affiliation = [profile.university, profile.campus, profile.major, profile.
     </div>
     <p class="hud-clock mono text-right text-ink-2">현지 시각<b class="block font-medium text-ink" data-clock>--:-- KST</b></p>
     <div class="hud-obj">
-      <canvas data-core-canvas aria-label={`기록 ${all.length}건이 빛 기둥 주위를 도는 3D 화면. 끌어서 회전, 점을 누르면 해당 기록으로 이동`}></canvas>
+      <canvas data-core-canvas aria-label={`기록 ${core.nodes.length}개 점이 빛 기둥 주위를 도는 3D 화면. 끌어서 회전, 점을 누르면 해당 기록으로 이동`}></canvas>
       <p class="graph-tip mono" data-core-tip hidden></p>
       <p class="core-nogl-msg">이 브라우저에서는 3D 화면(WebGL)을 쓸 수 없음. <a href={url('archive/')} class="underline">전체 아카이브</a></p>
     </div>
