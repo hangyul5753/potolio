@@ -1,6 +1,6 @@
 # 공부정리 저장소(hangyul5753/-)의 과목 정리 페이지 → '대학 생활·학습' 기록 자동 반영
 # 실행: 공부정리에 올라오면 바로(공부정리 쪽 알림 워크플로) + 매일 한 번 + Actions 탭에서 직접
-# 필요한 비밀값: STUDY_REPO_TOKEN (공부정리 저장소 읽기 권한이 있는 토큰. 공부정리가 비공개라서 필요)
+# 공부정리 저장소는 공개라서 가져오는 데 토큰이 필요 없음. 비공개로 바꾸면 STUDY_REPO_TOKEN(읽기 권한 토큰) 비밀값을 추가
 name: 공부정리 가져오기
 
 on:
@@ -22,19 +22,11 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: 토큰 확인
-        env:
-          TOKEN: ${{ secrets.STUDY_REPO_TOKEN }}
-        run: |
-          if [ -z "$TOKEN" ]; then
-            echo "::error::STUDY_REPO_TOKEN 비밀값이 없음. 저장소 Settings → Secrets and variables → Actions에서 추가"
-            exit 1
-          fi
       - uses: actions/checkout@v7
       - uses: actions/checkout@v7
         with:
           repository: hangyul5753/-
-          token: ${{ secrets.STUDY_REPO_TOKEN }}
+          token: ${{ secrets.STUDY_REPO_TOKEN || github.token }}
           path: _study
           fetch-depth: 0 # 페이지가 처음 올라온 날짜를 기록 날짜로 씀
       - uses: actions/setup-node@v7

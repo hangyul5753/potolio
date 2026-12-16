@@ -45,7 +45,7 @@
 
 **프로필 변경**: `content/profile.yaml`
 
-**공부 정리 반영**: 공부정리 저장소(hangyul5753/-, 비공개)의 `study/*.html` 하나가 `content/experiences/study-<파일 이름>/` 기록 하나(category: study). `node scripts/sync-study.mjs <공부정리 폴더>`가 만들고, 원본 페이지는 `public/study/`로 복사. 자동 실행: `.github/workflows/sync-study.yml` (공부정리 push 알림 + 매일 03:00 KST, 비밀값 `STUDY_REPO_TOKEN`). `source.ref`가 공부정리인 기록은 다시 덮어쓰므로, 직접 고치려면 `source`를 바꿔서 자동 갱신에서 빼기
+**공부 정리 반영**: 공부정리 저장소(hangyul5753/-, 공개)의 `study/**/*.html` 하나가 `content/experiences/study-<파일 이름>/` 기록 하나(category: study). `node scripts/sync-study.mjs <공부정리 폴더>`가 만들고, 원본 페이지는 `public/study/`로 복사. 자동 실행: `.github/workflows/sync-study.yml` (공부정리 push 알림 + 매일 03:00 KST. 공부정리가 공개라 토큰 불필요, 즉시 반영에는 공부정리 쪽 비밀값 `PORTFOLIO_TOKEN` 필요). `source.ref`가 공부정리인 기록은 다시 덮어쓰므로, 직접 고치려면 `source`를 바꿔서 자동 갱신에서 빼기
 
 ## 확인 명령
 
