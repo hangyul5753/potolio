@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>컴퓨터 프로그래밍(C) 정리</title>
+<meta name="claude:search" content="C언어 컴퓨터 프로그래밍 강의(3장 구성요소, 4장 자료형, 5장 연산자, 6장 조건문, 7장 반복문, 8~9장 함수와 변수, 10장 배열, 11장 포인터, 문자열, 진법변환)를 장별로 정리한 공부 노트. 문법 표, 예제 코드, 시험 포인트, 접히는 자가점검 문제가 있다. C 프로그래밍 요약, 치트시트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mut:light-dark(#5b5f6b,#a3a6b8);--acc:light-dark(#4b2bb8,#b7a6ff);--pale:light-dark(#eef0ff,#171a33);--line:light-dark(#dfe1ea,#2a2d45);--band:#4b2bb8}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}
+header{background:var(--band);color:#fff}
+.hero{max-width:1240px;margin:auto;padding:40px 20px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+h1{font:600 clamp(32px,5vw,50px)/1.05 Spectral,"Noto Sans KR",serif;margin:0 0 14px}
+.hero p{margin:0 0 10px;max-width:34em;color:#dfe3ff}
+.hero svg{width:100%;height:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:auto;padding:8px 16px;white-space:nowrap}
+nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--pale);outline:none}
+@media(max-width:900px){nav{position:static}.hero{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1240px;margin:auto;padding:8px 20px 60px}
+section{padding:36px 0 12px;border-bottom:1px solid var(--line)}
+h2{font:600 clamp(26px,3.4vw,36px)/1.15 Spectral,"Noto Sans KR",serif;margin:0 0 6px}
+h2 small{display:block;font:400 15px/1.4 "Noto Sans KR",sans-serif;color:var(--mut);margin-top:6px}
+h3{font-size:18px;margin:26px 0 8px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 36px}
+.box{background:var(--pale);border-radius:12px;padding:14px 18px;margin:10px 0}
+.exam{border-left:4px solid var(--acc);background:var(--pale);padding:12px 18px;margin:18px 0;border-radius:0 12px 12px 0}
+.exam b{color:var(--acc)}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details[open] summary{margin-bottom:6px}
+.note{color:var(--mut);font-size:14px}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<style>pre{background:var(--pale);border-radius:10px;padding:12px 16px;overflow-x:auto;font:14.5px/1.5 ui-monospace,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}.hero p{color:#fff;opacity:.9}</style>
+<body>
+<header><div class="hero">
+<div>
+<h1>컴퓨터 프로그래밍(C) 정리</h1>
+<p>프로그램 구성요소부터 자료형, 연산자, 조건문, 반복문, 함수, 변수의 범위, 배열, 포인터, 문자열까지. 장마다 문법, 실습 코드, 시험 포인트를 묶었습니다.</p>
+<p>2026-2 컴퓨터 프로그래밍 폴더의 3~11장과 문자열·진법변환 강의자료 기준입니다(8장 함수 자료는 일반물리학 폴더에 들어 있던 것). 입력은 수업 규칙대로 <code>scanf_s</code>로 적었습니다.</p>
+</div>
+<svg viewBox="0 0 420 260" role="img" aria-label="배열 메모리 칸과 그 칸을 가리키는 포인터">
+<g font-family="ui-monospace,Consolas,monospace" font-size="16" fill="#fff" text-anchor="middle">
+<text x="210" y="34">int a[5] = {10, 20, 30, 40, 50};</text>
+<g fill="none" stroke="#fff" stroke-width="2.5"><rect x="30" y="80" width="72" height="56"/><rect x="102" y="80" width="72" height="56"/><rect x="174" y="80" width="72" height="56"/><rect x="246" y="80" width="72" height="56"/><rect x="318" y="80" width="72" height="56"/></g>
+<rect x="174" y="80" width="72" height="56" fill="#ffd84d" fill-opacity=".3"/>
+<text x="66" y="115">10</text><text x="138" y="115">20</text><text x="210" y="115">30</text><text x="282" y="115">40</text><text x="354" y="115">50</text>
+<text x="66" y="160" font-size="13">a[0]</text><text x="138" y="160" font-size="13">a[1]</text><text x="210" y="160" font-size="13">a[2]</text><text x="282" y="160" font-size="13">a[3]</text><text x="354" y="160" font-size="13">a[4]</text>
+<text x="66" y="66" font-size="12" fill-opacity=".8">1000</text><text x="138" y="66" font-size="12" fill-opacity=".8">1004</text><text x="210" y="66" font-size="12" fill-opacity=".8">1008</text><text x="282" y="66" font-size="12" fill-opacity=".8">1012</text><text x="354" y="66" font-size="12" fill-opacity=".8">1016</text>
+<text x="210" y="238" fill="#ffd84d">int *p = a + 2;   *p == 30</text>
+</g>
+<path d="M210 215 L210 172" stroke="#ffd84d" stroke-width="3"/><path d="M202 182 L210 168 L218 182" fill="#ffd84d"/>
+</svg>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#p3">3장 구성요소</a><a href="#p4">4장 자료형</a><a href="#p5">5장 연산자</a><a href="#p6">6장 조건문</a><a href="#p7">7장 반복문</a><a href="#p8">8~9장 함수·변수</a><a href="#p10">10장 배열</a><a href="#p11">11장 포인터</a><a href="#str">문자열</a><a href="#base">진법변환</a><a href="#quiz">자가점검</a>
+</div></nav>
+
+<main>
+
+<section id="p3">
+<h2>3장 C 프로그램 구성요소<small>주석, 전처리기, 함수와 return, 변수와 식별자 규칙, printf, scanf_s</small></h2>
+<div class="grid">
+<div>
+<h3>기본 구조</h3>
+<pre>#include &lt;stdio.h&gt;   // 전처리기: 표준 입출력 헤더 포함
+
+int main(void)       // 프로그램 시작점 (운영체제가 호출)
+{
+    printf("Hello World!\n");
+    return 0;        // 함수 종료 + 값 반환
+}</pre>
+<ul>
+<li>주석 3가지: <code>/* 한 줄 */</code>, <code>/* 여러 줄 */</code>, <code>// 줄 끝까지</code></li>
+<li>프로그램 흐름: 입력 → 처리 → 출력</li>
+<li>함수 = 특정 기능의 처리 단계를 묶어 이름을 붙인 것, 프로그램의 기본 부품</li>
+</ul>
+<h3>식별자 규칙</h3>
+<ul>
+<li>영문자, 숫자, 밑줄 <code>_</code>만. 공백 불가</li>
+<li>첫 글자는 영문자나 <code>_</code> (숫자로 시작 불가)</li>
+<li>대소문자 구별 (<code>index</code> ≠ <code>Index</code>)</li>
+<li>키워드(<code>int, double, for, if, return, sizeof</code> …) 사용 불가</li>
+<li>틀린 예: <code>2nd_base</code>, <code>money#</code>, <code>double</code></li>
+</ul>
+</div>
+<div>
+<h3>입출력</h3>
+<div class="scroll"><table>
+<thead><tr><th>지정자</th><th>뜻</th></tr></thead>
+<tbody>
+<tr><td><code>%d</code></td><td>10진 정수</td></tr>
+<tr><td><code>%u</code></td><td>부호 없는 정수</td></tr>
+<tr><td><code>%f</code></td><td>float 출력·입력, double 출력</td></tr>
+<tr><td><code>%lf</code></td><td>double <b>입력</b>(scanf)에 필수</td></tr>
+<tr><td><code>%e</code></td><td>지수 표기</td></tr>
+<tr><td><code>%c</code> / <code>%s</code></td><td>문자 / 문자열</td></tr>
+<tr><td><code>%o</code> / <code>%x</code></td><td>8진 / 16진</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>scanf_s("%d", &amp;x);</code> 변수의 <b>주소</b>(&amp;)를 넘김</li>
+<li>문자열은 크기도: <code>scanf_s("%s", s, sizeof(s));</code></li>
+<li>지정자 개수·순서 = 변수 개수·순서</li>
+<li><code>scanf</code>를 쓰려면 맨 위에 <code>#define _CRT_SECURE_NO_WARNINGS</code></li>
+<li>변수 초기화: <code>int width = 100, height = 200;</code> (<code>int width, height = 200;</code>은 width가 초기화 안 됨)</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 올바른 변수 이름 고르기, scanf에서 &amp; 빠뜨린 오류, double 입력에 %lf, 실습(가감승제, 연봉→월수령액, 원의 넓이, 환율 환산) 코드 빈칸 채우기.</div>
+</section>
+
+<section id="p4">
+<h2>4장 변수와 자료형<small>정수형·실수형·문자형, sizeof, unsigned, 오버플로우, 진법 상수, 기호 상수, 2의 보수, 부동소수점</small></h2>
+<div class="grid">
+<div>
+<div class="scroll"><table>
+<thead><tr><th>자료형</th><th>크기</th><th>범위·비고</th></tr></thead>
+<tbody>
+<tr><td><code>char</code></td><td>1</td><td>−128 ~ 127, 문자(아스키)</td></tr>
+<tr><td><code>short</code></td><td>2</td><td>−32768 ~ 32767</td></tr>
+<tr><td><code>int</code></td><td>4</td><td>약 ±21억</td></tr>
+<tr><td><code>long</code></td><td>4</td><td>보통 int와 같음</td></tr>
+<tr><td><code>long long</code></td><td>8</td><td>64비트</td></tr>
+<tr><td><code>float</code></td><td>4</td><td>유효숫자 약 7자리, %f</td></tr>
+<tr><td><code>double</code></td><td>8</td><td>약 15자리, %lf</td></tr>
+</tbody></table></div>
+<ul>
+<li><code>sizeof</code>: 자료형·변수의 크기를 바이트로 반환</li>
+<li>변수 = 값 변경 가능한 메모리 공간, 상수 = 변경 불가 (3.14, 100, 'A', "Hello")</li>
+<li><code>unsigned</code>: 음수 없음, 출력은 <code>%u</code>. 28억을 <code>%d</code>로 찍으면 음수로 보임</li>
+<li>오버플로우: <code>SHRT_MAX</code>(32767)+1 → −32768, <code>USHRT_MAX</code>(65535)+1 → 0 (주행거리계처럼 순환)</li>
+</ul>
+<h3>정수 상수와 기호 상수</h3>
+<ul>
+<li><code>10</code>(10진), <code>010</code>(8진=8), <code>0x10</code>(16진=16), <code>123L</code>(long)</li>
+<li><code>#define TAX_RATE 0.2</code> 또는 <code>const int MONTHS = 12;</code> → 가독성↑, 값 변경 쉬움</li>
+</ul>
+</div>
+<div>
+<h3>정수와 실수의 내부 표현</h3>
+<ul>
+<li>음수는 <b>2의 보수</b>: 모든 비트 반전(1의 보수) + 1. 컴퓨터는 덧셈 회로만으로 뺄셈 \(3-3=3+(-3)\)</li>
+<li>예: <code>-3</code> → <code>FFFFFFFD</code>, \(3+(-3)\) → <code>00000000</code></li>
+<li>부호-절대값 방식은 +3 + (−3)이 틀리게 나와서 쓰지 않음</li>
+<li>부동소수점(IEEE 754, float): 부호 1 + 지수 8 + 가수 23비트, 값 = \((-1)^s\times1.m\times2^{e-127}\)</li>
+<li>오차 주의: <code>0.1</code>은 이진수로 정확히 표현 불가 → <code>0.10000000149…</code>, <code>(1e20+5.0)-1e20</code>은 0</li>
+<li>float 오버플로우(1.23e39) / 언더플로우(1.23e-46 → 0)</li>
+</ul>
+<h3>문자형</h3>
+<ul>
+<li>문자는 아스키 코드 숫자로 저장: <code>'A'</code>=65, <code>'a'</code>=97, <code>'0'</code>=48</li>
+<li><code>char code='A'; printf("%d %c", code+1, code+1);</code> → <code>66 B</code></li>
+<li>이스케이프: <code>\n</code> 줄바꿈, <code>\t</code> 탭, <code>\a</code> 경고음, <code>\b</code> 백스페이스, <code>\"</code>, <code>\\</code></li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 자료형 크기와 출력 지정자 짝, 오버플로우 결과값, 8·16진 상수의 10진 값, 2의 보수 구하기, 부동소수점 오차 이유. 미니 프로젝트: 빛 도달 시간 \(149600000/300000=498.67\)초(= 약 8.3분).</div>
+</section>
+
+<section id="p5">
+<h2>5장 수식과 연산자<small>산술·증감·대입·복합대입·관계·논리·조건·콤마·비트 연산자, 형변환, 우선순위</small></h2>
+<div class="grid">
+<div>
+<h3>산술과 증감</h3>
+<ul>
+<li>정수끼리 나누면 소수점 버림: <code>7/2</code> → 3, <code>7.0/2</code> → 3.5</li>
+<li>나머지 <code>%</code>: <code>30%9</code>=3, <code>5%7</code>=5. 짝수 판별 <code>x%2==0</code></li>
+<li>초 → 분·초: <code>min = in/60; sec = in%60;</code></li>
+<li>거스름돈: <code>c5000 = change/5000; change %= 5000;</code> 반복</li>
+<li><code>++x</code>: 먼저 증가 후 사용 / <code>x++</code>: 사용 후 증가</li>
+<li>상수·수식엔 불가: <code>10++</code>, <code>(x+1)++</code> 오류</li>
+</ul>
+<h3>대입</h3>
+<ul>
+<li><code>100 = x + y;</code> 오류(왼쪽은 변수), <code>y = x = 3;</code> 가능</li>
+<li><code>x *= y + 1</code> ⇔ <code>x = x * (y + 1)</code>, <code>x %= x + y</code> ⇔ <code>x = x % (x + y)</code></li>
+<li>예: <code>x=10,y=10,z=33; x+=1; y*=2; z%=10+20;</code> → 11, 20, 3</li>
+</ul>
+<h3>관계·논리</h3>
+<ul>
+<li>결과는 참 1 / 거짓 0. <code>==</code>와 <code>=</code> 혼동 주의</li>
+<li><code>2 &lt; x &lt; 5</code>는 틀림 → <code>(2 &lt; x) &amp;&amp; (x &lt; 5)</code></li>
+<li><code>&amp;&amp;</code> 둘 다 참, <code>||</code> 하나라도 참, <code>!</code> 부정. 0이 아닌 값은 모두 참</li>
+<li>윤년: <code>((y%4==0) &amp;&amp; (y%100!=0)) || (y%400==0)</code></li>
+</ul>
+</div>
+<div>
+<h3>조건·콤마·비트</h3>
+<ul>
+<li>조건 연산자: <code>max = (x &gt; y) ? x : y;</code>, 절댓값 <code>(x &gt; 0) ? x : -x</code></li>
+<li>콤마: 왼쪽부터 차례로 계산</li>
+<li>비트: <code>&amp;</code> AND, <code>|</code> OR, <code>^</code> XOR, <code>~</code> NOT, <code>&lt;&lt;</code> (×2), <code>&gt;&gt;</code> (÷2)</li>
+<li><code>~a + 1</code> = −a (2의 보수)</li>
+<li>XOR 암호화: <code>x = x ^ key;</code> 한 번 더 하면 복호화</li>
+<li>2진 출력: <code>mask = 1 &lt;&lt; 7;</code>에서 오른쪽으로 밀며 <code>num &amp; mask</code> 검사</li>
+</ul>
+<h3>형변환</h3>
+<ul>
+<li>올림 변환: <code>double f = 10;</code> → 10.0</li>
+<li>내림 변환: <code>int i = 3.14;</code> → 3 (소수 버림), <code>char c = 10000;</code> → 상위 바이트 잘림</li>
+<li>수식에서 char·short는 int로, 섞이면 큰 자료형으로 통일</li>
+<li><code>f = 5 / 4;</code> → 1.0 (정수 나눗셈 먼저). 해결: <code>(double)5 / 4</code> → 1.25</li>
+</ul>
+<h3>우선순위(높은 순, 요약)</h3>
+<p>괄호·후위 <code>() [] x++</code> → 단항 <code>! ~ ++x - (type) sizeof &amp; *</code> → <code>* / %</code> → <code>+ -</code> → <code>&lt;&lt; &gt;&gt;</code> → 관계 → <code>== !=</code> → <code>&amp;</code> → <code>^</code> → <code>|</code> → <code>&amp;&amp;</code> → <code>||</code> → <code>?:</code> → 대입 → 콤마</p>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 정수 나눗셈과 % 결과, 전위/후위 증감 출력값, 복합 대입 풀어쓰기, 윤년 조건식, 조건 연산자, 형변환 결과(<code>5/4</code>), 시프트 결과.</div>
+</section>
+
+<section id="p6">
+<h2>6장 조건문<small>if, if-else, 중첩 if와 else 짝, else if, switch, break·continue·goto</small></h2>
+<div class="grid">
+<div>
+<pre>if (score &gt;= 90)      grade = 'A';
+else if (score &gt;= 80) grade = 'B';
+else if (score &gt;= 70) grade = 'C';
+else if (score &gt;= 60) grade = 'D';
+else                  grade = 'F';</pre>
+<ul>
+<li>조건이 참일 때 문장이 2개 이상이면 <code>{ }</code> 복합문(블록)으로</li>
+<li>else는 <b>가장 가까운 if</b>와 짝. 다른 if와 짝지으려면 중괄호로 묶기</li>
+<li><code>if (x = 0)</code>은 대입이라 항상 거짓 → <code>==</code></li>
+<li>나눗셈 전 분모 0 검사: <code>if (d == 0) …</code></li>
+<li>공백 세기: <code>if (ch==' ' || ch=='\n' || ch=='\t') ws++;</code></li>
+</ul>
+</div>
+<div>
+<pre>switch (number) {
+case 0:  printf("없음\n"); break;
+case 1:  printf("하나\n"); break;
+case 2:
+case 3:  printf("두셋\n"); break;  // 여러 case 공유
+default: printf("많음\n");
+}</pre>
+<ul>
+<li>case 값은 정수 상수(문자 포함)만. 실수·변수·범위 불가</li>
+<li><code>break</code>가 없으면 다음 case로 계속 실행(fall-through)</li>
+<li>default는 어느 case와도 맞지 않을 때</li>
+<li><code>goto</code>: 라벨로 무조건 이동, 구조가 꼬여 가급적 사용 안 함</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 중첩 if에서 else 짝 찾기, break 빠진 switch의 출력, 학점 계산, 짝·홀수, 윤년, 문자 분류(대문자/소문자/숫자/기타).</div>
+</section>
+
+<section id="p7">
+<h2>7장 반복문<small>while, do-while, for, 센티널, 중첩 반복, break와 continue</small></h2>
+<div class="grid">
+<div>
+<pre>// 1부터 n까지 합
+int i = 1, n, sum = 0;
+scanf_s("%d", &amp;n);
+while (i &lt;= n) {
+    sum += i;
+    i++;
+}</pre>
+<pre>// 센티널: 음수가 들어오면 종료하고 평균
+while (grade &gt;= 0) {
+    printf("성적: ");
+    scanf_s("%d", &amp;grade);
+    if (grade &gt;= 0) { sum += grade; n++; }
+}
+average = sum / n;</pre>
+<ul>
+<li>while: 조건 먼저 검사 (0회 실행 가능)</li>
+<li>do-while: 먼저 실행 후 검사 → <b>최소 1회</b>. 끝에 세미콜론 <code>while (조건);</code></li>
+<li>0은 거짓, 0이 아니면 참: <code>while (i)</code>는 i가 0이 될 때까지</li>
+<li>조건 변수를 바꾸지 않으면 무한 루프</li>
+</ul>
+</div>
+<div>
+<pre>for (i = 0; i &lt; 5; i++)    // 초기식; 조건식; 증감식
+    printf("Hello\n");
+
+for (y = 0; y &lt; 5; y++) {    // 중첩: 직각삼각형 별
+    for (x = 0; x &lt;= y; x++) printf("*");
+    printf("\n");
+}</pre>
+<ul>
+<li>반복 횟수가 정해져 있으면 for, 조건으로 끝나면 while</li>
+<li><code>break</code>: 반복문 즉시 탈출 / <code>continue</code>: 이번 회차 나머지 건너뛰고 다음 반복</li>
+<li>짝수 합: <code>if (i % 2 == 0) sum += i;</code></li>
+<li>구구단, 팩토리얼, 약수, 소수 판별이 대표 실습</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 반복 횟수 세기(<code>for(i=0;i&lt;10;i+=3)</code> → 4번), do-while 최소 1회, break/continue 동작 차이, 중첩 for로 별 찍기, 센티널 입력.</div>
+</section>
+
+<section id="p8">
+<h2>8~9장 함수와 변수<small>함수 정의·호출, 인수와 매개변수, 반환값, 원형, 지역·전역 변수, auto·static, 값에 의한 호출, 재귀</small></h2>
+<div class="grid">
+<div>
+<pre>int max(int x, int y);       // 함수 원형(선언)
+
+int main(void) {
+    int a = 10, b = 20;
+    printf("%d\n", max(a, b));   // a, b: 인수
+    return 0;
+}
+
+int max(int x, int y) {      // x, y: 매개변수
+    if (x &gt; y) return x;
+    else return y;
+}</pre>
+<ul>
+<li>함수 = 입력을 받아 작업 후 결과를 돌려주는 블랙박스. 코드 중복 제거, 재사용, 모듈화, 유지보수 쉬움</li>
+<li>구성: 반환형 + 이름(동사+명사) + 매개변수 + 몸체</li>
+<li>인수 개수 = 매개변수 개수. 반환값은 <b>하나만</b>. 없으면 <code>void</code></li>
+<li>호출되기 전까지 실행되지 않고, 끝나면 호출한 위치로 복귀</li>
+<li>main보다 뒤에 정의하면 앞에 원형 선언 필요</li>
+</ul>
+</div>
+<div>
+<h3>변수의 범위와 생존 기간</h3>
+<ul>
+<li>지역 변수: 블록 안, 블록 진입 시 생성·탈출 시 소멸, 초기화 안 하면 쓰레기값</li>
+<li>매개변수도 지역 변수 (인수 값으로 초기화)</li>
+<li>전역 변수: 함수 밖, 파일 전체에서 사용, 자동으로 0 초기화. 이름이 같으면 지역 변수가 우선</li>
+<li><code>auto</code>(기본 지역), <code>static</code>(값 유지), <code>register</code>, <code>extern</code>(다른 파일 전역)</li>
+</ul>
+<pre>void sub(void) {
+    static int scount = 0;  // 한 번만 초기화, 값 유지
+    int acount = 0;         // 호출마다 새로 0
+    scount++; acount++;
+    printf("%d %d\n", scount, acount);
+}   // 3번 호출 → 1 1 / 2 1 / 3 1</pre>
+<ul>
+<li>값에 의한 호출: <code>inc(i)</code> 안에서 매개변수를 바꿔도 원래 i는 그대로</li>
+<li>재귀: 자기 자신을 호출, 종료 조건 필수 <code>fact(n) = n * fact(n-1)</code>, <code>fact(1)=1</code></li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 인수/매개변수 용어, 원형 선언 위치, static 변수 출력 추적, 전역·지역 같은 이름일 때 어떤 값이 찍히는지, call by value로 값이 안 바뀌는 이유, 재귀 팩토리얼.</div>
+</section>
+
+<section id="p10">
+<h2>10장 배열<small>선언, 인덱스, 초기화, 범위 초과, 반복문과 배열, 2차원 배열</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>같은 자료형 여러 개를 연속된 메모리에 한 줄로. <code>int score[60];</code></li>
+<li>인덱스는 <b>0부터 크기−1까지</b>. <code>int s[5];</code>에서 <code>s[5]</code>는 범위 초과(치명적 오류, 컴파일러가 막아주지 않음)</li>
+<li>반복: <code>for (i = 0; i &lt; SIZE; i++)</code> (<code>&lt;=</code> 쓰면 오류)</li>
+<li>인덱스에 수식·변수 가능: <code>s[i+2]</code>, <code>s[index[3]]</code></li>
+</ul>
+<h3>초기화</h3>
+<ul>
+<li><code>int s[5] = {31, 63, 62, 87, 14};</code></li>
+<li><code>int s[5] = {31, 63};</code> → 나머지 0</li>
+<li><code>int s[] = {1, 2, 3};</code> → 크기 3 자동</li>
+<li>초기값 없는 지역 배열 → 쓰레기값</li>
+<li>배열끼리 <code>=</code> 대입·<code>==</code> 비교 불가 → 반복문으로 원소별</li>
+</ul>
+</div>
+<div>
+<pre>#define STUDENTS 5
+int scores[STUDENTS], sum = 0, i;
+for (i = 0; i &lt; STUDENTS; i++) {
+    scanf_s("%d", &amp;scores[i]);
+    sum += scores[i];
+}
+printf("평균 = %d\n", sum / STUDENTS);</pre>
+<pre>srand((unsigned)time(NULL));   // 난수 씨앗
+scores[i] = rand() % 100;      // 0~99</pre>
+<h3>2차원 배열</h3>
+<ul>
+<li><code>int a[3][4];</code> 3행 4열, 행 우선으로 저장</li>
+<li><code>int a[2][3] = {{1,2,3},{4,5,6}};</code></li>
+<li>중첩 for: 바깥이 행 <code>i</code>, 안쪽이 열 <code>j</code></li>
+<li>최댓값·최솟값 찾기, 빈도 세기(<code>freq[value]++</code>), 정렬이 대표 실습</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 부분 초기화 후 남은 원소 값, 인덱스 범위, 배열 합·평균·최댓값 코드, 2차원 배열 원소 위치와 개수.</div>
+</section>
+
+<section id="p11">
+<h2>11장 포인터<small>주소와 &amp;, 포인터 선언, 간접참조 *, NULL, 포인터 연산, 포인터와 배열, call by reference</small></h2>
+<div class="grid">
+<div>
+<pre>int i = 10;
+int *p = NULL;   // 아무것도 안 가리킴 (0번지)
+p = &amp;i;          // p에 i의 주소 저장
+*p = 20;         // p가 가리키는 곳(i)에 20 → i == 20</pre>
+<ul>
+<li><code>&amp;</code>: 변수의 주소, <code>*</code>: 그 주소의 값(간접 참조)</li>
+<li>포인터 자료형 = 가리키는 변수의 자료형. <code>double *pd = &amp;i;</code> (i가 int)는 오류</li>
+<li>초기화 안 된 포인터 사용 금지 → <code>NULL</code>로 초기화</li>
+<li>포인터 크기는 자료형과 무관하게 주소 크기(64비트에서 8바이트)</li>
+</ul>
+<h3>포인터 연산</h3>
+<ul>
+<li>+1은 가리키는 자료형 크기만큼 이동: <code>int*</code> 4, <code>double*</code> 8, <code>char*</code> 1</li>
+<li>pi=10000 → pi+1=10004, pd=10000 → pd+1=10008</li>
+</ul>
+<div class="scroll"><table>
+<thead><tr><th>수식</th><th>의미</th></tr></thead>
+<tbody>
+<tr><td><code>v = *p++</code></td><td>값을 v에 넣고 p 증가</td></tr>
+<tr><td><code>v = (*p)++</code></td><td>값을 v에 넣고 가리키는 값 증가</td></tr>
+<tr><td><code>v = *++p</code></td><td>p 증가 후 값을 v에</td></tr>
+<tr><td><code>v = ++*p</code></td><td>가리키는 값 증가 후 v에</td></tr>
+</tbody></table></div>
+</div>
+<div>
+<h3>포인터와 배열</h3>
+<ul>
+<li>배열 이름 = 첫 원소의 주소: <code>a == &amp;a[0]</code></li>
+<li><code>a[i] == *(a + i)</code>, <code>p = a;</code>이면 <code>p[i]</code>도 같음</li>
+<li>배열 이름은 상수라서 <code>a++</code> 불가, 포인터 변수는 가능</li>
+</ul>
+<h3>call by reference (swap)</h3>
+<pre>void swap(int *px, int *py) {
+    int tmp = *px;
+    *px = *py;
+    *py = tmp;
+}
+swap(&amp;a, &amp;b);   // a, b가 실제로 바뀜
+// swap(int x, int y) 값 전달이면 안 바뀜</pre>
+<ul>
+<li><code>scanf_s("%d", &amp;x)</code>에서 &amp;를 쓰는 이유도 같음: 함수가 변수를 직접 바꾸게 하려고</li>
+<li>배열을 함수에 넘기면 주소가 전달되어 함수 안에서 원본이 바뀜</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> <code>*</code>와 <code>&amp;</code> 출력 추적, 포인터 +1 주소 계산, <code>*p++</code> 계열 4가지, swap 값 전달 vs 주소 전달, <code>a[i]</code>와 <code>*(a+i)</code>.</div>
+</section>
+
+<section id="str">
+<h2>문자열<small>NULL 문자, 문자 배열 초기화, 문자열 복사·길이, 문자 입출력, ctype 함수</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>문자열 = char 배열 + 끝에 <code>'\0'</code>(NULL 문자, 아스키 0). "SEOUL"은 6칸 필요</li>
+<li><code>char s[4] = "abc";</code> ✔, <code>char s[] = "abc";</code> 크기 4 자동, <code>char s[6] = "abc";</code> 남은 칸 '\0'</li>
+<li><code>char s[4] = "abcdef";</code> → 공간 부족(\0이 들어갈 자리가 없음)</li>
+<li>'A'는 문자(1바이트), "A"는 문자열('A' + '\0', 2바이트)</li>
+</ul>
+<pre>// 복사
+for (i = 0; src[i] != '\0'; i++)
+    dst[i] = src[i];
+dst[i] = '\0';          // 끝 표시 잊지 않기
+
+// 길이 ("C language is easy" → 18)
+while (str[i] != 0) i++;</pre>
+</div>
+<div>
+<div class="scroll"><table class="stack">
+<thead><tr><th>함수</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td><code>getchar()</code> / <code>putchar(c)</code></td><td>문자 하나 입력/출력 (버퍼 사용). EOF는 −1이라 int로 받기</td></tr>
+<tr><td><code>_getch()</code> / <code>_putch(c)</code></td><td>버퍼 없이 바로 (Enter 불필요)</td></tr>
+<tr><td><code>gets_s(s, size)</code> / <code>puts(s)</code></td><td>공백 포함 한 줄 입력 / 한 줄 출력+줄바꿈</td></tr>
+<tr><td><code>isalpha, isupper, islower</code></td><td>영문자 / 대문자 / 소문자인가</td></tr>
+<tr><td><code>isdigit, isalnum, isspace</code></td><td>숫자 / 영문자·숫자 / 공백인가</td></tr>
+<tr><td><code>toupper, tolower</code></td><td>대문자로 / 소문자로 변환 (ctype.h)</td></tr>
+<tr><td><code>strlen, strcpy, strcat, strcmp</code></td><td>길이, 복사, 연결, 비교 (string.h, 같으면 0)</td></tr>
+</tbody></table></div>
+<ul>
+<li>scanf <code>%s</code>는 공백에서 끊김 → 한 줄 전체는 <code>gets_s</code></li>
+<li>대소문자 변환 직접: <code>c - 'a' + 'A'</code> (차이 32)</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 문자열 배열에 필요한 크기(+1), '\0'의 역할, 복사·길이 코드 빈칸, ctype 함수 결과.</div>
+</section>
+
+<section id="base">
+<h2>진법 변환<small>2·8·10·16진수 사이 변환</small></h2>
+<div class="grid">
+<div>
+<ul>
+<li>10진 → 2진: 2로 계속 나눠 나머지를 <b>아래에서 위로</b>. 예: 230 → 11100110</li>
+<li>2진 → 10진: 자리값 \(2^k\)를 곱해 더하기. \(11100110_2=128+64+32+4+2=230\)</li>
+<li>2진 → 16진: 오른쪽부터 4비트씩 묶기. 1110 0110 → <b>E6</b></li>
+<li>2진 → 8진: 3비트씩 묶기. 11 100 110 → <b>346</b></li>
+</ul>
+</div>
+<div>
+<ul>
+<li>16진 숫자: A=10, B=11, C=12, D=13, E=14, F=15</li>
+<li>C 출력: <code>%d</code> 10진, <code>%o</code> 8진, <code>%x</code>/<code>%X</code> 16진, <code>%08X</code> 8자리 0 채움</li>
+<li>C 상수: <code>012</code>=10, <code>0xA</code>=10, <code>0x1F</code>=31</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 10진수를 2·8·16진으로, 16진을 10진으로 손으로 변환. 8진 상수 앞의 0을 놓치지 않기.</div>
+</section>
+
+<section id="quiz">
+<h2>자가점검 15문항<small>출력 결과를 먼저 머리로 계산해 보고 펼쳐 확인하세요.</small></h2>
+<div id="qs"></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const Q=[["다음 중 변수 이름으로 쓸 수 없는 것을 모두 고르면? <code>_count, 2nd, my_score, int, Score3, money$<\/code>", "<code>2nd<\/code>(숫자로 시작), <code>int<\/code>(키워드), <code>money$<\/code>(기호)"], ["<code>printf(\"%d %d %d\", 7 / 2, 7 % 2, -7 / 2);<\/code>의 출력은?", "<code>3 1 -3<\/code> (정수 나눗셈은 소수 버림)"], ["<code>int a = 5, b; b = a++; printf(\"%d %d\", a, b);<\/code>의 출력은?", "<code>6 5<\/code> (후위: b에 5를 넣은 뒤 a 증가)"], ["<code>int x = 3; x *= 2 + 1;<\/code> 후 x는?", "<code>x = x * (2 + 1)<\/code> → 9"], ["<code>double f = 7 / 2;<\/code>의 f 값과, 3.5를 얻으려면?", "3.0. <code>7.0 / 2<\/code> 또는 <code>(double)7 / 2<\/code>"], ["short가 2바이트일 때 <code>short s = 32767; s = s + 1;<\/code> 후 s는?", "−32768 (오버플로우로 최솟값으로 순환)"], ["−5를 8비트 2의 보수로 나타내면?", "5 = 00000101 → 반전 11111010 → +1 → <b>11111011<\/b>"], ["10진수 45를 2진, 8진, 16진으로?", "101101₂, 55₈, 2D₁₆"], ["<code>int score = 85;<\/code> 일 때 아래 출력은?<br><code>switch (score / 10) { case 9: printf(\"A\"); case 8: printf(\"B\"); case 7: printf(\"C\"); break; default: printf(\"F\"); }<\/code>", "<code>BC<\/code> (case 8에 break가 없어 case 7까지 실행)"], ["<code>for (i = 1; i &lt;= 10; i++) { if (i % 3 == 0) continue; if (i == 8) break; sum += i; }<\/code> 실행 후 sum은? (sum은 0에서 시작)", "1+2+4+5+7 = 19 (3, 6은 건너뛰고 8에서 탈출)"], ["<code>do { printf(\"*\"); } while (0);<\/code>은 *를 몇 번 출력하는가?", "1번 (do-while은 최소 1회 실행)"], ["아래 함수를 3번 호출하면 마지막 출력은?<br><code>void f(void) { static int s = 0; int a = 0; s++; a++; printf(\"%d %d\\n\", s, a); }<\/code>", "<code>3 1<\/code>"], ["<code>int a[5] = {1, 2};<\/code> 일 때 <code>a[3]<\/code>의 값과, 유효한 인덱스 범위는?", "0, 인덱스는 0~4"], ["<code>int a[3] = {10, 20, 30}; int *p = a; printf(\"%d %d\", *(p + 2), *p + 2);<\/code>의 출력은?", "<code>30 12<\/code>"], ["문자열 \"Hello\"를 저장하려면 char 배열이 최소 몇 칸 필요한가? 이유는?", "6칸. 끝을 표시하는 NULL 문자 <code>'\\0'<\/code>이 한 칸 필요"]];
+document.getElementById('qs').innerHTML=Q.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary>${q[1]}</details>`).join('');
+const go=()=>{try{renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false})}catch(e){}};
+if(window.renderMathInElement)go();else window.addEventListener('load',go);
+}
+</script>
+</body>
+</html>

@@ -1,5 +1,5 @@
 {
-  "data_updated": "2026-12-15",
+  "data_updated": "2026-12-16",
   "schema": "https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md",
   "rules": [
     "기록에 없는 성과·수치·역할·활동을 만들지 않음",
@@ -14,14 +14,302 @@
     "order": 3,
     "show_in_nav": true
   },
-  "count": 6,
+  "count": 12,
   "experiences": [
+    {
+      "id": "study-2026-2-c-programming",
+      "title": "컴퓨터 프로그래밍(C) 정리",
+      "category": "study",
+      "date": {
+        "start": "2026-09",
+        "ongoing": false
+      },
+      "visibility": "public",
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "컴퓨터 프로그래밍(C)"
+      ],
+      "skills": [],
+      "summary": "C언어 컴퓨터 프로그래밍 강의(3장 구성요소, 4장 자료형, 5장 연산자, 6장 조건문, 7장 반복문, 8~9장 함수와 변수, 10장 배열, 11장 포인터, 문자열, 진법변환)를 장별로 정리한 공부 노트.",
+      "actions": [],
+      "challenges": [],
+      "solutions": [],
+      "results": [],
+      "learnings": [],
+      "metrics": [],
+      "cases": [],
+      "media": [],
+      "links": [
+        {
+          "label": "정리 페이지",
+          "url": "https://hangyul5753.github.io/potolio/study/2026-2/c-programming.html"
+        }
+      ],
+      "related": [],
+      "course": {
+        "semester": "2026-2학기"
+      },
+      "source": {
+        "type": "import",
+        "ref": "hangyul5753/-/study/2026-2/c-programming.html",
+        "imported_at": "2026-12-15"
+      },
+      "updated": "2026-12-16",
+      "source_path": "content/experiences/study-2026-2-c-programming/index.md",
+      "category_name": "대학 생활·학습",
+      "period": "2026.09",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-c-programming/",
+      "body_markdown": "## 다룬 내용\n\n- 3장 C 프로그램 구성요소\n- 4장 변수와 자료형\n- 5장 수식과 연산자\n- 6장 조건문\n- 7장 반복문\n- 8~9장 함수와 변수\n- 10장 배열\n- 11장 포인터\n- 문자열\n- 진법 변환\n- 자가점검 15문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/c-programming.html)에서.",
+      "raw": null,
+      "ai_generated": null
+    },
+    {
+      "id": "study-2026-2-english-comm2",
+      "title": "English Communication 2 정리",
+      "category": "study",
+      "date": {
+        "start": "2026-09",
+        "ongoing": false
+      },
+      "visibility": "public",
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "English Communication 2"
+      ],
+      "skills": [],
+      "summary": "English Communication 2 교재 Essential English Conversation Skills 02 Unit 1~10(Be·Do 동사, 현재진행과 현재, 과거 규칙·불규칙 동사, be going to와 will 미래)을 정리한 공부 노트.",
+      "actions": [],
+      "challenges": [],
+      "solutions": [],
+      "results": [],
+      "learnings": [],
+      "metrics": [],
+      "cases": [],
+      "media": [],
+      "links": [
+        {
+          "label": "정리 페이지",
+          "url": "https://hangyul5753.github.io/potolio/study/2026-2/english-comm2.html"
+        }
+      ],
+      "related": [],
+      "course": {
+        "semester": "2026-2학기"
+      },
+      "source": {
+        "type": "import",
+        "ref": "hangyul5753/-/study/2026-2/english-comm2.html",
+        "imported_at": "2026-12-15"
+      },
+      "updated": "2026-12-16",
+      "source_path": "content/experiences/study-2026-2-english-comm2/index.md",
+      "category_name": "대학 생활·학습",
+      "period": "2026.09",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-english-comm2/",
+      "body_markdown": "## 다룬 내용\n\n- 시제 요약\n- Unit 1 Review: Be동사와 Do동사\n- Unit 2–3 What are you doing?: 현재진행 vs 현재\n- Unit 4–5 과거: Were you a student? / What did you do last month?\n- Unit 6 Review: 현재·현재진행·과거 섞기\n- Unit 7 What are you going to do tomorrow?: be going to\n- Unit 8 What will you do?: will\n- Unit 9 be going to + will 함께 쓰기\n- Unit 10 Review: 네 시제 모두\n- 대화 모델 (말하기 평가용)\n- 자가점검 15문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/english-comm2.html)에서.",
+      "raw": null,
+      "ai_generated": null
+    },
+    {
+      "id": "study-2026-2-physics-mech",
+      "title": "일반물리학 1~7장 정리",
+      "category": "study",
+      "date": {
+        "start": "2026-09",
+        "ongoing": false
+      },
+      "visibility": "public",
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "일반물리학"
+      ],
+      "skills": [],
+      "summary": "일반물리학 1장~7장(단위와 벡터, 일차원·이차원 운동, 뉴턴의 운동법칙, 에너지, 운동량과 충돌, 회전 운동과 중력)을 장별로 정리한 공부 노트.",
+      "actions": [],
+      "challenges": [],
+      "solutions": [],
+      "results": [],
+      "learnings": [],
+      "metrics": [],
+      "cases": [],
+      "media": [],
+      "links": [
+        {
+          "label": "정리 페이지",
+          "url": "https://hangyul5753.github.io/potolio/study/2026-2/physics-mech.html"
+        }
+      ],
+      "related": [],
+      "course": {
+        "semester": "2026-2학기"
+      },
+      "source": {
+        "type": "import",
+        "ref": "hangyul5753/-/study/2026-2/physics-mech.html",
+        "imported_at": "2026-12-15"
+      },
+      "updated": "2026-12-16",
+      "source_path": "content/experiences/study-2026-2-physics-mech/index.md",
+      "category_name": "대학 생활·학습",
+      "period": "2026.09",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-physics-mech/",
+      "body_markdown": "## 다룬 내용\n\n- 1장 단위, 삼각함수, 벡터\n- 2장 일차원 운동\n- 3장 이차원 운동\n- 4장 뉴턴의 운동법칙\n- 5장 에너지\n- 6장 운동량, 충격량, 충돌\n- 7장 회전 운동과 중력\n- 자가점검 15문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/physics-mech.html)에서.",
+      "raw": null,
+      "ai_generated": null
+    },
+    {
+      "id": "study-2026-2-selfdev2",
+      "title": "자기계발과 미래설계2 정리",
+      "category": "study",
+      "date": {
+        "start": "2026-09",
+        "ongoing": false
+      },
+      "visibility": "public",
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "자기계발과 미래설계2"
+      ],
+      "skills": [],
+      "summary": "자기계발과 미래설계2 학습자료 1~6(문제해결과 역량개발, 문제해결 과정과 로직 트리, 비판적 사고와 논증, 창의적 사고 기법, 의사소통과 갈등관리, 협력)을 정리한 공부 노트.",
+      "actions": [],
+      "challenges": [],
+      "solutions": [],
+      "results": [],
+      "learnings": [],
+      "metrics": [],
+      "cases": [],
+      "media": [],
+      "links": [
+        {
+          "label": "정리 페이지",
+          "url": "https://hangyul5753.github.io/potolio/study/2026-2/selfdev2.html"
+        }
+      ],
+      "related": [],
+      "course": {
+        "semester": "2026-2학기"
+      },
+      "source": {
+        "type": "import",
+        "ref": "hangyul5753/-/study/2026-2/selfdev2.html",
+        "imported_at": "2026-12-15"
+      },
+      "updated": "2026-12-16",
+      "source_path": "content/experiences/study-2026-2-selfdev2/index.md",
+      "category_name": "대학 생활·학습",
+      "period": "2026.09",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-selfdev2/",
+      "body_markdown": "## 다룬 내용\n\n- 1. 문제해결과 역량개발\n- 2. 문제해결의 과정과 절차\n- 3. 비판적 사고\n- 4. 창의적 사고\n- 5. 의사소통의 이해\n- 6. 협력\n- 자가점검 14문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/selfdev2.html)에서.",
+      "raw": null,
+      "ai_generated": null
+    },
+    {
+      "id": "study-2026-2-statistics",
+      "title": "일반통계학 1~6장 정리",
+      "category": "study",
+      "date": {
+        "start": "2026-09",
+        "ongoing": false
+      },
+      "visibility": "public",
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "일반통계학"
+      ],
+      "skills": [],
+      "summary": "일반통계학 1장~6장(통계학의 개념, 자료의 척도와 요약, 대표값과 산포도, 상관과 회귀, 확률과 확률분포, 이항·초기하·포아송 분포)을 장별로 정리한 공부 노트.",
+      "actions": [],
+      "challenges": [],
+      "solutions": [],
+      "results": [],
+      "learnings": [],
+      "metrics": [],
+      "cases": [],
+      "media": [],
+      "links": [
+        {
+          "label": "정리 페이지",
+          "url": "https://hangyul5753.github.io/potolio/study/2026-2/statistics.html"
+        }
+      ],
+      "related": [],
+      "course": {
+        "semester": "2026-2학기"
+      },
+      "source": {
+        "type": "import",
+        "ref": "hangyul5753/-/study/2026-2/statistics.html",
+        "imported_at": "2026-12-15"
+      },
+      "updated": "2026-12-16",
+      "source_path": "content/experiences/study-2026-2-statistics/index.md",
+      "category_name": "대학 생활·학습",
+      "period": "2026.09",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-statistics/",
+      "body_markdown": "## 다룬 내용\n\n- 1장 통계학이란 무엇인가\n- 2장 자료의 요약\n- 3장 일변량 자료의 기술통계\n- 4장 이변량 자료의 정리\n- 5장 확률과 확률분포\n- 6장 이산확률분포\n- 자가점검 15문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/statistics.html)에서.",
+      "raw": null,
+      "ai_generated": null
+    },
+    {
+      "id": "study-2026-2-writing2-w1-7",
+      "title": "의사소통과 글쓰기2 1~7주차 정리",
+      "category": "study",
+      "date": {
+        "start": "2026-09",
+        "ongoing": false
+      },
+      "visibility": "public",
+      "featured": false,
+      "tags": [
+        "공부 정리",
+        "의사소통과 글쓰기2"
+      ],
+      "skills": [],
+      "summary": "의사소통과 글쓰기2 1부 설명과 발표(1~7주차: 내적·외적 독서, 기호 표기, 질문–책–나–답 설명문, 문장 개요, 내각주 인용, 고쳐 쓰기, 발표와 1분 스피치)를 주차별로 정리한 공부 노트.",
+      "actions": [],
+      "challenges": [],
+      "solutions": [],
+      "results": [],
+      "learnings": [],
+      "metrics": [],
+      "cases": [],
+      "media": [],
+      "links": [
+        {
+          "label": "정리 페이지",
+          "url": "https://hangyul5753.github.io/potolio/study/2026-2/writing2-w1-7.html"
+        }
+      ],
+      "related": [],
+      "course": {
+        "semester": "2026-2학기"
+      },
+      "source": {
+        "type": "import",
+        "ref": "hangyul5753/-/study/2026-2/writing2-w1-7.html",
+        "imported_at": "2026-12-15"
+      },
+      "updated": "2026-12-16",
+      "source_path": "content/experiences/study-2026-2-writing2-w1-7/index.md",
+      "category_name": "대학 생활·학습",
+      "period": "2026.09",
+      "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-writing2-w1-7/",
+      "body_markdown": "## 다룬 내용\n\n- 1주차 오리엔테이션\n- 2주차 독서와 설명하기의 이해\n- 3주차 책에서 발견한 나의 질문과 답\n- 4주차 개요 작성과 초고 1~2문단\n- 5주차 초고 3~5문단 완성\n- 6주차 고쳐 쓰기와 발표 준비\n- 7주차 1분 스피치\n- 자가점검 14문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/writing2-w1-7.html)에서.",
+      "raw": null,
+      "ai_generated": null
+    },
     {
       "id": "study-arduino-final",
       "title": "컴퓨터공학 입문 기말 정리",
       "category": "study",
       "date": {
-        "start": "2026-12",
+        "start": "2026-03",
         "ongoing": false
       },
       "visibility": "public",
@@ -47,15 +335,18 @@
         }
       ],
       "related": [],
+      "course": {
+        "semester": "2026-1학기"
+      },
       "source": {
         "type": "import",
         "ref": "hangyul5753/-/study/arduino-final.html",
         "imported_at": "2026-12-15"
       },
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "source_path": "content/experiences/study-arduino-final/index.md",
       "category_name": "대학 생활·학습",
-      "period": "2026.12",
+      "period": "2026.03",
       "url": "https://hangyul5753.github.io/potolio/archive/study-arduino-final/",
       "body_markdown": "## 다룬 내용\n\n- 아두이노 기본 구조와 함수\n- 전기 기초: 옴의 법칙과 키르히호프 법칙\n- 디지털 출력과 PWM\n- 3색(RGB) LED\n- 초음파 센서(HC-SR04)\n- 터치 센서\n- 온습도 센서(DHT11)와 불쾌지수\n- 인체 감지(PIR) 센서와 마그네틱 스위치\n- 현관문 알람: 마그네틱 + PIR + 피에조\n- 자가점검 10문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/arduino-final.html)에서.",
       "raw": null,
@@ -66,7 +357,7 @@
       "title": "English Communication 정리",
       "category": "study",
       "date": {
-        "start": "2026-12",
+        "start": "2026-03",
         "ongoing": false
       },
       "visibility": "public",
@@ -92,15 +383,18 @@
         }
       ],
       "related": [],
+      "course": {
+        "semester": "2026-1학기"
+      },
       "source": {
         "type": "import",
         "ref": "hangyul5753/-/study/english-comm.html",
         "imported_at": "2026-12-15"
       },
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "source_path": "content/experiences/study-english-comm/index.md",
       "category_name": "대학 생활·학습",
-      "period": "2026.12",
+      "period": "2026.03",
       "url": "https://hangyul5753.github.io/potolio/archive/study-english-comm/",
       "body_markdown": "## 다룬 내용\n\n- 단원 지도\n- Unit 1~6 문형\n- Unit 7 Like & Don't Like\n- Unit 8 Favorites\n- Unit 9 Love, Hate & In Between\n- Unit 10 How Often\n- 단원별 어휘\n- 교재에 적어 둔 답 고치기\n- 질문 만들기 연습\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/english-comm.html)에서.",
       "raw": null,
@@ -111,7 +405,7 @@
       "title": "일반수학 기말 정리",
       "category": "study",
       "date": {
-        "start": "2026-12",
+        "start": "2026-03",
         "ongoing": false
       },
       "visibility": "public",
@@ -137,15 +431,18 @@
         }
       ],
       "related": [],
+      "course": {
+        "semester": "2026-1학기"
+      },
       "source": {
         "type": "import",
         "ref": "hangyul5753/-/study/math-final.html",
         "imported_at": "2026-12-15"
       },
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "source_path": "content/experiences/study-math-final/index.md",
       "category_name": "대학 생활·학습",
-      "period": "2026.12",
+      "period": "2026.03",
       "url": "https://hangyul5753.github.io/potolio/archive/study-math-final/",
       "body_markdown": "## 다룬 내용\n\n- 3장 미분과 도함수\n- 4장 도함수의 응용\n- 6장 역함수와 초월함수\n- 7장 부정적분과 정적분\n- 8장 여러 가지 적분법\n- 8.6 이상적분(특이적분)\n- 한눈에 보는 적분 공식표\n- 자가점검 12문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/math-final.html)에서.",
       "raw": null,
@@ -156,7 +453,7 @@
       "title": "자기계발과 미래설계 정리",
       "category": "study",
       "date": {
-        "start": "2026-12",
+        "start": "2026-03",
         "ongoing": false
       },
       "visibility": "public",
@@ -182,15 +479,18 @@
         }
       ],
       "related": [],
+      "course": {
+        "semester": "2026-1학기"
+      },
       "source": {
         "type": "import",
         "ref": "hangyul5753/-/study/selfdev.html",
         "imported_at": "2026-12-15"
       },
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "source_path": "content/experiences/study-selfdev/index.md",
       "category_name": "대학 생활·학습",
-      "period": "2026.12",
+      "period": "2026.03",
       "url": "https://hangyul5753.github.io/potolio/archive/study-selfdev/",
       "body_markdown": "## 다룬 내용\n\n- 2장 대학교육의 의미\n- 3장 대학생활과 자기계발\n- 6장 능동적인 학습태도\n- 자가점검 10문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/selfdev.html)에서.",
       "raw": null,
@@ -201,7 +501,7 @@
       "title": "웹프로그래밍 기말 정리",
       "category": "study",
       "date": {
-        "start": "2026-12",
+        "start": "2026-03",
         "ongoing": false
       },
       "visibility": "public",
@@ -227,15 +527,18 @@
         }
       ],
       "related": [],
+      "course": {
+        "semester": "2026-1학기"
+      },
       "source": {
         "type": "import",
         "ref": "hangyul5753/-/study/web-final.html",
         "imported_at": "2026-12-15"
       },
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "source_path": "content/experiences/study-web-final/index.md",
       "category_name": "대학 생활·학습",
-      "period": "2026.12",
+      "period": "2026.03",
       "url": "https://hangyul5753.github.io/potolio/archive/study-web-final/",
       "body_markdown": "## 다룬 내용\n\n- 8장 CSS 박스 모델\n- 9장 배경과 그러데이션\n- 10장 반응형 웹과 미디어 쿼리\n- 11장 플렉스박스 레이아웃\n- 12장 CSS 그리드 레이아웃\n- 13장 CSS 고급 선택자\n- 15장 자바스크립트와 첫 만남\n- 16장 자바스크립트 기본 문법\n- 17장 함수와 이벤트\n- 18장 자바스크립트와 객체\n- 자가점검 12문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/web-final.html)에서.",
       "raw": null,
@@ -246,14 +549,14 @@
       "title": "의사소통과 글쓰기1 1~4주차 정리",
       "category": "study",
       "date": {
-        "start": "2026-12",
+        "start": "2026-03",
         "ongoing": false
       },
       "visibility": "public",
       "featured": false,
       "tags": [
         "공부 정리",
-        "의사소통과 글쓰기1 1~4주차"
+        "의사소통과 글쓰기1"
       ],
       "skills": [],
       "summary": "의사소통과 글쓰기1 1~4주차 강의(오리엔테이션, 글쓰기의 과정과 주제문, 자기 표현적 글쓰기와 자기소개서, 자기 관찰 에세이 실습)를 정리한 공부 노트.",
@@ -272,15 +575,18 @@
         }
       ],
       "related": [],
+      "course": {
+        "semester": "2026-1학기"
+      },
       "source": {
         "type": "import",
         "ref": "hangyul5753/-/study/writing1-w1-4.html",
         "imported_at": "2026-12-15"
       },
-      "updated": "2026-12-15",
+      "updated": "2026-12-16",
       "source_path": "content/experiences/study-writing1-w1-4/index.md",
       "category_name": "대학 생활·학습",
-      "period": "2026.12",
+      "period": "2026.03",
       "url": "https://hangyul5753.github.io/potolio/archive/study-writing1-w1-4/",
       "body_markdown": "## 다룬 내용\n\n- 1주차 오리엔테이션\n- 2주차 글쓰기의 과정과 주제문\n- 3주차 자기 표현적 글쓰기\n- 4주차 활동과 실습\n- 자가점검 8문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/writing1-w1-4.html)에서.",
       "raw": null,

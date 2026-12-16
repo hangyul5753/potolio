@@ -1,0 +1,57 @@
+{
+  "data_updated": "2026-12-16",
+  "schema": "https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md",
+  "rules": [
+    "기록에 없는 성과·수치·역할·활동을 만들지 않음",
+    "답변에는 근거 기록의 id와 source_path를 함께 표시",
+    "skills는 사용자가 확인한 역량, ai_generated.inferred_skills는 AI 추론 역량으로 구분"
+  ],
+  "experience": {
+    "id": "study-2026-2-physics-mech",
+    "title": "일반물리학 1~7장 정리",
+    "category": "study",
+    "date": {
+      "start": "2026-09",
+      "ongoing": false
+    },
+    "visibility": "public",
+    "featured": false,
+    "tags": [
+      "공부 정리",
+      "일반물리학"
+    ],
+    "skills": [],
+    "summary": "일반물리학 1장~7장(단위와 벡터, 일차원·이차원 운동, 뉴턴의 운동법칙, 에너지, 운동량과 충돌, 회전 운동과 중력)을 장별로 정리한 공부 노트.",
+    "actions": [],
+    "challenges": [],
+    "solutions": [],
+    "results": [],
+    "learnings": [],
+    "metrics": [],
+    "cases": [],
+    "media": [],
+    "links": [
+      {
+        "label": "정리 페이지",
+        "url": "https://hangyul5753.github.io/potolio/study/2026-2/physics-mech.html"
+      }
+    ],
+    "related": [],
+    "course": {
+      "semester": "2026-2학기"
+    },
+    "source": {
+      "type": "import",
+      "ref": "hangyul5753/-/study/2026-2/physics-mech.html",
+      "imported_at": "2026-12-15"
+    },
+    "updated": "2026-12-16",
+    "source_path": "content/experiences/study-2026-2-physics-mech/index.md",
+    "category_name": "대학 생활·학습",
+    "period": "2026.09",
+    "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-physics-mech/",
+    "body_markdown": "## 다룬 내용\n\n- 1장 단위, 삼각함수, 벡터\n- 2장 일차원 운동\n- 3장 이차원 운동\n- 4장 뉴턴의 운동법칙\n- 5장 에너지\n- 6장 운동량, 충격량, 충돌\n- 7장 회전 운동과 중력\n- 자가점검 15문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/physics-mech.html)에서.",
+    "raw": null,
+    "ai_generated": null
+  }
+}

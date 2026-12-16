@@ -1,5 +1,5 @@
 {
-  "data_updated": "2026-12-15",
+  "data_updated": "2026-12-16",
   "schema": "https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md",
   "rules": [
     "기록에 없는 성과·수치·역할·활동을 만들지 않음",
@@ -11,7 +11,7 @@
     "title": "자기계발과 미래설계 정리",
     "category": "study",
     "date": {
-      "start": "2026-12",
+      "start": "2026-03",
       "ongoing": false
     },
     "visibility": "public",
@@ -37,15 +37,18 @@
       }
     ],
     "related": [],
+    "course": {
+      "semester": "2026-1학기"
+    },
     "source": {
       "type": "import",
       "ref": "hangyul5753/-/study/selfdev.html",
       "imported_at": "2026-12-15"
     },
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "source_path": "content/experiences/study-selfdev/index.md",
     "category_name": "대학 생활·학습",
-    "period": "2026.12",
+    "period": "2026.03",
     "url": "https://hangyul5753.github.io/potolio/archive/study-selfdev/",
     "body_markdown": "## 다룬 내용\n\n- 2장 대학교육의 의미\n- 3장 대학생활과 자기계발\n- 6장 능동적인 학습태도\n- 자가점검 10문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/selfdev.html)에서.",
     "raw": null,

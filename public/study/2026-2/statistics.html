@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>일반통계학 1~6장 정리</title>
+<meta name="claude:search" content="일반통계학 1장~6장(통계학의 개념, 자료의 척도와 요약, 대표값과 산포도, 상관과 회귀, 확률과 확률분포, 이항·초기하·포아송 분포)을 장별로 정리한 공부 노트. 공식, 강의 예제 풀이, 시험 포인트, 접히는 자가점검 문제가 있다. 통계 요약 노트, 치트시트.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mut:light-dark(#5b5f6b,#a3a6b8);--acc:light-dark(#0e6b5c,#6fd8c2);--pale:light-dark(#eef0ff,#171a33);--line:light-dark(#dfe1ea,#2a2d45);--band:#0e6b5c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}
+header{background:var(--band);color:#fff}
+.hero{max-width:1240px;margin:auto;padding:40px 20px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+h1{font:600 clamp(32px,5vw,50px)/1.05 Spectral,"Noto Sans KR",serif;margin:0 0 14px}
+.hero p{margin:0 0 10px;max-width:34em;color:#dfe3ff}
+.hero svg{width:100%;height:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:auto;padding:8px 16px;white-space:nowrap}
+nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--pale);outline:none}
+@media(max-width:900px){nav{position:static}.hero{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1240px;margin:auto;padding:8px 20px 60px}
+section{padding:36px 0 12px;border-bottom:1px solid var(--line)}
+h2{font:600 clamp(26px,3.4vw,36px)/1.15 Spectral,"Noto Sans KR",serif;margin:0 0 6px}
+h2 small{display:block;font:400 15px/1.4 "Noto Sans KR",sans-serif;color:var(--mut);margin-top:6px}
+h3{font-size:18px;margin:26px 0 8px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 36px}
+.box{background:var(--pale);border-radius:12px;padding:14px 18px;margin:10px 0}
+.exam{border-left:4px solid var(--acc);background:var(--pale);padding:12px 18px;margin:18px 0;border-radius:0 12px 12px 0}
+.exam b{color:var(--acc)}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details[open] summary{margin-bottom:6px}
+.note{color:var(--mut);font-size:14px}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<style>pre{background:var(--pale);border-radius:10px;padding:12px 16px;overflow-x:auto;font:14.5px/1.5 ui-monospace,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}.hero p{color:#fff;opacity:.9}</style>
+<body>
+<header><div class="hero">
+<div>
+<h1>일반통계학 1~6장 정리</h1>
+<p>모집단과 표본, 자료의 척도, 대표값과 산포도, 상관과 회귀, 확률과 확률분포, 이항·초기하·포아송 분포까지 장별로 묶었습니다.</p>
+<p>2026-2 일반통계학 폴더의 1~6장 강의자료 기준입니다. 빈칸으로 남아 있던 슬라이드 용어는 표준 교재 정의로 채웠습니다.</p>
+</div>
+<svg viewBox="0 0 420 260" role="img" aria-label="이항분포 B(5, 0.5) 막대그래프">
+<line x1="30" y1="220" x2="400" y2="220" stroke="#fff" stroke-opacity=".7" stroke-width="2"/>
+<g fill="#fff" fill-opacity=".9">
+<rect x="50" y="202" width="40" height="18"/><rect x="110" y="130" width="40" height="90"/><rect x="170" y="40" width="40" height="180"/><rect x="230" y="40" width="40" height="180"/><rect x="290" y="130" width="40" height="90"/><rect x="350" y="202" width="40" height="18"/>
+</g>
+<g fill="#fff" font-size="15" font-family="Noto Sans KR,sans-serif" text-anchor="middle">
+<text x="70" y="242">0</text><text x="130" y="242">1</text><text x="190" y="242">2</text><text x="250" y="242">3</text><text x="310" y="242">4</text><text x="370" y="242">5</text>
+<text x="70" y="195">1/32</text><text x="130" y="123">5/32</text><text x="190" y="33">10/32</text><text x="250" y="33">10/32</text><text x="310" y="123">5/32</text><text x="370" y="195">1/32</text>
+</g>
+<line x1="220" y1="20" x2="220" y2="225" stroke="#ffd84d" stroke-width="3" stroke-dasharray="6 5"/>
+<text x="228" y="70" fill="#ffd84d" font-size="15" font-family="Noto Sans KR,sans-serif">E(X)=np=2.5</text>
+</svg>
+</div></header>
+
+<nav><div class="scroll">
+<a href="#s1">1장 통계학</a><a href="#s2">2장 자료의 요약</a><a href="#s3">3장 일변량 기술통계</a><a href="#s4">4장 이변량 자료</a><a href="#s5">5장 확률</a><a href="#s6">6장 이산확률분포</a><a href="#quiz">자가점검</a>
+</div></nav>
+
+<main>
+
+<section id="s1">
+<h2>1장 통계학이란 무엇인가<small>통계의 종류, 통계법 원칙, 모집단·표본, 모수·통계량, 전수조사와 표본조사, 기술·추측통계</small></h2>
+<div class="grid">
+<div>
+<h3>통계와 통계법</h3>
+<ul>
+<li>통계의 종류: 국가통계/비국가통계, 지정통계/일반통계, 1차 통계(직접 조사)/2차 통계(가공)</li>
+<li>통계청이 국가통계를 총괄, 각 부처가 필요한 통계 작성, 승인을 받아야 "국가승인통계"</li>
+<li>통계법 원칙: 중복조사 방지, 정확성·표준화, 비밀 보호(통계 목적 외 사용 금지), 공표·공개</li>
+<li>통계학: 관심 대상에 대해 자료를 수집·정리·분석해 불확실한 사실에 대해 합리적 결론을 이끄는 학문</li>
+</ul>
+<h3>통계적으로 결정할 것</h3>
+<p>모집단 정의 → 표본추출틀(frame) → 표본크기 → 추출방법 → 조사 설계 → 분석방법 → 의사결정 규칙</p>
+</div>
+<div>
+<h3>모집단과 표본</h3>
+<div class="scroll"><table>
+<thead><tr><th></th><th>모집단</th><th>표본</th></tr></thead>
+<tbody>
+<tr><td>뜻</td><td>조사 대상 전체</td><td>모집단에서 뽑은 일부(부분집합)</td></tr>
+<tr><td>특성값</td><td>모수(parameter)</td><td>통계량(statistic)</td></tr>
+<tr><td>예</td><td>모평균 μ, 모분산 σ², 모비율 p</td><td>표본평균 x̄, 표본분산 s², 표본비율 p̂</td></tr>
+</tbody></table></div>
+<ul>
+<li>예: 재학생 9,000명 평균 키(모수) ↔ 100명 평균 키(통계량)</li>
+<li>표본은 모집단의 특성(대표성)을 유지하도록 뽑아야 함</li>
+<li>표본조사가 많은 이유: 비용·시간, 모집단이 무한하거나 매우 큼, 파괴 검사(전구 수명), 비표본오차 감소, 신속한 결과, 적당한 신뢰도로 추정 가능</li>
+<li>기술통계: 자료를 표·그래프·숫자로 요약해 특징 파악. 추측통계: 표본으로 모집단(모수)을 추론, 오차가 따름</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 문장에서 모집단·표본·모수·통계량 찾기(흡연 비율 200명 조사, 불량률 200대). 전수조사 대신 표본조사를 하는 이유 서술. 기술통계와 추측통계 구분.</div>
+</section>
+
+<section id="s2">
+<h2>2장 자료의 요약<small>질적·양적 자료, 이산·연속, 4가지 척도, 도수분포표, 그래프, 줄기-잎 그림</small></h2>
+<div class="grid">
+<div>
+<h3>자료의 종류</h3>
+<ul>
+<li>질적(범주형) 자료 vs 양적 자료. 숫자로 적혀 있는지로 구분하지 않음 (학번, 우편번호는 질적)</li>
+<li>양적 자료 → 이산형(셀 수 있음: 학생 수, 책 권수) / 연속형(구간의 모든 값: 키, 체온)</li>
+<li>양적 → 질적 변환 가능: 점수를 A/B/F 등급으로</li>
+</ul>
+<div class="scroll"><table class="stack">
+<thead><tr><th>척도</th><th>특징</th><th>예</th></tr></thead>
+<tbody>
+<tr><td>명목</td><td>분류만, 연산 불가</td><td>성별, 혈액형, 국적</td></tr>
+<tr><td>순위(서열)</td><td>분류 + 순서</td><td>만족도, 학점, 상·중·하</td></tr>
+<tr><td>구간(등간)</td><td>차이 의미, 절대 0 없음, 비율 무의미</td><td>온도(℃), IQ</td></tr>
+<tr><td>비율</td><td>절대 0 있음, 사칙연산 가능</td><td>키, 몸무게, 혈압</td></tr>
+</tbody></table></div>
+<p class="note">명목·순위 = 질적, 구간·비율 = 양적. 정보가 많은 척도는 적은 척도로 바꿀 수 있음(비율 → 순위). 척도에 따라 쓸 수 있는 분석이 달라서 구분합니다.</p>
+</div>
+<div>
+<h3>도수분포표</h3>
+<ul>
+<li>계급(구간), 도수(개수), 계급의 너비, 상대도수(비율), 누적도수</li>
+<li>작성: 최솟값·최댓값 확인 → 계급 수(5~15개)와 너비 결정 → 도수 집계 → 표 완성</li>
+</ul>
+<div class="scroll"><table>
+<thead><tr><th>계급</th><th>도수</th><th>상대도수</th><th>누적</th></tr></thead>
+<tbody>
+<tr><td>60~69</td><td>3</td><td>0.15</td><td>3</td></tr>
+<tr><td>70~79</td><td>6</td><td>0.30</td><td>9</td></tr>
+<tr><td>80~89</td><td>7</td><td>0.35</td><td>16</td></tr>
+<tr><td>90 이상</td><td>4</td><td>0.20</td><td>20</td></tr>
+</tbody></table></div>
+<p class="note">슬라이드 예: 퀴즈 점수 20명</p>
+<h3>그래프</h3>
+<ul>
+<li>막대·원그래프: 범주형(명목) 자료</li>
+<li>히스토그램: 양적 자료, 막대 폭 일정, 넓이가 도수에 비례, 막대 사이 간격 없음</li>
+<li>줄기-잎 그림: 분포 모양과 개별 값을 함께 보여줌(정보 손실 0). 줄기 세로로, 잎은 크기 순</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 변수를 주고 척도 4가지 중 고르기(온도는 구간, 몸무게는 비율). 이산형/연속형 구분. 원자료로 도수분포표(상대도수·누적도수) 완성하기.</div>
+</section>
+
+<section id="s3">
+<h2>3장 일변량 자료의 기술통계<small>평균·중앙값·최빈값, 분위수, 범위·IQR·분산·표준편차·변이계수, 표준점수, 상자그림과 이상값</small></h2>
+<div class="grid">
+<div>
+<h3>대표값</h3>
+<ul>
+<li>평균 \(\bar x=\dfrac{\sum x_i}{n}\). 도수분포표: \(\bar x=\dfrac{\sum f_im_i}{n}\) (\(m_i\)=계급값). 이상점에 민감</li>
+<li>중앙값: 정렬 후 가운데 값. n이 홀수면 \(\frac{n+1}{2}\)번째, 짝수면 가운데 두 값의 평균. 이상점에 강함</li>
+<li>최빈값: 가장 많이 나온 값. 질적 자료에 쓸 수 있는 유일한 대표값, 없거나 여러 개일 수 있음</li>
+<li>분포 모양: 대칭이면 평균=중앙값=최빈값. 오른쪽 꼬리가 길면 평균 &gt; 중앙값 &gt; 최빈값, 왼쪽 꼬리가 길면 반대</li>
+</ul>
+<h3>위치점(분위수)</h3>
+<ul>
+<li>백분위수 \(p\)%: 그 값 이하가 p%, 이상이 (100−p)%</li>
+<li>사분위수 \(Q_1,Q_2(=\)중앙값\(),Q_3\), 십분위수 \(D_1\sim D_9\) (\(D_k=P_{10k}\))</li>
+</ul>
+</div>
+<div>
+<h3>산포도</h3>
+<ul>
+<li>범위 = 최댓값 − 최솟값, 사분위범위 \(IQR=Q_3-Q_1\)</li>
+<li>표본분산 \(s^2=\dfrac{\sum(x_i-\bar x)^2}{n-1}\), 표준편차 \(s=\sqrt{s^2}\). 편차의 합은 항상 0</li>
+<li>예: 62, 80, 83, 72, 73 → \(\bar x=74\), 편차제곱합 266, \(s^2=66.5\), \(s\approx8.15\)</li>
+<li>변이계수 \(CV=\dfrac{s}{\bar x}\times100\%\): 단위나 평균이 다른 집단의 흩어짐 비교</li>
+<li>분산·표준편차는 이상값에 민감 → 이상값이 있으면 IQR 사용</li>
+</ul>
+<h3>표준점수와 상자그림</h3>
+<ul>
+<li>\(z=\dfrac{x-\bar x}{s}\). 예: 갑 \((700-500)/100=2\), 을 \((24-18)/6=1\) → 갑이 상대적으로 우수</li>
+<li>상자그림: 최솟값, \(Q_1\), 중앙값, \(Q_3\), 최댓값 (다섯 숫자 요약)</li>
+<li>이상값 기준: \(Q_1-1.5IQR\) 미만 또는 \(Q_3+1.5IQR\) 초과</li>
+<li>예제 28 폐활량: \(Q_1=18.27,\ Q_3=22.24,\ IQR=3.97\), 울타리 12.315 ~ 28.195 → 35.78, 36.73은 이상값</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 월급 자료처럼 이상값이 있을 때 평균 대신 중앙값을 쓰는 이유. 표본분산은 n−1로 나누기. z점수로 상대 위치 비교. 1.5IQR 규칙으로 이상값 판정.</div>
+</section>
+
+<section id="s4">
+<h2>4장 이변량 자료의 정리<small>분할표, 산점도, 리그레쏘그램, 공분산, 상관계수, 단순선형회귀</small></h2>
+<div class="grid">
+<div>
+<h3>표와 그래프</h3>
+<ul>
+<li>분할표: 두 범주형(또는 이산형) 변수의 도수표. 예: 성별 × 선호 과목 2×3 분할표</li>
+<li>산점도: 연속형 두 변수 \((x_i,y_i)\)를 점으로 찍어 관계 확인</li>
+<li>리그레쏘그램: x를 구간으로 나눠 구간별 y 평균을 표시</li>
+</ul>
+<h3>공분산과 상관계수</h3>
+<ul>
+<li>\(S_{xy}=\sum(x_i-\bar x)(y_i-\bar y)\), 표본공분산 \(\mathrm{cov}=\dfrac{S_{xy}}{n-1}\) (단위에 따라 크기가 변함)</li>
+<li>\(r=\dfrac{S_{xy}}{\sqrt{S_{xx}S_{yy}}}\), \(-1\le r\le1\)</li>
+<li>\(r&gt;0\) 양의 상관, \(r&lt;0\) 음의 상관, \(r=0\) 무상관, \(|r|=1\) 일직선</li>
+<li>상관은 직선 관계의 강도만 측정, 인과관계를 뜻하지 않음</li>
+<li>슬라이드 예: \(S_{xx}=32,\ S_{yy}=710,\ S_{xy}=115\) → \(r=115/\sqrt{32\cdot710}\approx0.76\)</li>
+</ul>
+</div>
+<div>
+<h3>단순선형회귀</h3>
+<ul>
+<li>모형 \(y_i=\alpha+\beta x_i+\varepsilon_i\) (Galton 제안), α·β는 회귀계수, ε은 오차</li>
+<li>최소제곱법: \(\sum(y_i-\alpha-\beta x_i)^2\)을 최소로</li>
+</ul>
+<div class="box">
+\[\hat\beta=\frac{S_{xy}}{S_{xx}},\qquad \hat\alpha=\bar y-\hat\beta\bar x\]
+</div>
+<ul>
+<li>슬라이드 예(x=11~18, \(\bar x=14.5,\ \bar y=12.5\)): \(S_{xx}=42,\ S_{xy}=-51\) → \(\hat\beta=-1.21\), \(\hat\alpha=30.1\), \(\hat y=30.1-1.21x\), \(r\approx-0.98\)</li>
+<li>회귀직선은 항상 \((\bar x,\bar y)\)를 지남</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 편차표(\(x-\bar x\), \(y-\bar y\), 제곱, 곱)를 채워 r과 회귀식 구하기. r의 부호와 크기 해석. 상관 ≠ 인과.</div>
+</section>
+
+<section id="s5">
+<h2>5장 확률과 확률분포<small>표본공간·사건, 경우의 수, 조건부 확률과 독립, 확률변수, 기댓값과 분산</small></h2>
+<div class="grid">
+<div>
+<h3>기본 용어</h3>
+<ul>
+<li>표본공간 S(모든 결과), 근원사건(원소), 사건(부분집합), \(0\le P(A)\le1\)</li>
+<li>\(P(A)=\dfrac{\text{원하는 경우의 수}}{\text{전체 경우의 수}}\) (같은 가능성일 때)</li>
+</ul>
+<h3>경우의 수</h3>
+<ul>
+<li>계승 \(n!\): \(3!=6,\ 4!=24,\ 5!=120\), \(0!=1\)</li>
+<li>순열 \({}_nP_k=\dfrac{n!}{(n-k)!}\): 5개 중 3개 나열 = 60</li>
+<li>조합 \({}_nC_k=\dfrac{n!}{k!(n-k)!}\), \({}_nC_k={}_nC_{n-k}\): 5개 중 3개 = 10, 7개 중 3개 = 35, 45개 중 6개 = 8,145,060</li>
+</ul>
+<h3>조건부 확률과 독립</h3>
+<ul>
+<li>\(P(A\mid B)=\dfrac{P(A\cap B)}{P(B)}\)</li>
+<li>"여성이고 B형"은 \(P(A\cap B)\), "여성 중 B형"은 \(P(B형\mid 여성)\)</li>
+<li>독립: \(P(A\cap B)=P(A)P(B)\) ⇔ \(P(A\mid B)=P(A)\)</li>
+</ul>
+</div>
+<div>
+<h3>확률변수와 확률분포</h3>
+<ul>
+<li>확률변수 X: 실험 결과에 수치를 대응시킨 것. 예: 동전 3번의 앞면 수 X = 0,1,2,3 (확률 1/8, 3/8, 3/8, 1/8)</li>
+<li>이산형(셀 수 있는 값) / 연속형(구간의 모든 값)</li>
+</ul>
+<div class="box">
+\[E(X)=\mu=\sum x_ip(x_i)\]
+\[Var(X)=\sum(x_i-\mu)^2p(x_i)=E(X^2)-[E(X)]^2\]
+연속형: \(E(X)=\int xf(x)\,dx\), \(Var(X)=\int x^2f(x)\,dx-\mu^2\)
+</div>
+<ul>
+<li>경품 예: \(100000(0.05)+10000(0.10)+1000(0.30)+0=6{,}300\)원</li>
+<li>주사위 1개 기댓값 3.5 (20번 던진 표본평균 3.8과 구분)</li>
+<li>동전 3번 앞면 수: \(E(X)=1.5,\ Var(X)=0.75\)</li>
+<li>경품 확률 0.3, 2명: X=0,1,2 → 0.49, 0.42, 0.09, \(E(X)=0.6\)</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 순열/조합 구분. 표에서 조건부 확률 계산. 확률분포표 만들고 E(X), Var(X) 구하기(\(E(X^2)-\mu^2\) 공식이 빠름).</div>
+</section>
+
+<section id="s6">
+<h2>6장 이산확률분포<small>베르누이 시행, 이항분포, 초기하분포, 포아송분포</small></h2>
+<div class="grid">
+<div>
+<h3>이항분포 \(X\sim B(n,p)\)</h3>
+<ul>
+<li>베르누이 시행 조건: 같은 실험 반복, 결과 두 가지(성공/실패), 각 시행 독립, 성공확률 p 일정</li>
+</ul>
+<div class="box">
+\[P(X=x)={}_nC_x\,p^x(1-p)^{n-x},\quad x=0,1,\dots,n\]
+\[E(X)=np,\quad Var(X)=np(1-p),\quad \sigma=\sqrt{np(1-p)}\]
+</div>
+<ul>
+<li>동전 5번 뒷면 수: 1, 5, 10, 10, 5, 1 (/32)</li>
+<li>넌센스 퀴즈 p=0.25, 3문제 중 2개: \(3(0.25)^2(0.75)=0.141\)</li>
+<li>5지선다 10문제 찍어서 3개: \({}_{10}C_3(0.2)^3(0.8)^7=0.201\)</li>
+<li>성공률 70%, 6번 중 3번: \(20(0.7)^3(0.3)^3=0.185\)</li>
+</ul>
+</div>
+<div>
+<h3>초기하분포 (비복원추출)</h3>
+<div class="box">
+\[P(Y=y)=\frac{\binom{N_1}{y}\binom{N_2}{n-y}}{\binom{N}{n}}\]
+\(E(Y)=n\dfrac{N_1}{N}\)
+</div>
+<ul>
+<li>뽑을 때마다 성공확률이 바뀜(시행이 종속)</li>
+<li>빨간 공 3, 흰 공 4에서 3개: Y=0,1,2,3 → 4/35, 18/35, 12/35, 1/35</li>
+</ul>
+<h3>포아송분포 \(X\sim Po(\lambda)\)</h3>
+<div class="box">
+\[P(X=x)=\frac{e^{-\lambda}\lambda^x}{x!},\qquad E(X)=Var(X)=\lambda\]
+</div>
+<ul>
+<li>단위 시간·공간에서 드물게 일어나는 사건의 횟수</li>
+<li>주유소 λ=1.3, 3대: \(e^{-1.3}1.3^3/3!=0.0998\)</li>
+<li>콜센터 λ=7.4, 2건 이하: \(e^{-7.4}(1+7.4+7.4^2/2)=0.0219\)</li>
+<li>이항의 포아송 근사: n이 크고 p가 작으면 \(\lambda=np\)</li>
+</ul>
+</div>
+</div>
+<div class="exam"><b>시험 포인트</b> 문제 상황을 보고 이항(복원·독립)/초기하(비복원)/포아송(단위당 평균 횟수) 고르기. 이항 평균·분산 공식, 포아송은 평균=분산. "이하" 확률은 0부터 더하기.</div>
+</section>
+
+<section id="quiz">
+<h2>자가점검 15문항<small>강의자료 예제와 같은 유형입니다. 풀고 나서 펼쳐 확인하세요.</small></h2>
+<div id="qs"></div>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const Q=[["학점(A, B, C), 섭씨온도, 혈액형, 몸무게는 각각 어떤 척도인가?", "학점 순위척도, 섭씨온도 구간척도(절대 0 없음), 혈액형 명목척도, 몸무게 비율척도"], ["\"전국 고등학생 중 1,000명을 뽑아 하루 평균 수면시간을 구했다.\" 모집단, 표본, 모수, 통계량은?", "모집단 전국 고등학생, 표본 1,000명, 모수 전국 고등학생의 평균 수면시간, 통계량 1,000명의 평균 수면시간"], ["자료 2, 4, 4, 5, 10의 평균, 중앙값, 최빈값, 표본분산, 표준편차는?", "평균 5, 중앙값 4, 최빈값 4, \\(s^2=36/4=9\\), \\(s=3\\)"], ["오른쪽 꼬리가 긴 분포에서 평균과 중앙값의 크기 관계는?", "평균 &gt; 중앙값 &gt; 최빈값 (평균이 큰 값 쪽으로 끌려감)"], ["A반 평균 50, 표준편차 5 / B반 평균 200, 표준편차 10. 상대적으로 더 흩어진 반은?", "\\(CV_A=10\\%\\), \\(CV_B=5\\%\\) → A반"], ["\\(Q_1=10,\\ Q_3=20\\)일 때 값 40은 이상값인가?", "\\(IQR=10\\), 위 울타리 \\(20+15=35\\) → 40은 이상값"], ["평균 70, 표준편차 8인 시험에서 86점의 z점수는?", "\\(z=(86-70)/8=2\\)"], ["\\(S_{xx}=16,\\ S_{yy}=25,\\ S_{xy}=-18\\)일 때 상관계수와 해석은?", "\\(r=-18/\\sqrt{400}=-0.9\\), 강한 음의 상관"], ["\\(\\bar x=3,\\ \\bar y=10,\\ S_{xx}=10,\\ S_{xy}=20\\)일 때 회귀직선은?", "\\(\\hat\\beta=2\\), \\(\\hat\\alpha=10-2\\cdot3=4\\) → \\(\\hat y=4+2x\\)"], ["5명 중 반장·부반장을 뽑는 경우의 수와, 6명 중 대표 2명을 뽑는 경우의 수는?", "순열 \\({}_5P_2=20\\), 조합 \\({}_6C_2=15\\)"], ["\\(P(A)=0.5,\\ P(B)=0.4,\\ P(A\\cap B)=0.2\\)일 때 \\(P(A\\mid B)\\)와 독립 여부는?", "\\(P(A\\mid B)=0.2/0.4=0.5=P(A)\\) → 독립"], ["X=0,1,2의 확률이 0.2, 0.5, 0.3일 때 E(X)와 Var(X)는?", "\\(E(X)=1.1\\), \\(E(X^2)=1.7\\), \\(Var(X)=1.7-1.21=0.49\\)"], ["동전을 4번 던질 때 앞면이 정확히 2번 나올 확률, 그리고 앞면 수의 평균과 분산은?", "\\({}_4C_2/16=0.375\\), \\(E=np=2\\), \\(Var=np(1-p)=1\\)"], ["불량품 3개가 섞인 10개 중 2개를 비복원으로 뽑을 때 불량품이 1개일 확률은?", "초기하: \\(\\dfrac{\\binom31\\binom71}{\\binom{10}2}=\\dfrac{21}{45}\\approx0.467\\)"], ["시간당 평균 2건 접수되는 민원이 포아송분포를 따를 때, 1시간 동안 한 건도 없을 확률은?", "\\(e^{-2}\\approx0.135\\)"]];
+document.getElementById('qs').innerHTML=Q.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary>${q[1]}</details>`).join('');
+const go=()=>{try{renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false})}catch(e){}};
+if(window.renderMathInElement)go();else window.addEventListener('load',go);
+}
+</script>
+</body>
+</html>

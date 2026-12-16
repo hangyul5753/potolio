@@ -1,0 +1,57 @@
+{
+  "data_updated": "2026-12-16",
+  "schema": "https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md",
+  "rules": [
+    "기록에 없는 성과·수치·역할·활동을 만들지 않음",
+    "답변에는 근거 기록의 id와 source_path를 함께 표시",
+    "skills는 사용자가 확인한 역량, ai_generated.inferred_skills는 AI 추론 역량으로 구분"
+  ],
+  "experience": {
+    "id": "study-2026-2-writing2-w1-7",
+    "title": "의사소통과 글쓰기2 1~7주차 정리",
+    "category": "study",
+    "date": {
+      "start": "2026-09",
+      "ongoing": false
+    },
+    "visibility": "public",
+    "featured": false,
+    "tags": [
+      "공부 정리",
+      "의사소통과 글쓰기2"
+    ],
+    "skills": [],
+    "summary": "의사소통과 글쓰기2 1부 설명과 발표(1~7주차: 내적·외적 독서, 기호 표기, 질문–책–나–답 설명문, 문장 개요, 내각주 인용, 고쳐 쓰기, 발표와 1분 스피치)를 주차별로 정리한 공부 노트.",
+    "actions": [],
+    "challenges": [],
+    "solutions": [],
+    "results": [],
+    "learnings": [],
+    "metrics": [],
+    "cases": [],
+    "media": [],
+    "links": [
+      {
+        "label": "정리 페이지",
+        "url": "https://hangyul5753.github.io/potolio/study/2026-2/writing2-w1-7.html"
+      }
+    ],
+    "related": [],
+    "course": {
+      "semester": "2026-2학기"
+    },
+    "source": {
+      "type": "import",
+      "ref": "hangyul5753/-/study/2026-2/writing2-w1-7.html",
+      "imported_at": "2026-12-15"
+    },
+    "updated": "2026-12-16",
+    "source_path": "content/experiences/study-2026-2-writing2-w1-7/index.md",
+    "category_name": "대학 생활·학습",
+    "period": "2026.09",
+    "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-writing2-w1-7/",
+    "body_markdown": "## 다룬 내용\n\n- 1주차 오리엔테이션\n- 2주차 독서와 설명하기의 이해\n- 3주차 책에서 발견한 나의 질문과 답\n- 4주차 개요 작성과 초고 1~2문단\n- 5주차 초고 3~5문단 완성\n- 6주차 고쳐 쓰기와 발표 준비\n- 7주차 1분 스피치\n- 자가점검 14문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/writing2-w1-7.html)에서.",
+    "raw": null,
+    "ai_generated": null
+  }
+}

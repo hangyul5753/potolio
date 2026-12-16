@@ -1,5 +1,5 @@
 {
-  "data_updated": "2026-12-15",
+  "data_updated": "2026-12-16",
   "schema": "https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md",
   "rules": [
     "기록에 없는 성과·수치·역할·활동을 만들지 않음",
@@ -11,7 +11,7 @@
     "title": "웹프로그래밍 기말 정리",
     "category": "study",
     "date": {
-      "start": "2026-12",
+      "start": "2026-03",
       "ongoing": false
     },
     "visibility": "public",
@@ -37,15 +37,18 @@
       }
     ],
     "related": [],
+    "course": {
+      "semester": "2026-1학기"
+    },
     "source": {
       "type": "import",
       "ref": "hangyul5753/-/study/web-final.html",
       "imported_at": "2026-12-15"
     },
-    "updated": "2026-12-15",
+    "updated": "2026-12-16",
     "source_path": "content/experiences/study-web-final/index.md",
     "category_name": "대학 생활·학습",
-    "period": "2026.12",
+    "period": "2026.03",
     "url": "https://hangyul5753.github.io/potolio/archive/study-web-final/",
     "body_markdown": "## 다룬 내용\n\n- 8장 CSS 박스 모델\n- 9장 배경과 그러데이션\n- 10장 반응형 웹과 미디어 쿼리\n- 11장 플렉스박스 레이아웃\n- 12장 CSS 그리드 레이아웃\n- 13장 CSS 고급 선택자\n- 15장 자바스크립트와 첫 만남\n- 16장 자바스크립트 기본 문법\n- 17장 함수와 이벤트\n- 18장 자바스크립트와 객체\n- 자가점검 12문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/web-final.html)에서.",
     "raw": null,
