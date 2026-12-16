@@ -21,7 +21,7 @@
       "일반물리학"
     ],
     "skills": [],
-    "summary": "일반물리학 15~20장(전기력과 전기장, 전기에너지와 전기용량, 전류와 저항, 직류 회로, 자기, 유도 전압과 인덕턴스)의 공식, 슬라이드 예제, 시험 포인트를 장별로 정리한 공부 노트.",
+    "summary": "일반물리학 15~20장(전기력과 전기장, 전기에너지와 전기용량, 전류와 저항, 직류 회로, 자기, 유도 전압과 인덕턴스)을 장별로 정리한 공부 노트.",
     "actions": [],
     "challenges": [],
     "solutions": [],
@@ -50,7 +50,7 @@
     "category_name": "대학 생활·학습",
     "period": "2026.09",
     "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-physics-ch15-20/",
-    "body_markdown": "## 다룬 내용\n\n- 계산용 상수 (교수님 지정값)\n- 15장 전기력과 전기장\n- 16장 전기에너지와 전기용량\n- 17장 전류와 전기 저항\n- 18장 직류 회로\n- 19장 자기\n- 20장 유도 전압과 인덕턴스\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/physics-ch15-20.html)에서.",
+    "body_markdown": "## 다룬 내용\n\n- 교수님 지정 값\n- 15장 전기력과 전기장\n- 16장 전기에너지와 전기용량\n- 17장 전류와 전기 저항\n- 18장 직류 회로\n- 19장 자기\n- 20장 유도 전압과 인덕턴스\n- 자가점검 18문항\n- 연습문제 30문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/physics-ch15-20.html)에서.",
     "raw": null,
     "ai_generated": null
   }

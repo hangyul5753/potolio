@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>컴퓨터공학 입문 기말 정리</title>
-<meta name="claude:search" content="컴퓨터공학 입문 기말고사 범위인 아두이노 실습을 정리한 공부 노트. 디지털·아날로그 출력과 PWM, 옴의 법칙과 저항 계산, 키르히호프 법칙, 3색 LED, 초음파·터치·온습도·인체 감지 센서, 마그네틱 스위치와 INPUT_PULLUP, 피에조 스피커 코드를 함수표와 시험 포인트로 정리했다. PWM 듀티비를 바꿔 보는 그림과 저항 계산기, 자가점검 문제가 있다.">
+<meta name="claude:search" content="컴퓨터공학 입문 기말고사 범위인 아두이노 실습을 정리한 공부 노트. 디지털·아날로그 출력과 PWM, 옴의 법칙과 저항 계산, 키르히호프 법칙, 3색 LED, 초음파·터치·온습도·인체 감지 센서, 마그네틱 스위치와 INPUT_PULLUP, 피에조 스피커 코드를 함수표와 시험 포인트로 정리했다. PWM 듀티비를 바꿔 보는 그림과 저항 계산기, 자가점검 문제가 있다. 시험형 연습문제 20문항(버튼으로 랜덤 출제, 계산 문제는 숫자가 바뀜)도 있다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
@@ -55,6 +55,8 @@ mark{background:light-dark(#fff1a8,#4a3d00);color:inherit;padding:0 3px;border-r
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="pr-css">.prob{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}.prob details{border:0;padding:0;margin:8px 0 0}.prob summary{color:var(--acc);font-size:15px;min-height:24px}.prob .pq pre{margin:8px 0}.prob details pre{margin:6px 0}</style>
+<style id="rs-css">.rs-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--pale,var(--soft,var(--mist,var(--card))));border-radius:12px;padding:12px 14px;margin:14px 0}.rs-bar button{font:inherit;font-size:15px;padding:8px 14px;border-radius:9px;border:1px solid var(--acc);background:var(--acc);color:var(--bg);cursor:pointer;font-weight:600}.rs-bar .rs-orig{background:transparent;color:var(--acc)}.rs-bar select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.rs-bar label{font-size:15px}.rs-info{flex-basis:100%;font-size:14px;color:var(--mut)}.rs-tag{display:inline-block;font-size:12.5px;font-weight:400;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:0 6px 4px 0;vertical-align:middle}.rs-gen .rs-tag{border-color:var(--acc);color:var(--acc)}.opts{display:block;margin-top:6px}.opts .o{display:block;padding-left:1.7em;text-indent:-1.7em;font-weight:400}.opts .ol{font-style:normal}@media print{.rs-bar{display:none}}</style>
 </head>
 <body>
 <header><div class="hero">
@@ -71,7 +73,7 @@ mark{background:light-dark(#fff1a8,#4a3d00);color:inherit;padding:0 3px;border-r
 </div></header>
 
 <nav><div class="scroll">
-<a href="#base">기본 구조</a><a href="#elec">전기 기초</a><a href="#out">디지털·PWM</a><a href="#rgb">3색 LED</a><a href="#ultra">초음파</a><a href="#touch">터치</a><a href="#dht">온습도</a><a href="#pir">인체감지·마그네틱</a><a href="#piezo">피에조</a><a href="#quiz">자가점검</a>
+<a href="#base">기본 구조</a><a href="#elec">전기 기초</a><a href="#out">디지털·PWM</a><a href="#rgb">3색 LED</a><a href="#ultra">초음파</a><a href="#touch">터치</a><a href="#dht">온습도</a><a href="#pir">인체감지·마그네틱</a><a href="#piezo">피에조</a><a href="#quiz">자가점검</a><a href="#practice">연습문제</a>
 </div></nav>
 
 <main>
@@ -420,6 +422,36 @@ void loop() {
 <div id="qs"></div>
 <p class="note">이 페이지는 기말 범위 PDF만 다룹니다. 중간 범위(2~3장 이론, 손글씨 암기 노트)는 넣지 않았습니다.</p>
 </section>
+<section id="practice">
+<h2>연습문제 20문항<small>계산 문제(저항, 거리, PWM, 주파수)는 새 세트를 누를 때마다 숫자가 바뀝니다. 정답·해설은 접혀 있습니다.</small></h2>
+<div class="pr-all">
+<h3>기본 구조와 함수</h3>
+<div class="prob"><div class="pq"><b>1.</b> setup()과 loop()의 차이는?</div><details><summary>정답·해설</summary><div>setup은 전원·리셋 시 한 번 실행, loop는 무한 반복.</div></details></div>
+<div class="prob"><div class="pq"><b>2.</b> UNO에서 D0, D1을 일반 입출력으로 잘 쓰지 않는 이유는? PWM이 가능한 핀 번호 6개는?</div><details><summary>정답·해설</summary><div>D0(RX)·D1(TX)이 USB 시리얼 통신용. PWM 핀: 3, 5, 6, 9, 10, 11</div></details></div>
+<div class="prob"><div class="pq"><b>3.</b> <code>Serial.begin(9600)</code>의 9600이 뜻하는 것은? print와 println의 차이는?</div><details><summary>정답·해설</summary><div>초당 9600비트 통신 속도(baud rate). println은 출력 후 줄바꿈.</div></details></div>
+<div class="prob"><div class="pq"><b>4.</b> <code>analogRead(A0)</code>가 돌려주는 값의 범위는?<span class="opts"><span class="o">0~255</span><span class="o" data-c="1">0~1023</span><span class="o">0~5</span><span class="o">0~100</span></span></div><details><summary>정답·해설</summary><div><b class="oans"></b> 10비트 ADC로 0~5V를 0~1023으로 바꿉니다. analogWrite(PWM)는 0~255.</div></details></div>
+<h3>전기 기초</h3>
+<div class="prob" data-gen="a_led"><div class="pq"><b>5.</b> 5V 전원, 순방향 전압 2V, 전류 10mA인 LED에 필요한 저항은?</div><details><summary>정답·해설</summary><div>저항 전압 5 − 2 = 3V, I = 0.01A → R = 3/0.01 = <b>300Ω</b> (실습은 330Ω)</div></details></div>
+<div class="prob" data-gen="a_ohm"><div class="pq"><b>6.</b> 저항 220Ω에 5V를 걸면 흐르는 전류는 몇 mA인가?</div><details><summary>정답·해설</summary><div>I = 5/220 = 0.0227A ≈ <b>22.7mA</b></div></details></div>
+<div class="prob"><div class="pq"><b>7.</b> 키르히호프 제1법칙과 제2법칙을 쓰시오.</div><details><summary>정답·해설</summary><div>제1(전류): 한 접점에 들어온 전류 합 = 나간 전류 합. 제2(전압): 폐회로에서 공급 전압 = 각 소자 전압 강하의 합.</div></details></div>
+<div class="prob"><div class="pq"><b>8.</b> 배선을 USB를 뺀 상태에서 해야 하는 이유 두 가지는?</div><details><summary>정답·해설</summary><div>5V와 GND 합선으로 보드·USB 포트 손상, 잘못된 핀 연결로 칩 손상 위험. 다시 전원을 넣어야 센서가 제대로 초기화됨.</div></details></div>
+<h3>PWM과 RGB LED</h3>
+<div class="prob" data-gen="a_pwm"><div class="pq"><b>9.</b> <code>analogWrite(9, 191)</code>의 듀티비와 평균 전압은?</div><details><summary>정답·해설</summary><div>191/255 ≈ <b>75%</b>, 평균 약 <b>3.75V</b></div></details></div>
+<div class="prob"><div class="pq"><b>10.</b> 커먼 캐소드 RGB LED에서 가장 긴 다리는 어디에 연결하는가? 빨강에만 저항값이 다른 이유는?</div><details><summary>정답·해설</summary><div>GND. 빨강은 순방향 전압 2V라 (5−2)/0.02 = 150Ω(→160Ω), 초록·파랑은 3.2V라 (5−3.2)/0.02 = 90Ω(→100Ω).</div></details></div>
+<div class="prob"><div class="pq"><b>11.</b> RGB LED에 analogWrite만 쓸 때 setup에서 pinMode를 생략할 수 있는 이유는?</div><details><summary>정답·해설</summary><div>analogWrite는 호출할 때 핀을 출력으로 설정하므로 pinMode가 없어도 동작합니다(digitalWrite는 필수).</div></details></div>
+<h3>초음파·터치 센서</h3>
+<div class="prob" data-gen="a_us"><div class="pq"><b>12.</b> 초음파 센서에서 pulseIn 결과가 1160μs이면 거리는? 왜 58로 나누는가?</div><details><summary>정답·해설</summary><div>1160/58 = <b>20cm</b>. 음속 340m/s = 0.034cm/μs, 왕복이라 ÷2 → 0.017 ≈ 1/58</div></details></div>
+<div class="prob"><div class="pq"><b>13.</b> Trig와 Echo 핀의 pinMode는 각각 무엇인가? Trig에 주는 펄스 길이는?</div><details><summary>정답·해설</summary><div>Trig는 OUTPUT, Echo는 INPUT. Trig에 10μs HIGH 펄스.</div></details></div>
+<div class="prob"><div class="pq"><b>14.</b> 멀티 터치가 되고 스마트폰에 쓰이는 터치 방식은?<span class="opts"><span class="o">감압식</span><span class="o" data-c="1">정전식</span><span class="o">적외선식</span><span class="o">초음파식</span></span></div><details><summary>정답·해설</summary><div><b class="oans"></b> 정전식: 전기 신호 변화 인식, 높은 해상도·멀티 터치, 전도성 물체로만 동작.</div></details></div>
+<div class="prob"><div class="pq"><b>15.</b> 터치 횟수를 세는 count로 컨베이어 안전등을 만들 때 홀수·짝수를 구분하는 조건식은?</div><details><summary>정답·해설</summary><div><code>count % 2 == 1</code>이면 홀수(비상, 빨강 깜빡임), 아니면 짝수(안전, 초록).</div></details></div>
+<h3>온습도·PIR·마그네틱·피에조</h3>
+<div class="prob"><div class="pq"><b>16.</b> DHT11과 DHT22의 온도 범위와 정확도를 비교하시오.</div><details><summary>정답·해설</summary><div>DHT11 0~50℃ ±2℃, DHT22 −40~80℃ ±0.5℃ (DHT22가 넓고 정확)</div></details></div>
+<div class="prob" data-gen="a_di"><div class="pq"><b>17.</b> 불쾌지수가 77일 때 LED 색은? if-else if를 큰 값부터 검사하는 이유는?</div><details><summary>정답·해설</summary><div>75 이상 80 미만 → <b>주황</b>. 작은 값부터 검사하면 80 이상도 먼저 걸려 잘못 분류됩니다.</div></details></div>
+<div class="prob"><div class="pq"><b>18.</b> <code>pinMode(7, INPUT_PULLUP)</code>에서 스위치를 누르지 않았을 때와 눌렀을 때 읽히는 값은?</div><details><summary>정답·해설</summary><div>안 눌림 HIGH(1), 눌림 LOW(0). 일반 INPUT과 반대이고 외부 저항이 필요 없음.</div></details></div>
+<div class="prob"><div class="pq"><b>19.</b> 현관문 알람 조건 <code>magneticValue == 1 &amp;&amp; pirValue == 1</code>이 뜻하는 상황은?</div><details><summary>정답·해설</summary><div>자석이 멀어져 문이 열렸고(1) 사람 움직임이 감지됨(1). 둘 다일 때만 멜로디.</div></details></div>
+<div class="prob" data-gen="a_oct"><div class="pq"><b>20.</b> 4옥타브 라가 440Hz이면 5옥타브 라와 3옥타브 라는?</div><details><summary>정답·해설</summary><div>한 옥타브 올라가면 2배 → 5옥타브 <b>880Hz</b>, 3옥타브 <b>220Hz</b></div></details></div>
+</div>
+</section>
 </main>
 
 <script>
@@ -464,6 +496,89 @@ const calc=()=>{
   o.textContent=`저항 전압 ${(vs-vf).toFixed(2)}V ÷ ${(ma/1000).toFixed(3)}A = ${r.toFixed(0)}Ω` + (pick?` → 키트 저항 중 ${pick}Ω`:' → 키트 저항(100~330Ω)보다 큼');
 };
 for(const id of ['vs','vf','ma'])document.getElementById(id).addEventListener('input',calc);calc();
+}
+</script>
+<script id="rs-js">
+/* 랜덤 문제 세트: 섞기 + 문항 수 선택 + 숫자 바꾸는 계산 문제 */
+const R={
+ ri:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+ pick:a=>a[Math.floor(Math.random()*a.length)],
+ shuf:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+ sup:e=>'10<sup>'+String(e).replace('-','−')+'</sup>',
+ /* 유효숫자 s자리. 아주 크거나 작으면 a × 10ⁿ */
+ f:(x,s=3)=>{if(!isFinite(x))return '—';if(x===0)return '0';const a=Math.abs(x);
+  if(a>=1e-3&&a<1e4){let t=x.toPrecision(s);if(/e/.test(t))t=String(Math.round(x));return t.replace('-','−')}
+  let e=Math.floor(Math.log10(a)),m=x/Math.pow(10,e);if(Math.abs(+m.toPrecision(s))>=10){m/=10;e++}
+  return m.toPrecision(s).replace('-','−')+' × '+R.sup(e)},
+ n:(x,d=2)=>{const t=(+x.toFixed(d)).toString();return t.replace('-','−')},
+ C:(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},
+ fact:n=>n<=1?1:n*R.fact(n-1),
+ esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),
+ code:s=>'<pre>'+R.esc(s)+'</pre>', k:s=>'<code>'+R.esc(s)+'</code>'
+};
+const CIRC='①②③④⑤⑥';
+function labelOpts(el,shuffle){
+ el.querySelectorAll('.opts').forEach(box=>{
+  let os=[...box.children];if(shuffle){os=R.shuf(os);os.forEach(o=>box.appendChild(o))}
+  let ans='';os.forEach((o,i)=>{let l=o.querySelector('.ol');if(!l){l=document.createElement('i');l.className='ol';o.prepend(l)}l.textContent=CIRC[i]+' ';if(o.dataset.c)ans=CIRC[i]+' '+o.textContent.slice(2)});
+  const p=box.closest('.prob,.q,details')||el;p.querySelectorAll('.oans').forEach(b=>b.textContent='정답 '+ans+'.')
+ })
+}
+function grpOf(el){let n=el;while(n&&n!==document.body){let p=n.previousElementSibling;while(p){if(/^H[23]$/.test(p.tagName))return (p.firstChild&&p.firstChild.textContent||p.textContent).trim();p=p.previousElementSibling}n=n.parentElement}return ''}
+/* o: {box, sel, num(el,n), gens:[{keys:[...], g:'그룹', make:()=>[q,a]}], build(n,q,a,g), sizes:[10,15,20], def:10, title} */
+function RandSet(o){
+ const box=o.box;if(!box)return;
+ const st=[...box.querySelectorAll(o.sel)];
+ st.forEach(el=>{el.dataset.grp=el.dataset.grp||grpOf(el);labelOpts(el,false)});
+ const gens=o.gens||[],cover=new Set(gens.flatMap(g=>g.keys||[]));
+ const pool=st.filter(el=>!cover.has(el.dataset.gen));
+ const total=pool.length+gens.length;
+ const sizes=(o.sizes||[10,15,20]).filter(s=>s<total);
+ const bar=document.createElement('div');bar.className='rs-bar';
+ bar.innerHTML=`<button type="button" class="rs-new">🎲 ${o.title||'새 문제 세트'}</button><label>문항 수 <select>${sizes.map(s=>`<option value="${s}"${s===(o.def||10)?' selected':''}>${s}문항</option>`).join('')}<option value="all"${sizes.includes(o.def||10)?'':' selected'}>전체 ${total}문항</option></select></label><button type="button" class="rs-orig" hidden>원래 문제로</button><span class="rs-info">${gens.length?`버튼을 누를 때마다 순서와 보기가 섞이고, 계산 문제 ${gens.length}종은 숫자가 새로 바뀌어 정답·풀이도 다시 계산됩니다.`:'버튼을 누를 때마다 문제 순서와 보기가 섞이고 일부만 뽑아 출제됩니다.'}</span>`;
+ const out=document.createElement('div');out.className='rs-out';out.hidden=true;
+ box.parentNode.insertBefore(bar,box);box.parentNode.insertBefore(out,box);
+ const sel=bar.querySelector('select'),orig=bar.querySelector('.rs-orig'),info=bar.querySelector('.rs-info');
+ bar.querySelector('.rs-new').onclick=()=>{
+  const want=sel.value==='all'?total:+sel.value;
+  const cand=R.shuf([...pool.map(el=>({el})),...gens.map(g=>({g}))]).slice(0,want);
+  out.innerHTML='';let ng=0;
+  cand.forEach((c,i)=>{let el;
+   if(c.el){el=c.el.cloneNode(true);el.removeAttribute('id');el.querySelectorAll('details').forEach(d=>d.open=false);labelOpts(el,true);o.num(el,i+1)}
+   else{let qa;try{qa=c.g.make()}catch(e){qa=['(문제 생성 오류)',String(e)]}ng++;
+    const t=document.createElement('template');t.innerHTML=o.build(i+1,qa[0],qa[1],c.g.g).trim();el=t.content.firstElementChild;el.classList.add('rs-gen')}
+   if(o.tag!==false){const g=c.el?c.el.dataset.grp:c.g.g;if(g){const s=document.createElement('span');s.className='rs-tag';s.textContent=g+(c.g?' · 새 숫자':'');const h=el.querySelector(o.tagIn||'*')||el,r=o.tagAfter&&h.querySelector(o.tagAfter);if(r){r.after(' ',s)}else h.prepend(s)}}
+   out.appendChild(el)});
+  out.hidden=false;box.hidden=true;orig.hidden=false;
+  info.textContent=`${total}문항 중 ${want}문항을 무작위로 뽑았어요${ng?` (숫자가 새로 바뀐 계산 문제 ${ng}개)`:''}. 다시 누르면 새 세트가 나옵니다.`;
+  if(o.after)o.after(out);bar.scrollIntoView({block:'start'})};
+ orig.onclick=()=>{out.hidden=true;box.hidden=false;orig.hidden=true;out.innerHTML='';info.textContent='원래 문제를 보고 있어요.'};
+}
+
+{
+const pk=R.pick,ri=R.ri,k=R.k;
+const STD=[100,150,160,180,220,270,330,390,470,560,680,1000];
+const GENS=[
+{keys:['a_led'],g:'전기 기초',make(){const V=pk([5,5,3.3]),L=pk([['빨강',2],['노랑',2.1],['초록',3.2],['파랑',3.2],['빨강',1.8]]),I=pk([10,15,20]);if(L[1]>=V)return this.make();
+ const r=(V-L[1])/(I/1000),s=STD.find(x=>x>=r-0.5);
+ return [`${V}V 전원, 순방향 전압 ${L[1]}V인 ${L[0]} LED에 ${I}mA를 흘리려면 필요한 저항은?`,`저항 전압 ${V} − ${L[1]} = ${+(V-L[1]).toFixed(2)}V, I = ${I/1000}A → R = <b>${R.n(r,1)}Ω</b>${s?` (표준 저항 ${s}Ω 사용)`:''}`]}},
+{keys:['a_ohm'],g:'전기 기초',make(){const Rr=pk([150,220,330,470,1000,2200,10000]),V=pk([3.3,5]);const i=V/Rr*1000;
+ return [`저항 ${Rr}Ω에 ${V}V를 걸면 흐르는 전류는 몇 mA인가? 소비 전력은?`,`I = ${V}/${Rr} = ${R.f(V/Rr)}A ≈ <b>${R.f(i)}mA</b>, P = VI ≈ <b>${R.f(V*V/Rr*1000)}mW</b>`]}},
+{keys:['a_pwm'],g:'PWM과 RGB LED',make(){if(Math.random()<.5){const v=ri(10,250),pin=pk([3,5,6,9,10,11]);
+ return [k(`analogWrite(${pin}, ${v})`)+'의 듀티비와 평균 전압은?',`${v}/255 ≈ <b>${R.n(v/255*100,1)}%</b>, 평균 약 <b>${R.n(v/255*5,2)}V</b>`]}
+ const d=pk([20,25,40,50,60,75,80]);return [`듀티비 ${d}%(평균 ${R.n(d/20,2)}V)를 만들려면 analogWrite에 넣을 값은?`,`255 × ${d/100} = ${R.n(255*d/100,2)} → <b>${Math.round(255*d/100)}</b>`]}},
+{keys:['a_us'],g:'초음파·터치 센서',make(){const d=ri(3,150);if(Math.random()<.6){const t=d*58;
+ return [`초음파 센서에서 pulseIn 결과가 ${t}μs이면 거리는? 왜 58로 나누는가?`,`${t}/58 = <b>${d}cm</b>. 음속 340m/s = 0.034cm/μs, 왕복이라 ÷2 → 0.017 ≈ 1/58`]}
+ return [`물체가 ${d}cm 떨어져 있을 때 Echo 핀의 HIGH 펄스 길이(μs)는 약 얼마인가?`,`왕복 거리 ${2*d}cm ÷ 0.034cm/μs ≈ <b>${Math.round(2*d/0.034)}μs</b> (간단히 ${d}×58 = ${d*58}μs)`]}},
+{keys:['a_di'],g:'온습도·PIR·마그네틱·피에조',make(){const T=ri(18,34),H=pk([30,40,50,60,70,80,90]);const di=1.8*T-0.55*(1-H/100)*(1.8*T-26)+32;
+ const c=di>=80?'빨강 (255,0,0)':di>=75?'주황 (255,128,0)':di>=68?'초록 (0,255,0)':'파랑 (0,0,255)';
+ return [`온도 ${T}℃, 습도 ${H}%일 때 불쾌지수와 LED 색은? (DI = 1.8T − 0.55(1 − H/100)(1.8T − 26) + 32)`,`DI = ${R.n(1.8*T,1)} − 0.55×${R.n(1-H/100,2)}×${R.n(1.8*T-26,1)} + 32 ≈ <b>${R.n(di,1)}</b> → <b>${c}</b> (80 이상 빨강, 75~80 주황, 68~75 초록, 68 미만 파랑)`]}},
+{keys:['a_oct'],g:'온습도·PIR·마그네틱·피에조',make(){const n=pk([[440,'라','가','는'],[262,'도','가','는'],[330,'미','가','는'],[392,'솔','이','은']]),o=pk([2,3,5,6]);const f=n[0]*Math.pow(2,o-4);
+ return [`4옥타브 ${n[1]}${n[2]} ${n[0]}Hz이면 ${o}옥타브 ${n[1]}${n[3]} 약 몇 Hz인가? `+k(`tone(8, f, 500)`)+'의 세 인자 뜻은?',`한 옥타브마다 2배(내려가면 ½) → ${n[0]} × 2<sup>${o-4}</sup> ≈ <b>${R.n(f,1)}Hz</b>. 인자: 핀 번호, 주파수(Hz), 지속 시간(ms)`]}},
+];
+
+RandSet({box:document.querySelector('#practice .pr-all'),sel:'.prob',num:(el,n)=>{el.querySelector('.pq>b').textContent=n+'.'},gens:GENS,tagIn:'.pq',tagAfter:'b',build:(n,q,a)=>`<div class="prob"><div class="pq"><b>${n}.</b> ${q}</div><details><summary>정답·해설</summary><div>${a}</div></details></div>`});
+RandSet({box:document.getElementById('qs'),sel:'details',title:'자가점검 섞기',def:10,tag:false,num:(el,n)=>{const s=el.querySelector('summary');s.innerHTML=s.innerHTML.replace(/^\d+\./,n+'.')}});
 }
 </script>
 </body>

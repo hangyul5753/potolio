@@ -24,7 +24,7 @@ updated: 2026-12-16
 
 ## 다룬 내용
 
-- 시제 요약
+- 시제 한눈에
 - Unit 1 Review: Be동사와 Do동사
 - Unit 2–3 What are you doing?: 현재진행 vs 현재
 - Unit 4–5 과거: Were you a student? / What did you do last month?
@@ -35,5 +35,6 @@ updated: 2026-12-16
 - Unit 10 Review: 네 시제 모두
 - 대화 모델 (말하기 평가용)
 - 자가점검 15문항
+- 연습문제 24문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/english-comm2.html)에서.

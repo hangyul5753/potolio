@@ -32,5 +32,6 @@ updated: 2026-12-16
 - 6주차 고쳐 쓰기와 발표 준비
 - 7주차 1분 스피치
 - 자가점검 14문항
+- 연습문제 24문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/writing2-w1-7.html)에서.

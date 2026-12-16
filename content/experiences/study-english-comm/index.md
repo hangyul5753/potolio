@@ -33,5 +33,6 @@ updated: 2026-12-16
 - 단원별 어휘
 - 교재에 적어 둔 답 고치기
 - 질문 만들기 연습
+- 연습문제 17문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/english-comm.html)에서.

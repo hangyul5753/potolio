@@ -34,5 +34,6 @@ updated: 2026-12-16
 - 인체 감지(PIR) 센서와 마그네틱 스위치
 - 현관문 알람: 마그네틱 + PIR + 피에조
 - 자가점검 10문항
+- 연습문제 20문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/arduino-final.html)에서.

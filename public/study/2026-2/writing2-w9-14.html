@@ -2,104 +2,113 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>의사소통과 글쓰기2 9~14주차 정리</title>
-<meta name="claude:search" content="대학 교양 글쓰기 수업 후반부(설득과 토론) 9~14주차 내용을 주차별로 정리한 공부 노트. 질문 만들기, 논제 유형과 조건, 토론 형식, 자료 검증, 논증 구조, PREP 입론, 논설문 서론·본론·결론 작성법과 출처 표기법을 담고 있다. 흰 바탕의 노트 형식에 빨간펜 강조, 접히는 자가 점검 문제가 있다.">
+<meta name="claude:search" content="의사소통과 글쓰기2 2부 설득과 토론(9~14주차: 외적 독서와 질문, 논제 유형과 조건, 토론 절차와 종류, 자료 검증, 논증과 논점·논지·논거, PREP 입론, 논설문 서론·본론·결론, 출처 표기, 퇴고)을 주차별로 정리한 공부 노트. 기말고사 안내, 접히는 자가점검 24문항과 시험형 연습문제 24문항이 있다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#16181d);--card:light-dark(#fff,#1f2229);--ink:light-dark(#1b1d22,#eceae4);--mut:light-dark(#5d6270,#a4a8b3);--line:light-dark(#e3e0d8,#333744);--red:light-dark(#d2352b,#ff7a6e);--blue:light-dark(#1f4fbf,#8fb0ff);--hl:light-dark(#fff1a8,#4a4418)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mut:light-dark(#5b5f6b,#a3a6b8);--acc:light-dark(#b0362a,#ff9f8f);--pale:light-dark(#eef0ff,#171a33);--line:light-dark(#dfe1ea,#2a2d45);--band:#b0362a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
-html{scroll-padding-top:64px}
-.w{max-width:1100px;margin:0 auto;padding:0 18px}
-header{padding:44px 0 28px;border-bottom:2px solid var(--ink)}
-h1{font:700 clamp(30px,5vw,48px)/1.1 "Gowun Batang",serif;margin:0 0 10px}
-.sub{color:var(--mut);margin:0}
-.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin:28px 0 8px}
-.flow a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:12px 10px;min-height:118px}
-.flow a:hover,.flow a:focus-visible{border-color:var(--red);outline:none}
-.flow b{display:block;color:var(--red);font-size:14px}
-.flow span{display:block;font-weight:800;line-height:1.3;margin:4px 0}
-.flow small{color:var(--mut);font-size:13px;line-height:1.4;display:block}
-@media(max-width:760px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:420px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px}
+.scroll{overflow-x:auto}
+header{background:var(--band);color:#fff}
+.hero{max-width:1240px;margin:auto;padding:40px 20px 32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+h1{font:600 clamp(32px,5vw,50px)/1.05 Spectral,"Noto Sans KR",serif;margin:0 0 14px}
+.hero p{margin:0 0 10px;max-width:34em;color:#dfe3ff}
+.hero svg{width:100%;height:auto}
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:8px 0}
-nav a{flex:none;padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600}
-nav a:hover,nav a:focus-visible{background:var(--hl);outline:none}
-@media(max-width:900px){nav{position:static}}
-section{padding:40px 0 10px;border-bottom:1px solid var(--line)}
-h2{font:700 clamp(24px,3.4vw,32px)/1.2 "Gowun Batang",serif;margin:0 0 6px}
-h2 em{font-style:normal;color:var(--red)}
-.goal{color:var(--mut);margin:0 0 20px}
-h3{font-size:18px;margin:26px 0 10px}
-.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-@media(max-width:700px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
-.c{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.c h4{margin:0 0 6px;font-size:16px}
-.c p{margin:0}
-ul,ol{padding-left:1.3em;margin:6px 0}
-li{margin:3px 0}
-mark{background:var(--hl);color:inherit;padding:0 2px}
-.key{border-left:4px solid var(--red);background:var(--card);padding:12px 16px;margin:16px 0;border-radius:0 8px 8px 0}
-.key b{color:var(--red)}
-.ex{font-size:15px;color:var(--mut);border:1px dashed var(--line);padding:10px 14px;border-radius:8px;margin:8px 0}
-.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
-.steps span{background:var(--card);border:1.5px solid var(--blue);color:var(--blue);border-radius:6px;padding:4px 10px;font-weight:600;font-size:15px}
-.steps i{color:var(--mut);font-style:normal}
-table{border-collapse:collapse;width:100%;background:var(--card);font-size:15px}
-th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:var(--hl)}
-.tip{font-size:14px;color:var(--mut)}
-details{background:var(--card);border:1px solid var(--line);border-radius:8px;margin:8px 0}
-summary{cursor:pointer;padding:12px 14px;font-weight:600;min-height:44px}
-summary:focus-visible{outline:2px solid var(--red)}
-details div{padding:0 14px 12px;border-top:1px dashed var(--line)}
-.exam{background:var(--red);color:#fff;border-radius:12px;padding:20px 22px;margin:28px 0 0}
-.exam h2{color:#fff}
-.exam .g3 div{background:rgba(255,255,255,.14);border-radius:8px;padding:10px 12px}
-.exam b{display:block;font-size:22px}
-.crumb{font-size:14px;color:var(--mut);margin:0 0 12px}.crumb a{color:var(--blue)}
-footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+nav .scroll{display:flex;gap:6px;max-width:1240px;margin:auto;padding:8px 16px;white-space:nowrap}
+nav a{flex:none;padding:10px 12px;border-radius:8px;color:var(--ink);text-decoration:none;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--pale);outline:none}
+@media(max-width:900px){nav{position:static}.hero{grid-template-columns:minmax(0,1fr)}}
+main{max-width:1240px;margin:auto;padding:8px 20px 60px}
+section{padding:36px 0 12px;border-bottom:1px solid var(--line)}
+h2{font:600 clamp(26px,3.4vw,36px)/1.15 Spectral,"Noto Sans KR",serif;margin:0 0 6px}
+h2 small{display:block;font:400 15px/1.4 "Noto Sans KR",sans-serif;color:var(--mut);margin-top:6px}
+h3{font-size:18px;margin:26px 0 8px;color:var(--acc)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:4px 36px}
+.box{background:var(--pale);border-radius:12px;padding:14px 18px;margin:10px 0}
+.exam{border-left:4px solid var(--acc);background:var(--pale);padding:12px 18px;margin:18px 0;border-radius:0 12px 12px 0}
+.exam b{color:var(--acc)}
+ul{padding-left:1.2em;margin:6px 0}li{margin:4px 0}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0}
+td,th{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:14px}
+details{border:1px solid var(--line);border-radius:10px;padding:10px 16px;margin:8px 0}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+details[open] summary{margin-bottom:6px}
+.note{color:var(--mut);font-size:14px}
+.katex{font-size:1.06em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>.prob{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}.prob details{border:0;padding:0;margin:8px 0 0}.prob summary{color:var(--acc);font-size:15px;min-height:24px}.prob .pq pre{margin:8px 0}.prob details pre{margin:6px 0}</style>
 </head>
+<style>pre{background:var(--pale);border-radius:10px;padding:12px 16px;overflow-x:auto;font:14.5px/1.5 ui-monospace,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}.hero p{color:#fff;opacity:.9}</style>
+<style>
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:700px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.c{border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.c h4{margin:0 0 4px;font-size:16px}.c p{margin:0}
+.key{border-left:4px solid var(--acc);background:var(--pale);padding:12px 18px;margin:16px 0;border-radius:0 12px 12px 0}
+.key b{color:var(--acc)}
+.ex{font-size:15px;color:var(--mut);border:1px dashed var(--line);padding:10px 14px;border-radius:10px;margin:8px 0}
+.steps{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.steps span{border:1.5px solid var(--acc);color:var(--acc);border-radius:8px;padding:3px 10px;font-weight:600;font-size:15px}
+.steps i{color:var(--mut);font-style:normal}
+.tip{font-size:14px;color:var(--mut)}
+mark{background:light-dark(#fff1a8,#4a4418);color:inherit;padding:0 2px}
+.goal{color:var(--mut);margin:0 0 6px}
+.examinfo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.examinfo div{background:rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;color:#fff}
+.examinfo b{display:block;font-size:20px}
+@media(max-width:700px){.examinfo{grid-template-columns:minmax(0,1fr)}}
+figure{margin:10px 0;background:#fff;border-radius:10px;border:1px solid var(--line);overflow:hidden}
+figure img{display:block;width:100%;height:auto;max-width:720px;margin:auto}
+.box .katex-display{margin:4px 0}
+footer{max-width:1240px;margin:auto;padding:22px 20px 50px;color:var(--mut);font-size:14px}
+.prof{border:2px solid var(--acc);border-radius:16px;padding:20px 22px 14px;margin:30px 0 10px;background:var(--pale)}
+.prof h2{margin:0 0 14px}
+.pv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:700px){.pv{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:420px){.pv{grid-template-columns:minmax(0,1fr)}}
+.pv div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.pv span{display:block;font-size:13.5px;color:var(--mut);line-height:1.4}
+.pv b{display:block;font-size:21px;color:var(--acc);margin:2px 0;white-space:nowrap}
+.pnote{font-size:14px;color:var(--mut);margin:12px 0 0}
+</style>
+<style id="rs-css">.rs-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--pale,var(--card));border-radius:12px;padding:12px 14px;margin:14px 0}.rs-bar button{font:inherit;font-size:15px;padding:8px 14px;border-radius:9px;border:1px solid var(--acc,var(--blue));background:var(--acc,var(--blue));color:var(--bg);cursor:pointer;font-weight:600}.rs-bar .rs-orig{background:transparent;color:var(--acc,var(--blue))}.rs-bar select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.rs-bar label{font-size:15px}.rs-info{flex-basis:100%;font-size:14px;color:var(--mut)}.rs-tag{display:inline-block;font-size:12.5px;font-weight:400;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:0 6px 4px 0;vertical-align:middle}.rs-gen .rs-tag{border-color:var(--acc,var(--blue));color:var(--acc,var(--blue))}.opts{display:block;margin-top:6px}.opts .o{display:block;padding-left:1.7em;text-indent:-1.7em;font-weight:400}.opts .ol{font-style:normal}@media print{.rs-bar{display:none}}</style>
 <body>
-<header><div class="w">
-<p class="crumb"><a href="../../index.html">공부 정리</a> · 2026-2 · 의사소통과 글쓰기2 · <a href="writing2-w1-7.html">1~7주차 정리 보기</a></p>
-<h1>의사소통과 글쓰기2 · 9~14주차 정리</h1>
-<p class="sub">2부 설득과 토론. 읽은 글에서 질문을 뽑아 논제로 다듬고, 자료로 논증해 논설문 한 편을 완성하는 흐름입니다.</p>
-<div class="flow">
-<a href="#w9"><b>9주</b><span>질문 → 논제</span><small>외적 독서, 토론과 토의</small></a>
-<a href="#w10"><b>10주</b><span>논제 평가 · 자료 검증</span><small>토론 절차와 종류</small></a>
-<a href="#w11"><b>11주</b><span>설득과 논증</span><small>논점 · 논지 · 논거</small></a>
-<a href="#w12"><b>12주</b><span>자료 선별 · 서론 재료</span><small>출처·객관성·유관성·한계</small></a>
-<a href="#w13"><b>13주</b><span>PREP · 서론 + 본론</span><small>출처 표기법</small></a>
-<a href="#w14"><b>14주</b><span>결론 · 최종본</span><small>반론 재반박, 퇴고</small></a>
+<header><div class="hero">
+<div>
+<h1>의사소통과 글쓰기2 9~14주차 정리</h1>
+<p>2부 "설득과 토론": 읽은 글에서 질문을 뽑아 논제로 다듬고, 자료를 검증해 논증하고, 논설문 한 편을 완성하는 흐름을 주차별로 묶었습니다.</p>
+<p>1부(1~7주차, 설명과 발표)는 <a href="writing2-w1-7.html" style="color:#fff">따로 정리한 페이지</a>에 있습니다.</p>
+<div class="examinfo"><div><b>40분 내외</b>기말고사, 정시 전 입실</div><div><b>5~10문항</b>객관식·단답형·서술형</div><div><b>9~14주차</b>수업 + 이클래스 자료</div></div>
 </div>
-<div class="exam">
-<h2>기말고사 안내 (13주차 공지)</h2>
-<div class="g3">
-<div><b>40분 내외</b>우리 강의실, 정시 전 입실</div>
-<div><b>5~10문항</b>객관식 · 단답형 · 서술형 혼합</div>
-<div><b>9~14주차 전부</b>수업 내용 + 이클래스 학습자료실 자료</div>
-</div>
-</div>
+<svg viewBox="0 0 420 260" role="img" aria-label="서론, 본론 1, 본론 2, 결론으로 이어지는 논설문 4문단 구조">
+<g font-family="Noto Sans KR,sans-serif" text-anchor="middle">
+<g fill="#fff" fill-opacity=".14" stroke="#fff" stroke-width="2"><rect x="20" y="40" width="88" height="150" rx="10"/><rect x="118" y="40" width="88" height="150" rx="10"/><rect x="216" y="40" width="88" height="150" rx="10"/><rect x="314" y="40" width="88" height="150" rx="10"/></g>
+<rect x="314" y="40" width="88" height="150" rx="10" fill="#ffd84d" fill-opacity=".35"/>
+<g fill="#fff" font-size="15"><text x="64" y="70">1문단</text><text x="162" y="70">2문단</text><text x="260" y="70">3문단</text><text x="358" y="70">4문단</text></g>
+<g fill="#fff" font-size="22" font-weight="700"><text x="64" y="125">서론</text><text x="162" y="125">본론 1</text><text x="260" y="125">본론 2</text><text x="358" y="125">결론</text></g>
+<g fill="#fff" font-size="12.5"><text x="64" y="160">배경·정의</text><text x="64" y="177">주장(미괄)</text><text x="162" y="160">이유1</text><text x="162" y="177">+근거1</text><text x="260" y="160">이유2</text><text x="260" y="177">+근거2</text><text x="358" y="160">반론·재반박</text><text x="358" y="177">강조(미괄)</text></g>
+<text x="210" y="232" fill="#fff" font-size="16">논제 → 자료 검증 → 논증 → 논설문</text>
+</g>
+</svg>
 </div></header>
 
-<nav><div class="w scroll">
-<a href="#w9">9주차</a><a href="#w10">10주차</a><a href="#w11">11주차</a><a href="#w12">12주차</a><a href="#w13">13주차</a><a href="#w14">14주차</a><a href="#quiz">자가 점검</a>
+<nav><div class="scroll">
+<a href="#w9">9주 질문·논제</a><a href="#w10">10주 논제 평가·자료</a><a href="#w11">11주 논증</a><a href="#w12">12주 자료 선별</a><a href="#w13">13주 PREP·서론·본론</a><a href="#w14">14주 결론·최종본</a><a href="#quiz">자가점검</a><a href="#practice">연습문제</a>
 </div></nav>
 
-<main class="w">
-
+<main>
 <section id="w9">
-<h2><em>9주차</em> 읽은 글을 토론할 문제로 바꾸기</h2>
-<p class="goal">읽기 자료: 마이클 샌델 『정의란 무엇인가』 중 「철로를 이탈한 전차」, 「도덕적 딜레마」</p>
+<h2>9주차 읽은 글을 토론할 문제로 바꾸기<small>읽기 자료: 마이클 샌델 『정의란 무엇인가』 중 「철로를 이탈한 전차」, 「도덕적 딜레마」</small></h2>
 
 <h3>내적 독서와 외적 독서</h3>
 <div class="g2">
@@ -160,10 +169,8 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
 </ul></div></details>
 <p class="tip">[활동 3] 4번 셀프 체크: 의문문인가 · 쟁점이 하나인가 · 찬반 대립이 가능한가 · 용어·범위가 분명한가 · 자료를 찾을 수 있는가</p>
 </section>
-
 <section id="w10">
-<h2><em>10주차</em> 논제 조건, 토론 이해, 자료 검증</h2>
-<p class="goal">토론/토의 복습 → 논제 유형·평가 → 토론 절차와 종류 → 자료가 말해 주는 범위</p>
+<h2>10주차 논제 조건, 토론 이해, 자료 검증<small>토론/토의 복습 → 논제 유형·평가 → 토론 절차와 종류 → 자료가 말해 주는 범위</small></h2>
 
 <h3>복습 퀴즈: 토론 vs 토의</h3>
 <table class="stack"><thead><tr><th>기준</th><th>토론</th><th>토의</th></tr></thead><tbody>
@@ -227,10 +234,8 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
 <div class="key"><b>공식</b> 자료 + 연결 설명 = <mark>논거</mark>. 검색 요약·AI 답변은 원자료를 찾는 <b>단서</b>로만.</div>
 <p><b>자료 카드 항목</b>: 출처(작성자·기관·제목·날짜·위치) / 핵심 내용(내 말로 요약) / 활용(어떤 주장·이유를 뒷받침) / 연결(왜 도움이 되는가) / 한계(조사 범위·누락·다른 해석). AI 답변 속 수치 1개는 원자료까지 추적해 다른 점을 기록.</p>
 </section>
-
 <section id="w11">
-<h2><em>11주차</em> 설득의 이해와 논증</h2>
-<p class="goal">설득·주장·비판적 사고·논증의 정의, 논점·논지·논거 찾기, [실습 2-1] 토론 개요서</p>
+<h2>11주차 설득의 이해와 논증<small>설득·주장·비판적 사고·논증의 정의, 논점·논지·논거 찾기, [실습 2-1] 토론 개요서</small></h2>
 
 <h3>예문: 「취향을 두고 논쟁하지 말라」</h3>
 <p>독일 학생 '뮌헨'(보수적인 남부)은 피어싱을 여러 개 한 당원을 보고 "미친 짓"이라며 "그 돈으로 아프리카 어린이를 후원하라"고 했다. '함부르크'가 "귀걸이 한 쌍은 괜찮은데 왜 열 개는 비정상인가? 기준이 뭐야?"라고 묻자 논쟁은 <b>뮌헨의 패배</b>로 끝났다. 이유는 뮌헨이 <mark>욕설에 깔린 가치 판단의 정당성을 논증할 수 없었기 때문</mark>이다.</p>
@@ -269,10 +274,8 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
 </ul>
 <p class="tip">공통 주제 후보 중 1가지를 골라 11~14주차 활동에 사용. [실습 2-1]: 의사소통교육부 홈페이지 11주차 양식에 찬성·반대 입장의 이유·근거를 조사해 제출.</p>
 </section>
-
 <section id="w12">
-<h2><em>12주차</em> 자료 선별과 논설문 서론 준비</h2>
-<p class="goal">자료 조사·근거 선별 4가지 유의사항 → [실습 2-2] 조별 자유 토의 → 서론 재료</p>
+<h2>12주차 자료 선별과 논설문 서론 준비<small>자료 조사·근거 선별 4가지 유의사항 → [실습 2-2] 조별 자유 토의 → 서론 재료</small></h2>
 
 <h3>자료 준비 유의사항 4가지 (사례 중심)</h3>
 <table class="stack"><thead><tr><th>기준</th><th>좋은 예</th><th>나쁜 예</th><th>핵심 점검</th></tr></thead><tbody>
@@ -292,10 +295,8 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
 </div>
 <div class="key"><b>토의 결과 → 서론 재료</b><br>공통 배경·현상 → ① 사회·문화적 배경 / 모호한 핵심 개념 → ② 핵심 용어 정의("여기서 '__'이란 __을 말한다") / 검증된 입장 → ③ 나의 주장(미괄식). 예상 반론은 13~14주차 결론용으로 메모.</div>
 </section>
-
 <section id="w13">
-<h2><em>13주차</em> PREP 입론과 논설문 서론 + 본론</h2>
-<p class="goal">입론 구조 이해 → [활동 5] 입론서 분석 → 본론 작성법과 출처 표기 → [실습 2-3] 서론 + 본론1</p>
+<h2>13주차 PREP 입론과 논설문 서론 + 본론<small>입론 구조 이해 → [활동 5] 입론서 분석 → 본론 작성법과 출처 표기 → [실습 2-3] 서론 + 본론1</small></h2>
 
 <h3>PREP 기법 (입론의 구조)</h3>
 <div class="g2">
@@ -363,10 +364,8 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
 </tbody></table>
 <p class="tip">책·학술지 이름은 『 』, 논문·기사 제목은 「 」.</p>
 </section>
-
 <section id="w14">
-<h2><em>14주차</em> 결론 작성과 최종본 완성</h2>
-<p class="goal">본론2 · 결론 작성법 → [실습 2-4] 3~4문단 작성 + 고쳐 쓴 최종본 제출 (8점)</p>
+<h2>14주차 결론 작성과 최종본 완성<small>본론2 · 결론 작성법 → [실습 2-4] 3~4문단 작성 + 고쳐 쓴 최종본 제출 (8점)</small></h2>
 
 <h3>작성 전 점검: 서론과 본론이 만나는가?</h3>
 <ol><li>서론의 주장 문장에 밑줄</li><li>본론 각 문단의 이유 문장에 동그라미</li><li>주장의 범위와 이유의 범위가 같은가? 예) 서론은 '우리 대학 출석 정책'인데 본론은 '한국 대학 전체' → 한쪽으로 맞추기</li></ol>
@@ -425,42 +424,106 @@ footer{padding:30px 0 50px;color:var(--mut);font-size:14px}
 </section>
 
 <section id="quiz">
-<h2><em>자가 점검</em> 시험 대비 문제</h2>
-<p class="goal">객관식·단답형·서술형 혼합 대비. 답을 떠올린 뒤 펼쳐 보세요.</p>
-<div id="q"></div>
+<h2>자가점검 24문항<small>수업 내용으로 만든 문제입니다. 답을 떠올린 뒤 펼쳐 확인하세요.</small></h2>
+<div id="qs"></div>
+</section>
+<section id="practice">
+<h2>연습문제 24문항<small>기말 형식(객관식·단답형·서술형)에 맞춰 만들었습니다. 서술형은 모범 답안 예시이니 핵심어가 들어갔는지 확인하세요.</small></h2>
+<div class="pr-all">
+<div class="prob" data-grp="9주차"><div class="pq"><b>1.</b> 다음 중 <b>외적 독서</b>에 해당하지 <b>않는</b> 것은?<span class="opts"><span class="o">등장인물의 선택을 내 상황에 적용해 보기</span><span class="o">글의 주장에 대해 비평하기</span><span class="o" data-c="1">육하원칙으로 글의 내용을 정리하기</span><span class="o">조건을 바꿔 결과를 상상하기</span></span></div><details><summary>정답·해설</summary><b class="oans"></b> 육하원칙 정리·줄거리 요약·마인드맵은 객관적 사실을 파악하는 <b>내적 독서</b> 방법입니다.</details></div>
+<div class="prob" data-grp="9주차"><div class="pq"><b>2.</b> 다음 질문을 '내용 확인 / 조건 변경 / 현실 적용 / 판단 검토'로 분류하시오. (가) 희생 대상이 자원했다면 판단이 달라지는가? (나) 좋은 결과만으로 행위가 정당화되는가? (다) 두 상황의 조건과 결과는 무엇인가? (라) 공동의 이익을 위해 개인에게 어디까지 부담을 요구할 수 있는가?</div><details><summary>정답·해설</summary>(가) 조건 변경 (나) 판단 검토 (다) 내용 확인 (라) 현실 적용. 토론 주제로 발전하기 쉬운 것은 (나)와 (라).</details></div>
+<div class="prob" data-grp="9주차"><div class="pq"><b>3.</b> 토론과 토의를 비교한 설명으로 옳지 <b>않은</b> 것은?<span class="opts"><span class="o">토론은 결론을 정하고 출발한다</span><span class="o">토의는 협력적 사고로 최선의 방안을 찾는다</span><span class="o" data-c="1">토론은 진행이 자유롭고 토의는 규칙과 절차를 따른다</span><span class="o">토론의 목적은 상대 설득이다</span></span></div><details><summary>정답·해설</summary><b class="oans"></b> 반대입니다. 토론은 규칙·절차를 따르고 토의는 진행이 자유롭습니다.</details></div>
+<div class="prob" data-grp="9주차"><div class="pq"><b>4.</b> 다음 논제의 유형(사실·가치·정책)을 쓰시오. (1) 반값 등록금 제도를 전 대학에 시행해야 한다 (2) 개인의 이익보다 단체의 이익이 우선이다 (3) SNS 사용 시간이 대학생의 학업 성취를 떨어뜨린다</div><details><summary>정답·해설</summary>(1) 정책 (2) 가치 (3) 사실</details></div>
+<div class="prob" data-grp="9주차"><div class="pq"><b>5.</b> 좋은 토론 주제의 세 조건을 쓰고, '조선시대 기생의 혼인은 허용되어야 하는가?'가 어긴 조건을 고르시오.</div><details><summary>정답·해설</summary>시의성·공공성·대립성. 이 논제는 지금 판단이 필요한 문제가 아니므로 <b>시의성</b>이 없습니다.</details></div>
+<div class="prob" data-grp="9주차"><div class="pq"><b>6.</b> '내 룸메이트는 나에게 사과해야 하는가?'가 토론 논제로 부적절한 이유는?</div><details><summary>정답·해설</summary>사적인 문제라 공동의 규칙·권리·이해관계와 관련이 없어 <b>공공성</b>이 없습니다.</details></div>
+<div class="prob" data-grp="9주차"><div class="pq"><b>7.</b> 논제 'SNS는 나쁜가?'를 조건에 맞게 고쳐 쓰시오.</div><details><summary>정답·해설</summary>예시: "대학은 수업 시간 중 SNS 사용을 금지해야 하는가?" 대상(대학·수업 시간), 쟁점(사용 금지)을 하나로 좁히고 용어 범위를 분명히 하면 정답으로 봅니다.</details></div>
+<div class="prob" data-grp="10주차"><div class="pq"><b>8.</b> 토론 절차 4단계를 순서대로 쓰고, '심문'에서 피해야 할 태도를 쓰시오.</div><details><summary>정답·해설</summary>입론 → 심문 → 반박 → 판정. 심문은 비난이 아니라 용어·자료·추론의 빈틈을 질문으로 확인하는 것입니다("그 자료는 틀렸어요" 대신 "어느 집단을 조사한 자료인가요?").</details></div>
+<div class="prob" data-grp="10주차"><div class="pq"><b>9.</b> 토론 종류와 인원을 바르게 짝지은 것은?<span class="opts"><span class="o">링컨-더글라스 2:2</span><span class="o" data-c="1">CEDA 2:2</span><span class="o">칼 포퍼 1:1</span><span class="o">의회 토론 3:3</span></span></div><details><summary>정답·해설</summary><b class="oans"></b> 링컨-더글라스 1:1(가치 토론), CEDA 2:2(정책 토론, 12단계), 의회 2:2, 칼 포퍼 3:3.</details></div>
+<div class="prob" data-grp="10주차"><div class="pq"><b>10.</b> '도입한 학교에서 지각이 줄었다 → 정책 덕분에 지각이 줄었다'의 논리적 허점은?</div><details><summary>정답·해설</summary>함께 일어남 ≠ 원인. 두 현상이 동시에 나타났다고 인과 관계가 증명되지는 않습니다.</details></div>
+<div class="prob" data-grp="10주차"><div class="pq"><b>11.</b> 출처가 있는 자료를 논거로 쓰기 전 점검할 4가지 기준을 쓰시오.</div><details><summary>정답·해설</summary>① 출처 분명(작성자·기관·날짜) ② 객관성(대상·방법·규모) ③ 유관성(같은 대상·쟁점) ④ 한계(말할 수 없는 범위)</details></div>
+<div class="prob" data-grp="12주차"><div class="pq"><b>12.</b> 대학생 AI 활용 논제에 '초·중·고 AI 디지털교과서 연구'를 근거로 쓰면 어떤 기준을 어기는가?</div><details><summary>정답·해설</summary><b>유관성</b>. 조사 대상(초·중·고)이 논제의 대상(대학생)과 다릅니다.</details></div>
+<div class="prob" data-grp="11주차"><div class="pq"><b>13.</b> '주장'이 되려면 갖춰야 할 조건 두 가지와, 주장이 될 수 없는 말의 예 두 가지를 쓰시오.</div><details><summary>정답·해설</summary>가치 판단을 포함할 것, 진리 값(참/거짓)을 가질 것. 질문·인사·명령·부탁은 주장이 아닙니다.</details></div>
+<div class="prob" data-grp="11주차"><div class="pq"><b>14.</b> 논증이 추론과 다른 점을 한 문장으로 쓰시오.</div><details><summary>정답·해설</summary>논증은 입증할 결론(주장)이 이미 정해져 있고, 이유·근거로 그 주장이 옳음을 증명한다는 점에서 추론과 다릅니다.</details></div>
+<div class="prob" data-grp="11주차"><div class="pq"><b>15.</b> 논지 "대학은 조별과제 개인 성적에 동료평가를 반영해야 한다."의 논점을 쓰시오.</div><details><summary>정답·해설</summary>"대학은 조별과제 개인 성적에 동료평가를 반영해야 하는가, 아닌가?" (결론 끝을 '-인가 아닌가/-인지 아닌지'로 바꿈)</details></div>
+<div class="prob" data-grp="13주차"><div class="pq"><b>16.</b> PREP 기법의 네 요소를 순서대로 쓰고 각각의 역할을 쓰시오.</div><details><summary>정답·해설</summary>Point(주장) → Reason(이유) → Example(사례·객관적 데이터) → Point(요약하며 강조)</details></div>
+<div class="prob" data-grp="13주차"><div class="pq"><b>17.</b> 남녀공학 찬성 입론서에서 E1이 '토론자의 형' 사례에 기댄 것이 약점인 이유와 보완책은?</div><details><summary>정답·해설</summary>개인 일화라 일반화하기 어렵습니다. 남고·여고·공학 학생 1000명 설문처럼 객관적 데이터를 근거로 한 R2+E2를 추가합니다.</details></div>
+<div class="prob" data-grp="13주차"><div class="pq"><b>18.</b> 논설문 서론의 구성 요소를 순서대로 쓰고, 주장 문장의 위치를 쓰시오.</div><details><summary>정답·해설</summary>주제가 등장한 배경 → 핵심 용어 정의 → (문제 상황) → 주장. 주장은 문단 <b>마지막</b>(미괄식).</details></div>
+<div class="prob" data-grp="13주차"><div class="pq"><b>19.</b> 본론 한 문단을 R+E+P로 쓸 때 각 부분에 들어갈 문장 형태를 쓰시오.</div><details><summary>정답·해설</summary>R: "그 이유로 첫째, ~하기 때문이다." / E: 통계·연구·사례 + 출처(외각주 또는 내각주) / P: "이처럼 ~은 ~임을 보여준다."</details></div>
+<div class="prob" data-grp="14주차"><div class="pq"><b>20.</b> 결론 4단계를 순서대로 쓰시오.</div><details><summary>정답·해설</summary>반론 소개 → 반론의 허점 제시 → 재반박 → 본론 이유 요약 및 주장 강조</details></div>
+<div class="prob" data-grp="13주차"><div class="pq"><b>21.</b> 다음 출처 표기에서 틀린 곳을 고치시오. 강유진(2008), 『근대 주체로서의 성장과 가족로망스』, 「어문논집」 39, 중앙어문학회.</div><details><summary>정답·해설</summary>논문 제목은 「 」, 수록 학술지는 『 』입니다. → 강유진(2008), 「근대 주체로서의 성장과 가족로망스」, 『어문논집』 39, 중앙어문학회.</details></div>
+<div class="prob" data-grp="14주차"><div class="pq"><b>22.</b> 내각주를 (홍길동, 2024: 56) 형식으로만 썼을 때 반드시 해야 할 일은?</div><details><summary>정답·해설</summary>결론 뒤에 서지 정보를 모두 갖춘 <b>참고 자료 목록</b>을 따로 작성합니다.</details></div>
+<div class="prob" data-grp="14주차"><div class="pq"><b>23.</b> 최종본(실습 2-4) 작성 조건 중 분량 조건과, 서론·결론의 공통 조건을 쓰시오.</div><details><summary>정답·해설</summary>각 문단 최소 300자 이상(띄어쓰기 포함). 서론과 결론은 모두 미괄식.</details></div>
+<div class="prob" data-grp="14주차"><div class="pq"><b>24.</b> 서술형: 반론을 완전히 논박하기 어려울 때 결론을 어떻게 쓰는지, 문장 틀을 들어 설명하시오.</div><details><summary>정답·해설</summary>반대 입장의 일부를 수용합니다. "___한 경우에는 반론이 타당하므로, 내 주장은 ___ 조건에서 유효하다"처럼 주장의 적용 조건을 좁혀 설득력을 유지합니다.</details></div>
+</div>
 </section>
 </main>
-<footer><div class="w">9~14주차 수업 자료(PDF 6개) 기준 정리. 풀이로 표시한 부분은 슬라이드에 정답이 없어 수업 기준에 맞춰 정리한 것입니다. · <a href="../../index.html">목록으로</a></div></footer>
-
 <script>
 {
-const qs=[
-["외적 독서란 무엇이며, 내적 독서와 어떻게 다른가?","내적 독서는 주제·정보·작가 의도 같은 객관적 사실을 파악하는 읽기, 외적 독서는 의견·상상·감상·적용으로 이해를 확장하는 발산적 읽기. 외적 독서는 텍스트에서 멀어지는 게 아니라 넓혀 읽는 것."],
-["토론 주제로 발전하기 쉬운 질문 유형 두 가지는?","현실 적용 질문, 판단 검토 질문."],
-["토론과 토의의 차이를 목적·출발점·사고 방식으로 설명하라.","토론: 상대 설득, 결론을 정하고 출발, 대립·논증·변증법적 사고, 규칙과 절차. 토의: 협의로 최선의 방안 모색, 결론 도출을 위해 출발, 협력적·집단적 사고, 자유로운 진행."],
-["논제의 세 유형과 각 예는?","사실(SNS 사용 시간이 학업 성취를 떨어뜨리는가?), 가치(사랑이 돈보다 중요한가?), 정책(전면 무상 급식을 시행해야 하는가?)."],
-["좋은 토론 주제의 세 조건은?","시의성, 공공성, 대립성."],
-["'대학은 AI를 허용하고 시험을 없애야 하는가?'의 문제점은?","하나의 논제에 두 쟁점이 들어 있음 → 두 논제로 분리. 'AI 허용'의 용어 정의도 필요."],
-["토론의 절차 4단계와 심문·반박의 주의점은?","입론 → 심문 → 반박 → 판정. 심문 ≠ 비난(빈틈을 질문으로 확인), 반박 ≠ 내 주장 반복(상대 논거를 짚고 직접 답하기)."],
-["1:1 가치 토론, 2:2 정책 토론(12단계), 3:3 토론의 이름은?","링컨-더글라스 토론, CEDA 토론, 칼 포퍼 토론. (의회 토론은 2:2 영국 의회식)"],
-["'수업 만족도가 높았다 → 성적이 올랐다'의 허점은? 나머지 두 가지 허점도 말하라.","만족 ≠ 성과. 그 밖에 일부 ≠ 전체, 함께 일어남 ≠ 원인."],
-["출처가 있어도 좋은 근거인지 점검하는 4가지 기준은?","출처 분명(작성자·기관·날짜), 객관성(대상·방법·규모), 유관성(같은 대상·쟁점), 한계(말할 수 없는 범위)."],
-["'자료 + ____ = 논거'의 빈칸은?","연결 설명."],
-["주장의 조건(예문 A)과, 주장이 아닌 말의 예는?","가치 판단을 포함하고 진리 값(참/거짓)을 가져야 함. 질문, 인사, 명령, 부탁은 주장이 아님."],
-["비판적 사고와 논증의 정의는? 논증이 추론과 다른 점은?","비판적 사고: 주장을 뒷받침하는 이유·근거의 타당성을 살피는 사고. 논증: 이유·근거를 들어 주장이 옳음을 증명하는 것. 입증할 결론(주장)이 이미 있다는 점에서 추론과 다르다. 구성: 주장(결론) + 근거(전제) + 증명 과정."],
-["논점·논지·논거를 각각 설명하고, 논점을 찾는 방법은?","논점=논란거리(그런가 안 그런가), 논지=주장·결론(글쓴이 관점), 논거=이유와 근거. 결론 끝을 '-인지 아닌지/-인가 아닌가'로 바꾸면 논점."],
-["「취향을 두고 논쟁하지 말라」에서 뮌헨이 진 이유는?","욕설에 깔린 가치 판단(정상/비정상의 기준)의 정당성을 논증할 수 없었기 때문."],
-["PREP의 각 글자는?","Point(주장) - Reason(이유) - Example(사례·데이터) - Point(강조·요약)."],
-["남녀공학 찬성 입론서의 가장 약한 곳과 보완 방법은?","E1이 '토론자의 형' 개인 일화에 의존. 1000명 설문 같은 객관적 데이터를 근거로 한 R2+E2 추가."],
-["논설문 서론의 세 요소와 순서, 주장의 위치는?","사회·문화적 배경 → 핵심 용어 정의 → 나의 주장. 주장은 문단 마지막(미괄식)."],
-["본론 한 문단의 구성 공식은?","이유(R) 제시 → 근거(E) 인용 + 출처 → 해석·연결(P) '이처럼 ~은 ~임을 보여준다'."],
-["결론의 4단계는?","반론 소개 → 반론의 허점 제시 → 재반박 → 본론 이유 요약 및 주장 강조."],
-["논문과 신문 기사의 출처 표기 형식은?","논문: 저자(발행연도), 「논제」, 『수록지명』 권/호, 발행기관. 신문: 필자명, 「기사명」, 신문명, 연월일, 전자 주소."],
-["출처 표시 유의사항 3가지는?","외각주·내각주 중 하나로 통일 / (필자, 연도: 쪽) 내각주만 쓰면 결론 뒤 참고 자료 목록 필수 / 게시일 없는 온라인 자료는 URL 뒤 검색일 기재."],
-["최종본의 분량 조건과 퇴고 시 최소 수정 3곳은?","각 문단 300자 이상(띄어쓰기 포함). 연결 설명 1 + 반론 보강 1 + 표현 1."],
-["서술형 대비: 다음 자료를 논거로 쓸 때의 문제를 지적하라. '우리 학과 단톡방 25명 중 80%가 AI 과제 허용에 찬성 → 대학생 대부분이 찬성'","객관성 부족(표본이 작고 특정 학과에 치우침)과 일부 ≠ 전체의 성급한 일반화. 조사 대상·규모·방법이 명시된 전국 단위 조사(예: KRIVET 726명)로 바꾸고 대상·규모를 함께 적어야 한다."]
-];
-document.getElementById('q').innerHTML=qs.map((x,i)=>`<details><summary>Q${i+1}. ${x[0]}</summary><div>${x[1]}</div></details>`).join('');
+const Q=[["외적 독서란 무엇이며, 내적 독서와 어떻게 다른가?", "내적 독서는 주제·정보·작가 의도 같은 객관적 사실을 파악하는 읽기, 외적 독서는 의견·상상·감상·적용으로 이해를 확장하는 발산적 읽기. 외적 독서는 텍스트에서 멀어지는 게 아니라 넓혀 읽는 것."], ["토론 주제로 발전하기 쉬운 질문 유형 두 가지는?", "현실 적용 질문, 판단 검토 질문."], ["토론과 토의의 차이를 목적·출발점·사고 방식으로 설명하라.", "토론: 상대 설득, 결론을 정하고 출발, 대립·논증·변증법적 사고, 규칙과 절차. 토의: 협의로 최선의 방안 모색, 결론 도출을 위해 출발, 협력적·집단적 사고, 자유로운 진행."], ["논제의 세 유형과 각 예는?", "사실(SNS 사용 시간이 학업 성취를 떨어뜨리는가?), 가치(사랑이 돈보다 중요한가?), 정책(전면 무상 급식을 시행해야 하는가?)."], ["좋은 토론 주제의 세 조건은?", "시의성, 공공성, 대립성."], ["'대학은 AI를 허용하고 시험을 없애야 하는가?'의 문제점은?", "하나의 논제에 두 쟁점이 들어 있음 → 두 논제로 분리. 'AI 허용'의 용어 정의도 필요."], ["토론의 절차 4단계와 심문·반박의 주의점은?", "입론 → 심문 → 반박 → 판정. 심문 ≠ 비난(빈틈을 질문으로 확인), 반박 ≠ 내 주장 반복(상대 논거를 짚고 직접 답하기)."], ["1:1 가치 토론, 2:2 정책 토론(12단계), 3:3 토론의 이름은?", "링컨-더글라스 토론, CEDA 토론, 칼 포퍼 토론. (의회 토론은 2:2 영국 의회식)"], ["'수업 만족도가 높았다 → 성적이 올랐다'의 허점은? 나머지 두 가지 허점도 말하라.", "만족 ≠ 성과. 그 밖에 일부 ≠ 전체, 함께 일어남 ≠ 원인."], ["출처가 있어도 좋은 근거인지 점검하는 4가지 기준은?", "출처 분명(작성자·기관·날짜), 객관성(대상·방법·규모), 유관성(같은 대상·쟁점), 한계(말할 수 없는 범위)."], ["'자료 + ____ = 논거'의 빈칸은?", "연결 설명."], ["주장의 조건(예문 A)과, 주장이 아닌 말의 예는?", "가치 판단을 포함하고 진리 값(참/거짓)을 가져야 함. 질문, 인사, 명령, 부탁은 주장이 아님."], ["비판적 사고와 논증의 정의는? 논증이 추론과 다른 점은?", "비판적 사고: 주장을 뒷받침하는 이유·근거의 타당성을 살피는 사고. 논증: 이유·근거를 들어 주장이 옳음을 증명하는 것. 입증할 결론(주장)이 이미 있다는 점에서 추론과 다르다. 구성: 주장(결론) + 근거(전제) + 증명 과정."], ["논점·논지·논거를 각각 설명하고, 논점을 찾는 방법은?", "논점=논란거리(그런가 안 그런가), 논지=주장·결론(글쓴이 관점), 논거=이유와 근거. 결론 끝을 '-인지 아닌지/-인가 아닌가'로 바꾸면 논점."], ["「취향을 두고 논쟁하지 말라」에서 뮌헨이 진 이유는?", "욕설에 깔린 가치 판단(정상/비정상의 기준)의 정당성을 논증할 수 없었기 때문."], ["PREP의 각 글자는?", "Point(주장) - Reason(이유) - Example(사례·데이터) - Point(강조·요약)."], ["남녀공학 찬성 입론서의 가장 약한 곳과 보완 방법은?", "E1이 '토론자의 형' 개인 일화에 의존. 1000명 설문 같은 객관적 데이터를 근거로 한 R2+E2 추가."], ["논설문 서론의 세 요소와 순서, 주장의 위치는?", "사회·문화적 배경 → 핵심 용어 정의 → 나의 주장. 주장은 문단 마지막(미괄식)."], ["본론 한 문단의 구성 공식은?", "이유(R) 제시 → 근거(E) 인용 + 출처 → 해석·연결(P) '이처럼 ~은 ~임을 보여준다'."], ["결론의 4단계는?", "반론 소개 → 반론의 허점 제시 → 재반박 → 본론 이유 요약 및 주장 강조."], ["논문과 신문 기사의 출처 표기 형식은?", "논문: 저자(발행연도), 「논제」, 『수록지명』 권/호, 발행기관. 신문: 필자명, 「기사명」, 신문명, 연월일, 전자 주소."], ["출처 표시 유의사항 3가지는?", "외각주·내각주 중 하나로 통일 / (필자, 연도: 쪽) 내각주만 쓰면 결론 뒤 참고 자료 목록 필수 / 게시일 없는 온라인 자료는 URL 뒤 검색일 기재."], ["최종본의 분량 조건과 퇴고 시 최소 수정 3곳은?", "각 문단 300자 이상(띄어쓰기 포함). 연결 설명 1 + 반론 보강 1 + 표현 1."], ["서술형 대비: 다음 자료를 논거로 쓸 때의 문제를 지적하라. '우리 학과 단톡방 25명 중 80%가 AI 과제 허용에 찬성 → 대학생 대부분이 찬성'", "객관성 부족(표본이 작고 특정 학과에 치우침)과 일부 ≠ 전체의 성급한 일반화. 조사 대상·규모·방법이 명시된 전국 단위 조사(예: KRIVET 726명)로 바꾸고 대상·규모를 함께 적어야 한다."]];
+document.getElementById('qs').innerHTML=Q.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary>${q[1]}</details>`).join('');
+}
+</script>
+<script id="rs-js">
+/* 랜덤 문제 세트: 섞기 + 문항 수 선택 + 숫자 바꾸는 계산 문제 */
+const R={
+ ri:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+ pick:a=>a[Math.floor(Math.random()*a.length)],
+ shuf:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+ sup:e=>'10<sup>'+String(e).replace('-','−')+'</sup>',
+ /* 유효숫자 s자리. 아주 크거나 작으면 a × 10ⁿ */
+ f:(x,s=3)=>{if(!isFinite(x))return '—';if(x===0)return '0';const a=Math.abs(x);
+  if(a>=1e-3&&a<1e4){let t=x.toPrecision(s);if(/e/.test(t))t=String(Math.round(x));return t.replace('-','−')}
+  let e=Math.floor(Math.log10(a)),m=x/Math.pow(10,e);if(Math.abs(+m.toPrecision(s))>=10){m/=10;e++}
+  return m.toPrecision(s).replace('-','−')+' × '+R.sup(e)},
+ n:(x,d=2)=>{const t=(+x.toFixed(d)).toString();return t.replace('-','−')},
+ C:(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},
+ fact:n=>n<=1?1:n*R.fact(n-1),
+ esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),
+ code:s=>'<pre>'+R.esc(s)+'</pre>', k:s=>'<code>'+R.esc(s)+'</code>'
+};
+const CIRC='①②③④⑤⑥';
+function labelOpts(el,shuffle){
+ el.querySelectorAll('.opts').forEach(box=>{
+  let os=[...box.children];if(shuffle){os=R.shuf(os);os.forEach(o=>box.appendChild(o))}
+  let ans='';os.forEach((o,i)=>{let l=o.querySelector('.ol');if(!l){l=document.createElement('i');l.className='ol';o.prepend(l)}l.textContent=CIRC[i]+' ';if(o.dataset.c)ans=CIRC[i]+' '+o.textContent.slice(2)});
+  const p=box.closest('.prob,.q,details')||el;p.querySelectorAll('.oans').forEach(b=>b.textContent='정답 '+ans+'.')
+ })
+}
+function grpOf(el){let n=el;while(n&&n!==document.body){let p=n.previousElementSibling;while(p){if(/^H[23]$/.test(p.tagName))return (p.firstChild&&p.firstChild.textContent||p.textContent).trim();p=p.previousElementSibling}n=n.parentElement}return ''}
+/* o: {box, sel, num(el,n), gens:[{keys:[...], g:'그룹', make:()=>[q,a]}], build(n,q,a,g), sizes:[10,15,20], def:10, title} */
+function RandSet(o){
+ const box=o.box;if(!box)return;
+ const st=[...box.querySelectorAll(o.sel)];
+ st.forEach(el=>{el.dataset.grp=el.dataset.grp||grpOf(el);labelOpts(el,false)});
+ const gens=o.gens||[],cover=new Set(gens.flatMap(g=>g.keys||[]));
+ const pool=st.filter(el=>!cover.has(el.dataset.gen));
+ const total=pool.length+gens.length;
+ const sizes=(o.sizes||[10,15,20]).filter(s=>s<total);
+ const bar=document.createElement('div');bar.className='rs-bar';
+ bar.innerHTML=`<button type="button" class="rs-new">🎲 ${o.title||'새 문제 세트'}</button><label>문항 수 <select>${sizes.map(s=>`<option value="${s}"${s===(o.def||10)?' selected':''}>${s}문항</option>`).join('')}<option value="all"${sizes.includes(o.def||10)?'':' selected'}>전체 ${total}문항</option></select></label><button type="button" class="rs-orig" hidden>원래 문제로</button><span class="rs-info">${gens.length?`버튼을 누를 때마다 순서와 보기가 섞이고, 계산 문제 ${gens.length}종은 숫자가 새로 바뀌어 정답·풀이도 다시 계산됩니다.`:'버튼을 누를 때마다 문제 순서와 보기가 섞이고 일부만 뽑아 출제됩니다.'}</span>`;
+ const out=document.createElement('div');out.className='rs-out';out.hidden=true;
+ box.parentNode.insertBefore(bar,box);box.parentNode.insertBefore(out,box);
+ const sel=bar.querySelector('select'),orig=bar.querySelector('.rs-orig'),info=bar.querySelector('.rs-info');
+ bar.querySelector('.rs-new').onclick=()=>{
+  const want=sel.value==='all'?total:+sel.value;
+  const cand=R.shuf([...pool.map(el=>({el})),...gens.map(g=>({g}))]).slice(0,want);
+  out.innerHTML='';let ng=0;
+  cand.forEach((c,i)=>{let el;
+   if(c.el){el=c.el.cloneNode(true);el.removeAttribute('id');el.querySelectorAll('details').forEach(d=>d.open=false);labelOpts(el,true);o.num(el,i+1)}
+   else{let qa;try{qa=c.g.make()}catch(e){qa=['(문제 생성 오류)',String(e)]}ng++;
+    const t=document.createElement('template');t.innerHTML=o.build(i+1,qa[0],qa[1],c.g.g).trim();el=t.content.firstElementChild;el.classList.add('rs-gen')}
+   if(o.tag!==false){const g=c.el?c.el.dataset.grp:c.g.g;if(g){const s=document.createElement('span');s.className='rs-tag';s.textContent=g+(c.g?' · 새 숫자':'');const h=el.querySelector(o.tagIn||'*')||el,r=o.tagAfter&&h.querySelector(o.tagAfter);if(r){r.after(' ',s)}else h.prepend(s)}}
+   out.appendChild(el)});
+  out.hidden=false;box.hidden=true;orig.hidden=false;
+  info.textContent=`${total}문항 중 ${want}문항을 무작위로 뽑았어요${ng?` (숫자가 새로 바뀐 계산 문제 ${ng}개)`:''}. 다시 누르면 새 세트가 나옵니다.`;
+  if(o.after)o.after(out);bar.scrollIntoView({block:'start'})};
+ orig.onclick=()=>{out.hidden=true;box.hidden=false;orig.hidden=true;out.innerHTML='';info.textContent='원래 문제를 보고 있어요.'};
+}
+
+{
+const GENS=[];
+RandSet({box:document.querySelector('#practice .pr-all'),sel:'.prob',num:(el,n)=>{el.querySelector('.pq>b').textContent=n+'.'},gens:GENS,tagIn:'.pq',tagAfter:'b',build:(n,q,a)=>`<div class="prob"><div class="pq"><b>${n}.</b> ${q}</div><details><summary>정답·해설</summary><div>${a}</div></details></div>`});
+RandSet({box:document.getElementById('qs'),sel:'details',title:'자가점검 섞기',def:10,tag:false,num:(el,n)=>{const s=el.querySelector('summary');s.innerHTML=s.innerHTML.replace(/^\d+\./,n+'.')}});
 }
 </script>
 </body>

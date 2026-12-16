@@ -28,12 +28,11 @@
 | `study-2026-2-c-programming` | 컴퓨터 프로그래밍(C) 정리 | 대학 생활·학습 | 2026.09 |
 | `study-2026-2-english-comm2` | English Communication 2 정리 | 대학 생활·학습 | 2026.09 |
 | `study-2026-2-physics-ch15-20` | 일반물리학 15~20장 정리 | 대학 생활·학습 | 2026.09 |
-| `study-2026-2-physics-ch15-20-practice` | 일반물리학 15~20장 연습문제 | 대학 생활·학습 | 2026.09 |
 | `study-2026-2-physics-mech` | 일반물리학 1~7장 정리 | 대학 생활·학습 | 2026.09 |
 | `study-2026-2-selfdev2` | 자기계발과 미래설계2 정리 | 대학 생활·학습 | 2026.09 |
 | `study-2026-2-statistics` | 일반통계학 1~6장 정리 | 대학 생활·학습 | 2026.09 |
 | `study-2026-2-writing2-w1-7` | 의사소통과 글쓰기2 1~7주차 정리 | 대학 생활·학습 | 2026.09 |
-| `study-2026-2-writing2-w9-14` | 의사소통과 글쓰기2 · 9~14주차 정리 | 대학 생활·학습 | 2026.09 |
+| `study-2026-2-writing2-w9-14` | 의사소통과 글쓰기2 9~14주차 정리 | 대학 생활·학습 | 2026.09 |
 | `space-bullet-survival` | 우주 탄막 서바이벌 | 프로젝트 | 2026.05 ~ 06.08 |
 | `study-arduino-final` | 컴퓨터공학 입문 기말 정리 | 대학 생활·학습 | 2026.03 |
 | `study-english-comm` | English Communication 정리 | 대학 생활·학습 | 2026.03 |
@@ -550,6 +549,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 - 문자열
 - 진법 변환
 - 자가점검 15문항
+- 연습문제 32문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/c-programming.html)에서.
 
@@ -570,7 +570,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 
 ##### 다룬 내용
 
-- 시제 요약
+- 시제 한눈에
 - Unit 1 Review: Be동사와 Do동사
 - Unit 2–3 What are you doing?: 현재진행 vs 현재
 - Unit 4–5 과거: Were you a student? / What did you do last month?
@@ -581,6 +581,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 - Unit 10 Review: 네 시제 모두
 - 대화 모델 (말하기 평가용)
 - 자가점검 15문항
+- 연습문제 24문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/english-comm2.html)에서.
 
@@ -593,7 +594,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 - 카테고리: 대학 생활·학습
 - 기간: 2026.09
 - 태그: 공부 정리, 일반물리학
-- 무엇을 했는지: 일반물리학 15~20장(전기력과 전기장, 전기에너지와 전기용량, 전류와 저항, 직류 회로, 자기, 유도 전압과 인덕턴스)의 공식, 슬라이드 예제, 시험 포인트를 장별로 정리한 공부 노트.
+- 무엇을 했는지: 일반물리학 15~20장(전기력과 전기장, 전기에너지와 전기용량, 전류와 저항, 직류 회로, 자기, 유도 전압과 인덕턴스)을 장별로 정리한 공부 노트.
 - 링크:
   - 정리 페이지: https://hangyul5753.github.io/potolio/study/2026-2/physics-ch15-20.html
 
@@ -601,41 +602,17 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 
 ##### 다룬 내용
 
-- 계산용 상수 (교수님 지정값)
+- 교수님 지정 값
 - 15장 전기력과 전기장
 - 16장 전기에너지와 전기용량
 - 17장 전류와 전기 저항
 - 18장 직류 회로
 - 19장 자기
 - 20장 유도 전압과 인덕턴스
+- 자가점검 18문항
+- 연습문제 30문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/physics-ch15-20.html)에서.
-
-</details>
-
-### 일반물리학 15~20장 연습문제
-
-- ID: `study-2026-2-physics-ch15-20-practice`
-- 근거 파일: `content/experiences/study-2026-2-physics-ch15-20-practice/index.md`
-- 카테고리: 대학 생활·학습
-- 기간: 2026.09
-- 태그: 공부 정리, 일반물리학
-- 무엇을 했는지: 일반물리학 15~20장 강의 예제를 숫자만 바꾼 연습문제 30개.
-- 링크:
-  - 정리 페이지: https://hangyul5753.github.io/potolio/study/2026-2/physics-ch15-20-practice.html
-
-<details><summary>상세 기록</summary>
-
-##### 다룬 내용
-
-- 15장 전기력과 전기장
-- 16장 전기에너지와 전기용량
-- 17장 전류와 전기 저항
-- 18장 직류 회로
-- 19장 자기
-- 20장 유도 전압과 인덕턴스
-
-전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/physics-ch15-20-practice.html)에서.
 
 </details>
 
@@ -654,6 +631,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 
 ##### 다룬 내용
 
+- 교수님 지정 값
 - 1장 단위, 삼각함수, 벡터
 - 2장 일차원 운동
 - 3장 이차원 운동
@@ -662,6 +640,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 - 6장 운동량, 충격량, 충돌
 - 7장 회전 운동과 중력
 - 자가점검 15문항
+- 연습문제 27문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/physics-mech.html)에서.
 
@@ -689,6 +668,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 - 5. 의사소통의 이해
 - 6. 협력
 - 자가점검 14문항
+- 연습문제 22문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/selfdev2.html)에서.
 
@@ -716,6 +696,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 - 5장 확률과 확률분포
 - 6장 이산확률분포
 - 자가점검 15문항
+- 연습문제 25문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/statistics.html)에서.
 
@@ -744,19 +725,20 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 - 6주차 고쳐 쓰기와 발표 준비
 - 7주차 1분 스피치
 - 자가점검 14문항
+- 연습문제 24문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/writing2-w1-7.html)에서.
 
 </details>
 
-### 의사소통과 글쓰기2 · 9~14주차 정리
+### 의사소통과 글쓰기2 9~14주차 정리
 
 - ID: `study-2026-2-writing2-w9-14`
 - 근거 파일: `content/experiences/study-2026-2-writing2-w9-14/index.md`
 - 카테고리: 대학 생활·학습
 - 기간: 2026.09
 - 태그: 공부 정리, 의사소통과 글쓰기2
-- 무엇을 했는지: 대학 교양 글쓰기 수업 후반부(설득과 토론) 9~14주차 내용을 주차별로 정리한 공부 노트.
+- 무엇을 했는지: 의사소통과 글쓰기2 2부 설득과 토론(9~14주차: 외적 독서와 질문, 논제 유형과 조건, 토론 절차와 종류, 자료 검증, 논증과 논점·논지·논거, PREP 입론, 논설문 서론·본론·결론, 출처 표기, 퇴고)을 주차별로 정리한 공부 노트.
 - 링크:
   - 정리 페이지: https://hangyul5753.github.io/potolio/study/2026-2/writing2-w9-14.html
 
@@ -764,14 +746,14 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 
 ##### 다룬 내용
 
-- 기말고사 안내 (13주차 공지)
 - 9주차 읽은 글을 토론할 문제로 바꾸기
 - 10주차 논제 조건, 토론 이해, 자료 검증
 - 11주차 설득의 이해와 논증
 - 12주차 자료 선별과 논설문 서론 준비
 - 13주차 PREP 입론과 논설문 서론 + 본론
 - 14주차 결론 작성과 최종본 완성
-- 자가 점검 시험 대비 문제
+- 자가점검 24문항
+- 연습문제 24문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/writing2-w9-14.html)에서.
 
@@ -802,6 +784,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 - 인체 감지(PIR) 센서와 마그네틱 스위치
 - 현관문 알람: 마그네틱 + PIR + 피에조
 - 자가점검 10문항
+- 연습문제 20문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/arduino-final.html)에서.
 
@@ -831,6 +814,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 - 단원별 어휘
 - 교재에 적어 둔 답 고치기
 - 질문 만들기 연습
+- 연습문제 17문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/english-comm.html)에서.
 
@@ -859,6 +843,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 - 8.6 이상적분(특이적분)
 - 한눈에 보는 적분 공식표
 - 자가점검 12문항
+- 연습문제 27문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/math-final.html)에서.
 
@@ -883,6 +868,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 - 3장 대학생활과 자기계발
 - 6장 능동적인 학습태도
 - 자가점검 10문항
+- 연습문제 17문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/selfdev.html)에서.
 
@@ -914,6 +900,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 - 17장 함수와 이벤트
 - 18장 자바스크립트와 객체
 - 자가점검 12문항
+- 연습문제 23문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/web-final.html)에서.
 
@@ -939,6 +926,7 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 - 3주차 자기 표현적 글쓰기
 - 4주차 활동과 실습
 - 자가점검 8문항
+- 연습문제 15문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/writing1-w1-4.html)에서.
 

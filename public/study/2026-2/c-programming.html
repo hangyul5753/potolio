@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>컴퓨터 프로그래밍(C) 정리</title>
-<meta name="claude:search" content="C언어 컴퓨터 프로그래밍 강의(3장 구성요소, 4장 자료형, 5장 연산자, 6장 조건문, 7장 반복문, 8~9장 함수와 변수, 10장 배열, 11장 포인터, 문자열, 진법변환)를 장별로 정리한 공부 노트. 문법 표, 예제 코드, 시험 포인트, 접히는 자가점검 문제가 있다. C 프로그래밍 요약, 치트시트.">
+<meta name="claude:search" content="C언어 컴퓨터 프로그래밍 강의(3장 구성요소, 4장 자료형, 5장 연산자, 6장 조건문, 7장 반복문, 8~9장 함수와 변수, 10장 배열, 11장 포인터, 문자열, 진법변환)를 장별로 정리한 공부 노트. 문법 표, 예제 코드, 시험 포인트, 접히는 자가점검 문제와 시험형 연습문제 32문항(버튼으로 랜덤 출제, 계산 문제는 숫자가 바뀜)가 있다. C 프로그래밍 요약, 치트시트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -47,6 +47,8 @@ details[open] summary{margin-bottom:6px}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>.prob{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}.prob details{border:0;padding:0;margin:8px 0 0}.prob summary{color:var(--acc);font-size:15px;min-height:24px}.prob .pq pre{margin:8px 0}.prob details pre{margin:6px 0}</style>
+<style id="rs-css">.rs-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--pale,var(--card));border-radius:12px;padding:12px 14px;margin:14px 0}.rs-bar button{font:inherit;font-size:15px;padding:8px 14px;border-radius:9px;border:1px solid var(--acc,var(--blue));background:var(--acc,var(--blue));color:var(--bg);cursor:pointer;font-weight:600}.rs-bar .rs-orig{background:transparent;color:var(--acc,var(--blue))}.rs-bar select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.rs-bar label{font-size:15px}.rs-info{flex-basis:100%;font-size:14px;color:var(--mut)}.rs-tag{display:inline-block;font-size:12.5px;font-weight:400;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:0 6px 4px 0;vertical-align:middle}.rs-gen .rs-tag{border-color:var(--acc,var(--blue));color:var(--acc,var(--blue))}.opts{display:block;margin-top:6px}.opts .o{display:block;padding-left:1.7em;text-indent:-1.7em;font-weight:400}.opts .ol{font-style:normal}@media print{.rs-bar{display:none}}</style>
 </head>
 <style>pre{background:var(--pale);border-radius:10px;padding:12px 16px;overflow-x:auto;font:14.5px/1.5 ui-monospace,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}.hero p{color:#fff;opacity:.9}</style>
 <body>
@@ -71,7 +73,7 @@ details[open] summary{margin-bottom:6px}
 </div></header>
 
 <nav><div class="scroll">
-<a href="#p3">3장 구성요소</a><a href="#p4">4장 자료형</a><a href="#p5">5장 연산자</a><a href="#p6">6장 조건문</a><a href="#p7">7장 반복문</a><a href="#p8">8~9장 함수·변수</a><a href="#p10">10장 배열</a><a href="#p11">11장 포인터</a><a href="#str">문자열</a><a href="#base">진법변환</a><a href="#quiz">자가점검</a>
+<a href="#p3">3장 구성요소</a><a href="#p4">4장 자료형</a><a href="#p5">5장 연산자</a><a href="#p6">6장 조건문</a><a href="#p7">7장 반복문</a><a href="#p8">8~9장 함수·변수</a><a href="#p10">10장 배열</a><a href="#p11">11장 포인터</a><a href="#str">문자열</a><a href="#base">진법변환</a><a href="#quiz">자가점검</a><a href="#practice">연습문제</a>
 </div></nav>
 
 <main>
@@ -511,6 +513,95 @@ while (str[i] != 0) i++;</pre>
 <h2>자가점검 15문항<small>출력 결과를 먼저 머리로 계산해 보고 펼쳐 확인하세요.</small></h2>
 <div id="qs"></div>
 </section>
+<section id="practice">
+<h2>연습문제 32문항<small>C 연습문제의 출력값은 모두 실제로 컴파일해 확인했습니다. 코드 추적형, 빈칸형, 오류 찾기형을 섞었습니다. 정답·해설은 접혀 있습니다.</small></h2>
+<div class="pr-all">
+<h3>3~4장 구성요소, 변수와 자료형</h3>
+<div class="prob"><div class="pq"><b>1.</b> 다음 코드에서 잘못된 곳 두 군데를 찾아 고치시오.<pre>double d;
+int x;
+scanf_s(&quot;%f&quot;, &amp;d);
+scanf_s(&quot;%d&quot;, x);</pre></div><details><summary>정답·해설</summary><div>① double 입력은 <code>%lf</code>: <code>scanf_s(&quot;%lf&quot;, &amp;d);</code> ② 변수 주소를 넘겨야 함: <code>scanf_s(&quot;%d&quot;, &amp;x);</code></div></details></div>
+<div class="prob" data-gen="c_fmt"><div class="pq"><b>2.</b> <code>printf(&quot;%d %o %x&quot;, 26, 26, 26);</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>26 32 1a</code> (26 = 8진 32 = 16진 1a)</div></details></div>
+<div class="prob" data-gen="c_uchar"><div class="pq"><b>3.</b> <code>unsigned char c = 255; c++;</code> 후 <code>printf(&quot;%d&quot;, c);</code>의 출력은? 이유는?</div><details><summary>정답·해설</summary><div>0. unsigned char 범위는 0~255라 255+1이 오버플로우되어 0으로 돌아갑니다(주행거리계처럼 순환).</div></details></div>
+<div class="prob" data-gen="c_char"><div class="pq"><b>4.</b> <code>char ch = &#x27;a&#x27;; printf(&quot;%c %d&quot;, ch - 32, ch + 1);</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>A 98</code>. 'a'=97, 'A'=65로 차이 32.</div></details></div>
+<div class="prob" data-gen="c_twos"><div class="pq"><b>5.</b> −12를 8비트 2의 보수로 나타내고 16진수로도 쓰시오.</div><details><summary>정답·해설</summary><div>12 = 00001100 → 비트 반전 11110011 → +1 = <b>11110100</b> = 16진 F4</div></details></div>
+<div class="prob" data-gen="c_const"><div class="pq"><b>6.</b> <code>0x2F</code>와 <code>017</code>의 10진 값은?</div><details><summary>정답·해설</summary><div>0x2F = 2×16+15 = 47, 017(8진) = 8+7 = 15. 앞의 0을 놓치면 17로 착각합니다.</div></details></div>
+<h3>5장 수식과 연산자</h3>
+<div class="prob" data-gen="c_div"><div class="pq"><b>7.</b> <code>int a = 10, b = 3; printf(&quot;%d %.2f&quot;, a / b, (double)a / b);</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>3 3.33</code>. 정수끼리는 소수점 버림, 하나를 double로 바꾸면 실수 나눗셈.</div></details></div>
+<div class="prob" data-gen="c_inc"><div class="pq"><b>8.</b> <code>int x = 5, y; y = ++x * 2; printf(&quot;%d %d&quot;, x, y);</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>6 12</code>. 전위 증가라 x가 먼저 6이 되고 곱해집니다.</div></details></div>
+<div class="prob" data-gen="c_logic"><div class="pq"><b>9.</b> <code>int a = 3, b = 4, c = 5; printf(&quot;%d %d %d&quot;, a &lt; b &amp;&amp; b &gt; c, a &lt; b || b &gt; c, !(a == 3));</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>0 1 0</code>. 참 1, 거짓 0.</div></details></div>
+<div class="prob" data-gen="c_bits"><div class="pq"><b>10.</b> <code>int a = 12, b = 10;</code>일 때 <code>a &amp; b, a | b, a ^ b, a &lt;&lt; 2, a &gt;&gt; 1</code>의 값은?</div><details><summary>정답·해설</summary><div>1100 & 1010 = 1000 → <b>8</b>, | → 1110 = <b>14</b>, ^ → 0110 = <b>6</b>, a<<2 = 12×4 = <b>48</b>, a>>1 = <b>6</b></div></details></div>
+<div class="prob" data-gen="c_leap"><div class="pq"><b>11.</b> 연도 y가 윤년이면 1, 아니면 0이 되는 조건식을 쓰고 2000년과 2100년을 판정하시오.</div><details><summary>정답·해설</summary><div><code>((y % 4 == 0) &amp;&amp; (y % 100 != 0)) || (y % 400 == 0)</code><br>2000: 400의 배수 → 윤년(1). 2100: 4의 배수지만 100의 배수이고 400의 배수 아님 → 평년(0).</div></details></div>
+<h3>6~7장 조건문과 반복문</h3>
+<div class="prob"><div class="pq"><b>12.</b> 다음 출력은?<pre>int x = 5;
+if (x &gt; 10)
+    if (x &gt; 20) printf(&quot;A&quot;);
+else printf(&quot;B&quot;);
+printf(&quot;C&quot;);</pre></div><details><summary>정답·해설</summary><div><code>C</code>. 들여쓰기와 상관없이 else는 가장 가까운 <code>if (x &gt; 20)</code>과 짝입니다. 바깥 if가 거짓이라 안쪽 전체가 실행되지 않고 C만 출력.</div></details></div>
+<div class="prob"><div class="pq"><b>13.</b> 다음 출력은?<pre>char g = &#x27;B&#x27;;
+switch (g) {
+case &#x27;A&#x27;: printf(&quot;4&quot;);
+case &#x27;B&#x27;: printf(&quot;3&quot;);
+case &#x27;C&#x27;: printf(&quot;2&quot;); break;
+default:  printf(&quot;0&quot;);
+}</pre></div><details><summary>정답·해설</summary><div><code>32</code>. 'B'에서 시작해 break가 나올 때까지 아래 case도 실행(fall-through).</div></details></div>
+<div class="prob" data-gen="c_for"><div class="pq"><b>14.</b> <code>for (i = 0; i &lt; 20; i += 4) count++;</code> 후 count와 i는? (count는 0에서 시작)</div><details><summary>정답·해설</summary><div>count = 5 (i = 0, 4, 8, 12, 16), 반복이 끝난 뒤 i = 20.</div></details></div>
+<div class="prob" data-gen="c_while"><div class="pq"><b>15.</b> <code>int i = 10; while (i &gt; 0) i -= 3; printf(&quot;%d&quot;, i);</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>-2</code> (10 → 7 → 4 → 1 → −2에서 조건 거짓)</div></details></div>
+<div class="prob" data-gen="c_nest"><div class="pq"><b>16.</b> 다음 출력은?<pre>for (i = 1; i &lt;= 3; i++) {
+    for (j = 1; j &lt;= i; j++) printf(&quot;%d&quot;, j);
+    printf(&quot;\n&quot;);
+}</pre></div><details><summary>정답·해설</summary><div><pre>1
+12
+123</pre></div></details></div>
+<div class="prob" data-gen="c_cb"><div class="pq"><b>17.</b> <code>for (i = 1; i &lt;= 10; i++) { if (i % 2 == 0) continue; if (i &gt; 7) break; s += i; }</code> 후 s는? (s = 0에서 시작)</div><details><summary>정답·해설</summary><div>16. 홀수 1, 3, 5, 7만 더하고 i = 9에서 break → 1+3+5+7 = 16.</div></details></div>
+<h3>8~9장 함수와 변수</h3>
+<div class="prob"><div class="pq"><b>18.</b> 다음 출력은?<pre>void change(int n) { n = 100; }
+int main(void) {
+    int a = 5;
+    change(a);
+    printf(&quot;%d&quot;, a);
+}</pre></div><details><summary>정답·해설</summary><div><code>5</code>. 값에 의한 호출이라 n은 a의 복사본입니다. 원본을 바꾸려면 포인터(<code>int *n</code>, <code>change(&amp;a)</code>)를 써야 합니다.</div></details></div>
+<div class="prob"><div class="pq"><b>19.</b> 다음 출력은?<pre>int x = 1;
+void f(void) { int x = 2; printf(&quot;%d&quot;, x); }
+int main(void) { f(); printf(&quot;%d&quot;, x); }</pre></div><details><summary>정답·해설</summary><div><code>21</code>. f 안에서는 같은 이름의 지역 변수가 우선, main에서는 전역 x.</div></details></div>
+<div class="prob" data-gen="c_rec"><div class="pq"><b>20.</b> 다음 재귀 함수에서 f(5)의 값은?<pre>int f(int n) {
+    if (n &lt;= 1) return 1;
+    return n + f(n - 1);
+}</pre></div><details><summary>정답·해설</summary><div>15 (5+4+3+2+1). <code>n &lt;= 1</code>이 종료 조건.</div></details></div>
+<div class="prob"><div class="pq"><b>21.</b> 함수 원형(선언)이 필요한 경우는? 인수와 매개변수의 차이는?</div><details><summary>정답·해설</summary><div>함수를 main보다 <b>뒤에</b> 정의했을 때 앞에 원형을 둡니다. 인수는 호출할 때 넘기는 값(<code>max(a, b)</code>의 a, b), 매개변수는 함수 정의에서 그 값을 받는 변수(<code>int max(int x, int y)</code>의 x, y).</div></details></div>
+<h3>10~11장 배열과 포인터</h3>
+<div class="prob"><div class="pq"><b>22.</b> 배열의 최댓값을 구하는 코드의 빈칸을 채우시오.<pre>int a[] = {3, 8, 1, 9, 4};
+int n = sizeof(a) / sizeof(a[0]);   // n = ?
+int max = (  ①  ), i;
+for (i = 1; i &lt; n; i++)
+    if (  ②  ) max = a[i];</pre></div><details><summary>정답·해설</summary><div>n = 5, ① <code>a[0]</code>, ② <code>a[i] &gt; max</code>. 결과 max = 9.</div></details></div>
+<div class="prob" data-gen="c_2d"><div class="pq"><b>23.</b> <code>int b[3][4];</code>의 원소 수와 크기(바이트)는? b[1][2]는 메모리에서 몇 번째 원소인가?</div><details><summary>정답·해설</summary><div>원소 12개, 12 × 4 = 48바이트. 행 우선 저장이라 b[1][2]는 1×4+2 = 인덱스 6, 즉 <b>7번째</b>.</div></details></div>
+<div class="prob" data-gen="c_ptr"><div class="pq"><b>24.</b> <code>int a[4] = {10, 20, 30, 40}; int *p = a + 1; printf(&quot;%d %d %d&quot;, *p, *(p + 2), p[-1]);</code>의 출력은?</div><details><summary>정답·해설</summary><div><code>20 40 10</code></div></details></div>
+<div class="prob"><div class="pq"><b>25.</b> 다음 세 줄 각각을 실행한 뒤 v와 a[1]의 값은?<pre>int a[3] = {1, 5, 9}, *p = a, v;
+v = *p++;     // (1)
+v = (*p)++;   // (2)
+v = ++*p;     // (3)</pre></div><details><summary>정답·해설</summary><div>(1) v = 1, p는 a[1]을 가리킴 (a[1] = 5) (2) v = 5, a[1] = 6 (3) a[1] = 7, v = 7</div></details></div>
+<div class="prob" data-gen="c_addr"><div class="pq"><b>26.</b> <code>double *pd</code>가 1000번지를 가리킬 때 <code>pd + 3</code>은 몇 번지인가? <code>char *pc</code>였다면?</div><details><summary>정답·해설</summary><div>double은 8바이트 → 1000 + 24 = <b>1024</b>번지. char는 1바이트 → 1003번지.</div></details></div>
+<div class="prob"><div class="pq"><b>27.</b> 두 변수 값을 바꾸는 swap 함수를 완성하시오.<pre>void swap(int (①), int (②)) {
+    int tmp = (③);
+    *px = *py;
+    *py = tmp;
+}
+// 호출: swap((④), (⑤));</pre></div><details><summary>정답·해설</summary><div>① <code>*px</code> ② <code>*py</code> ③ <code>*px</code> ④ <code>&amp;a</code> ⑤ <code>&amp;b</code> (주소를 넘겨야 원본이 바뀜)</div></details></div>
+<h3>문자열과 진법 변환</h3>
+<div class="prob" data-gen="c_strlen"><div class="pq"><b>28.</b> <code>char s[10] = &quot;abc&quot;;</code>일 때 <code>strlen(s)</code>와 <code>sizeof(s)</code>는?</div><details><summary>정답·해설</summary><div>strlen = 3 ('\0' 전까지의 글자 수), sizeof = 10 (배열 전체 크기).</div></details></div>
+<div class="prob" data-gen="c_count"><div class="pq"><b>29.</b> 다음 출력은?<pre>char s[] = &quot;Hi C 2026!&quot;;
+int u = 0, d = 0, i;
+for (i = 0; s[i] != &#x27;\0&#x27;; i++) {
+    if (isupper(s[i])) u++;
+    else if (isdigit(s[i])) d++;
+}
+printf(&quot;%d %d&quot;, u, d);</pre></div><details><summary>정답·해설</summary><div><code>2 4</code> (대문자 H, C / 숫자 2, 0, 2, 6)</div></details></div>
+<div class="prob"><div class="pq"><b>30.</b> <code>char s[4] = &quot;abcd&quot;;</code>가 문제가 되는 이유는?</div><details><summary>정답·해설</summary><div>"abcd"는 끝의 '\0'까지 5칸이 필요한데 4칸뿐이라 NULL 문자가 들어갈 자리가 없습니다.</div></details></div>
+<div class="prob" data-gen="c_bin"><div class="pq"><b>31.</b> 2진수 10110110을 10진, 16진, 8진으로 바꾸시오.</div><details><summary>정답·해설</summary><div>10진: 128+32+16+4+2 = <b>182</b>. 16진: 1011 0110 → <b>B6</b>. 8진: 10 110 110 → <b>266</b>.</div></details></div>
+<div class="prob" data-gen="c_dec"><div class="pq"><b>32.</b> 10진수 100을 2진수와 16진수로 바꾸시오.</div><details><summary>정답·해설</summary><div>100 = 64+32+4 → <b>1100100</b>. 4비트씩: 0110 0100 → <b>64</b> (16진).</div></details></div>
+</div>
+</section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -521,6 +612,118 @@ const Q=[["다음 중 변수 이름으로 쓸 수 없는 것을 모두 고르면
 document.getElementById('qs').innerHTML=Q.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary>${q[1]}</details>`).join('');
 const go=()=>{try{renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false})}catch(e){}};
 if(window.renderMathInElement)go();else window.addEventListener('load',go);
+}
+</script>
+<script id="rs-js">
+/* 랜덤 문제 세트: 섞기 + 문항 수 선택 + 숫자 바꾸는 계산 문제 */
+const R={
+ ri:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+ pick:a=>a[Math.floor(Math.random()*a.length)],
+ shuf:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+ sup:e=>'10<sup>'+String(e).replace('-','−')+'</sup>',
+ /* 유효숫자 s자리. 아주 크거나 작으면 a × 10ⁿ */
+ f:(x,s=3)=>{if(!isFinite(x))return '—';if(x===0)return '0';const a=Math.abs(x);
+  if(a>=1e-3&&a<1e4){let t=x.toPrecision(s);if(/e/.test(t))t=String(Math.round(x));return t.replace('-','−')}
+  let e=Math.floor(Math.log10(a)),m=x/Math.pow(10,e);if(Math.abs(+m.toPrecision(s))>=10){m/=10;e++}
+  return m.toPrecision(s).replace('-','−')+' × '+R.sup(e)},
+ n:(x,d=2)=>{const t=(+x.toFixed(d)).toString();return t.replace('-','−')},
+ C:(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},
+ fact:n=>n<=1?1:n*R.fact(n-1),
+ esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),
+ code:s=>'<pre>'+R.esc(s)+'</pre>', k:s=>'<code>'+R.esc(s)+'</code>'
+};
+const CIRC='①②③④⑤⑥';
+function labelOpts(el,shuffle){
+ el.querySelectorAll('.opts').forEach(box=>{
+  let os=[...box.children];if(shuffle){os=R.shuf(os);os.forEach(o=>box.appendChild(o))}
+  let ans='';os.forEach((o,i)=>{let l=o.querySelector('.ol');if(!l){l=document.createElement('i');l.className='ol';o.prepend(l)}l.textContent=CIRC[i]+' ';if(o.dataset.c)ans=CIRC[i]+' '+o.textContent.slice(2)});
+  const p=box.closest('.prob,.q,details')||el;p.querySelectorAll('.oans').forEach(b=>b.textContent='정답 '+ans+'.')
+ })
+}
+function grpOf(el){let n=el;while(n&&n!==document.body){let p=n.previousElementSibling;while(p){if(/^H[23]$/.test(p.tagName))return (p.firstChild&&p.firstChild.textContent||p.textContent).trim();p=p.previousElementSibling}n=n.parentElement}return ''}
+/* o: {box, sel, num(el,n), gens:[{keys:[...], g:'그룹', make:()=>[q,a]}], build(n,q,a,g), sizes:[10,15,20], def:10, title} */
+function RandSet(o){
+ const box=o.box;if(!box)return;
+ const st=[...box.querySelectorAll(o.sel)];
+ st.forEach(el=>{el.dataset.grp=el.dataset.grp||grpOf(el);labelOpts(el,false)});
+ const gens=o.gens||[],cover=new Set(gens.flatMap(g=>g.keys||[]));
+ const pool=st.filter(el=>!cover.has(el.dataset.gen));
+ const total=pool.length+gens.length;
+ const sizes=(o.sizes||[10,15,20]).filter(s=>s<total);
+ const bar=document.createElement('div');bar.className='rs-bar';
+ bar.innerHTML=`<button type="button" class="rs-new">🎲 ${o.title||'새 문제 세트'}</button><label>문항 수 <select>${sizes.map(s=>`<option value="${s}"${s===(o.def||10)?' selected':''}>${s}문항</option>`).join('')}<option value="all"${sizes.includes(o.def||10)?'':' selected'}>전체 ${total}문항</option></select></label><button type="button" class="rs-orig" hidden>원래 문제로</button><span class="rs-info">${gens.length?`버튼을 누를 때마다 순서와 보기가 섞이고, 계산 문제 ${gens.length}종은 숫자가 새로 바뀌어 정답·풀이도 다시 계산됩니다.`:'버튼을 누를 때마다 문제 순서와 보기가 섞이고 일부만 뽑아 출제됩니다.'}</span>`;
+ const out=document.createElement('div');out.className='rs-out';out.hidden=true;
+ box.parentNode.insertBefore(bar,box);box.parentNode.insertBefore(out,box);
+ const sel=bar.querySelector('select'),orig=bar.querySelector('.rs-orig'),info=bar.querySelector('.rs-info');
+ bar.querySelector('.rs-new').onclick=()=>{
+  const want=sel.value==='all'?total:+sel.value;
+  const cand=R.shuf([...pool.map(el=>({el})),...gens.map(g=>({g}))]).slice(0,want);
+  out.innerHTML='';let ng=0;
+  cand.forEach((c,i)=>{let el;
+   if(c.el){el=c.el.cloneNode(true);el.removeAttribute('id');el.querySelectorAll('details').forEach(d=>d.open=false);labelOpts(el,true);o.num(el,i+1)}
+   else{let qa;try{qa=c.g.make()}catch(e){qa=['(문제 생성 오류)',String(e)]}ng++;
+    const t=document.createElement('template');t.innerHTML=o.build(i+1,qa[0],qa[1],c.g.g).trim();el=t.content.firstElementChild;el.classList.add('rs-gen')}
+   if(o.tag!==false){const g=c.el?c.el.dataset.grp:c.g.g;if(g){const s=document.createElement('span');s.className='rs-tag';s.textContent=g+(c.g?' · 새 숫자':'');const h=el.querySelector(o.tagIn||'*')||el,r=o.tagAfter&&h.querySelector(o.tagAfter);if(r){r.after(' ',s)}else h.prepend(s)}}
+   out.appendChild(el)});
+  out.hidden=false;box.hidden=true;orig.hidden=false;
+  info.textContent=`${total}문항 중 ${want}문항을 무작위로 뽑았어요${ng?` (숫자가 새로 바뀐 계산 문제 ${ng}개)`:''}. 다시 누르면 새 세트가 나옵니다.`;
+  if(o.after)o.after(out);bar.scrollIntoView({block:'start'})};
+ orig.onclick=()=>{out.hidden=true;box.hidden=false;orig.hidden=true;out.innerHTML='';info.textContent='원래 문제를 보고 있어요.'};
+}
+
+{
+const ri=R.ri,pk=R.pick,K=R.k,CD=R.code;
+const bin8=v=>(v&255).toString(2).padStart(8,'0');
+const GENS=[
+{keys:['c_fmt'],g:'3~4장 구성요소, 변수와 자료형',make(){const n=ri(9,255);
+ return [K(`printf("%d %o %x", ${n}, ${n}, ${n});`)+'의 출력은?',K(`${n} ${n.toString(8)} ${n.toString(16)}`)+` (${n} = 8진 ${n.toString(8)} = 16진 ${n.toString(16)})`]}},
+{keys:['c_uchar'],g:'3~4장 구성요소, 변수와 자료형',make(){const v=ri(250,255),a=ri(1,8),r=(v+a)%256;
+ return [K(`unsigned char c = ${v}; c = c + ${a};`)+' 후 '+K('printf("%d", c);')+'의 출력은? 이유는?',`<b>${r}</b>. unsigned char 범위는 0~255라 ${v}+${a} = ${v+a}이 256을 넘으면 0부터 다시 셉니다(${v+a} − 256 = ${r}).`]}},
+{keys:['c_char'],g:'3~4장 구성요소, 변수와 자료형',make(){const c=String.fromCharCode(ri(97,120)),k=ri(1,5),cc=c.charCodeAt(0);
+ return [K(`char ch = '${c}'; printf("%c %d %c", ch - 32, ch + ${k}, ch + ${k});`)+'의 출력은?',K(`${String.fromCharCode(cc-32)} ${cc+k} ${String.fromCharCode(cc+k)}`)+`. '${c}' = ${cc}, 대문자와 차이 32.`]}},
+{keys:['c_twos'],g:'3~4장 구성요소, 변수와 자료형',make(){const n=ri(2,120),p=bin8(n),inv=bin8(~n),r=bin8(-n);
+ return [`−${n}을 8비트 2의 보수로 나타내고 16진수로도 쓰시오.`,`${n} = ${p} → 비트 반전 ${inv} → +1 = <b>${r}</b> = 16진 <b>${((-n)&255).toString(16).toUpperCase()}</b>`]}},
+{keys:['c_const'],g:'3~4장 구성요소, 변수와 자료형',make(){const h=ri(16,255),o=ri(8,63);
+ return [K('0x'+h.toString(16).toUpperCase())+'와 '+K('0'+o.toString(8))+'의 10진 값은?',`0x${h.toString(16).toUpperCase()} = ${Math.floor(h/16)}×16 + ${h%16} = <b>${h}</b>, 0${o.toString(8)}(8진) = ${Math.floor(o/8)}×8 + ${o%8} = <b>${o}</b>. 앞의 0을 놓치면 ${o.toString(8)}로 착각합니다.`]}},
+{keys:['c_div'],g:'5장 수식과 연산자',make(){const a=ri(7,40),b=pk([3,4,6,7,8,9].filter(x=>a%x));
+ return [K(`int a = ${a}, b = ${b}; printf("%d %d %.2f", a / b, a % b, (double)a / b);`)+'의 출력은?',K(`${Math.trunc(a/b)} ${a%b} ${(a/b).toFixed(2)}`)+'. 정수끼리는 소수점 버림, 하나를 double로 바꾸면 실수 나눗셈.']}},
+{keys:['c_inc'],g:'5장 수식과 연산자',make(){const x=ri(2,9),k=ri(2,5),pre=Math.random()<.5;
+ const y=pre?(x+1)*k:x*k;
+ return [K(`int x = ${x}, y; y = ${pre?'++x':'x++'} * ${k}; printf("%d %d", x, y);`)+'의 출력은?',K(`${x+1} ${y}`)+(pre?'. 전위 증가라 x가 먼저 '+(x+1)+'이 된 뒤 곱해집니다.':'. 후위 증가라 원래 값 '+x+'으로 곱한 뒤 x가 '+(x+1)+'이 됩니다.')]}},
+{keys:['c_logic'],g:'5장 수식과 연산자',make(){const a=ri(1,9),b=ri(1,9),c=ri(1,9),v=x=>x?1:0;
+ return [K(`int a = ${a}, b = ${b}, c = ${c}; printf("%d %d %d", a < b && b > c, a < b || b > c, !(a == ${a}));`)+'의 출력은?',K(`${v(a<b&&b>c)} ${v(a<b||b>c)} 0`)+`. a&lt;b는 ${v(a<b)}, b&gt;c는 ${v(b>c)}. 참 1, 거짓 0.`]}},
+{keys:['c_bits'],g:'5장 수식과 연산자',make(){const a=ri(5,31),b=ri(3,31),s=ri(1,3);
+ return [K(`int a = ${a}, b = ${b};`)+'일 때 '+K(`a & b, a | b, a ^ b, a << ${s}, a >> 1`)+'의 값은?',`a = ${a.toString(2).padStart(5,'0')}, b = ${b.toString(2).padStart(5,'0')}<br>&amp; → <b>${a&b}</b>, | → <b>${a|b}</b>, ^ → <b>${a^b}</b>, a&lt;&lt;${s} = ${a}×${2**s} = <b>${a<<s}</b>, a&gt;&gt;1 = <b>${a>>1}</b>`]}},
+{keys:['c_leap'],g:'5장 수식과 연산자',make(){const ys=R.shuf([1900,2000,2024,2100,2026,2400,1600,2028,2200]).slice(0,2),L=y=>(y%4==0&&y%100!=0)||y%400==0;
+ return [`연도 y가 윤년이면 1, 아니면 0이 되는 조건식을 쓰고 ${ys[0]}년과 ${ys[1]}년을 판정하시오.`,K('((y % 4 == 0) && (y % 100 != 0)) || (y % 400 == 0)')+'<br>'+ys.map(y=>`${y}: ${L(y)?'윤년(1)':'평년(0)'}${y%100==0?(y%400==0?' — 400의 배수':' — 100의 배수지만 400의 배수 아님'):''}`).join(' / ')]}},
+{keys:['c_for'],g:'6~7장 조건문과 반복문',make(){const L=ri(10,30),s=ri(2,6),st=ri(0,3);let c=0,i;for(i=st;i<L;i+=s)c++;
+ return [K(`for (i = ${st}; i < ${L}; i += ${s}) count++;`)+' 후 count와 i는? (count는 0에서 시작)',`count = <b>${c}</b> (i = ${Array.from({length:c},(_,j)=>st+j*s).join(', ')}), 끝난 뒤 i = <b>${i}</b>`]}},
+{keys:['c_while'],g:'6~7장 조건문과 반복문',make(){const i0=ri(8,25),d=ri(2,6);let i=i0,seq=[i];while(i>0){i-=d;seq.push(i)}
+ return [K(`int i = ${i0}; while (i > 0) i -= ${d}; printf("%d", i);`)+'의 출력은?',K(String(i))+` (${seq.join(' → ')}에서 조건 거짓)`]}},
+{keys:['c_nest'],g:'6~7장 조건문과 반복문',make(){const n=ri(3,5),ch=pk(['*','#']),rev=Math.random()<.5;let out=[];for(let i=1;i<=n;i++)out.push((rev?ch.repeat(n-i+1):ch.repeat(i)));
+ return ['다음 출력은?'+CD(`for (i = 1; i <= ${n}; i++) {\n    for (j = ${rev?'i':'1'}; j <= ${rev?n:'i'}; j++) printf("${ch}");\n    printf("\\n");\n}`),CD(out.join('\n'))]}},
+{keys:['c_cb'],g:'6~7장 조건문과 반복문',make(){const m=pk([2,3,4]),Lm=ri(5,12),N=ri(Lm+1,15);let s=0,used=[];for(let i=1;i<=N;i++){if(i%m==0)continue;if(i>Lm)break;s+=i;used.push(i)}
+ return [K(`for (i = 1; i <= ${N}; i++) { if (i % ${m} == 0) continue; if (i > ${Lm}) break; s += i; }`)+' 후 s는? (s = 0에서 시작)',`<b>${s}</b>. ${m}의 배수는 건너뛰고 ${Lm}을 넘는 첫 i에서 break → ${used.join(' + ')} = ${s}`]}},
+{keys:['c_rec'],g:'8~9장 함수와 변수',make(){const n=ri(4,7),mul=Math.random()<.5,v=mul?R.fact(n):n*(n+1)/2;
+ return ['다음 재귀 함수에서 f('+n+')의 값은?'+CD(`int f(int n) {\n    if (n <= 1) return 1;\n    return n ${mul?'*':'+'} f(n - 1);\n}`),`<b>${v}</b> (${Array.from({length:n},(_,i)=>n-i).join(mul?'×':'+')}). n &lt;= 1이 종료 조건.`]}},
+{keys:['c_2d'],g:'10~11장 배열과 포인터',make(){const r=ri(2,5),c=ri(3,6),i=ri(0,r-1),j=ri(0,c-1),t=pk([['int',4],['double',8],['char',1]]);
+ return [K(`${t[0]} b[${r}][${c}];`)+`의 원소 수와 크기(바이트)는? b[${i}][${j}]는 메모리에서 몇 번째 원소인가?`,`원소 <b>${r*c}</b>개, ${r*c} × ${t[1]} = <b>${r*c*t[1]}바이트</b>. 행 우선 저장이라 b[${i}][${j}]는 ${i}×${c}+${j} = 인덱스 ${i*c+j}, 즉 <b>${i*c+j+1}번째</b>.`]}},
+{keys:['c_ptr'],g:'10~11장 배열과 포인터',make(){const a=Array.from({length:5},()=>ri(1,9)*10+ri(0,9)),k=ri(1,3),j=ri(1,4-k);
+ return [K(`int a[5] = {${a.join(', ')}}; int *p = a + ${k}; printf("%d %d %d", *p, *(p + ${j}), p[-1]);`)+'의 출력은?',K(`${a[k]} ${a[k+j]} ${a[k-1]}`)+` (p는 a[${k}]를 가리킴, *(p+${j}) = a[${k+j}], p[-1] = a[${k-1}])`]}},
+{keys:['c_addr'],g:'10~11장 배열과 포인터',make(){const t=pk([['double',8],['int',4],['short',2]]),b=pk([1000,2000,4000]),k=ri(2,5);
+ return [K(`${t[0]} *p`)+`가 ${b}번지를 가리킬 때 `+K(`p + ${k}`)+'은 몇 번지인가? '+K('char *pc')+'였다면?',`${t[0]}은 ${t[1]}바이트 → ${b} + ${k}×${t[1]} = <b>${b+k*t[1]}</b>번지. char는 1바이트 → <b>${b+k}</b>번지.`]}},
+{keys:['c_strlen'],g:'문자열과 진법 변환',make(){const w=pk(['C','abc','Seoul','Hello','dongguk','pointer']),sz=w.length+ri(1,10);
+ return [K(`char s[${sz}] = "${w}";`)+'일 때 '+K('strlen(s)')+'와 '+K('sizeof(s)')+'는?',`strlen = <b>${w.length}</b> ('\\0' 전까지의 글자 수), sizeof = <b>${sz}</b> (배열 전체 크기). "${w}"를 담으려면 최소 ${w.length+1}칸.`]}},
+{keys:['c_count'],g:'문자열과 진법 변환',make(){const s=pk(['Hi C 2026!','A1B2c3 Z!','Dongguk Univ 1906','abc DEF 42','PC Room 7F']);let u=0,d=0,l=0;for(const ch of s){if(/[A-Z]/.test(ch))u++;else if(/[0-9]/.test(ch))d++;else if(/[a-z]/.test(ch))l++}
+ return ['다음 출력은?'+CD(`char s[] = "${s}";\nint u = 0, d = 0, l = 0, i;\nfor (i = 0; s[i] != '\\0'; i++) {\n    if (isupper(s[i])) u++;\n    else if (isdigit(s[i])) d++;\n    else if (islower(s[i])) l++;\n}\nprintf("%d %d %d", u, d, l);`),K(`${u} ${d} ${l}`)+' (대문자, 숫자, 소문자 순. 공백·기호는 세지 않음)']}},
+{keys:['c_bin'],g:'문자열과 진법 변환',make(){const v=ri(129,254),b=bin8(v),p=[];for(let i=0;i<8;i++)if(b[i]=='1')p.push(2**(7-i));
+ return [`2진수 ${b}을 10진, 16진, 8진으로 바꾸시오.`,`10진: ${p.join('+')} = <b>${v}</b>. 16진: ${b.slice(0,4)} ${b.slice(4)} → <b>${v.toString(16).toUpperCase()}</b>. 8진: ${b.slice(0,2)} ${b.slice(2,5)} ${b.slice(5)} → <b>${v.toString(8)}</b>.`]}},
+{keys:['c_dec'],g:'문자열과 진법 변환',make(){const v=ri(20,250),b=v.toString(2);let q=v,st=[];while(q>0){st.push(`${q}÷2=${Math.floor(q/2)} … ${q%2}`);q=Math.floor(q/2)}
+ return [`10진수 ${v}을 2진수, 8진수, 16진수로 바꾸시오.`,`2로 나눈 나머지를 아래에서 위로: <b>${b}</b><br><span class="note">${st.join(', ')}</span><br>8진 <b>${v.toString(8)}</b>, 16진 <b>${v.toString(16).toUpperCase()}</b>`]}},
+];
+
+RandSet({box:document.querySelector('#practice .pr-all'),sel:'.prob',num:(el,n)=>{el.querySelector('.pq>b').textContent=n+'.'},gens:GENS,tagIn:'.pq',tagAfter:'b',build:(n,q,a)=>`<div class="prob"><div class="pq"><b>${n}.</b> ${q}</div><details><summary>정답·해설</summary><div>${a}</div></details></div>`,after:o=>{if(window.renderMathInElement)renderMathInElement(o,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}});
+RandSet({box:document.getElementById('qs'),sel:'details',title:'자가점검 섞기',def:10,tag:false,num:(el,n)=>{const s=el.querySelector('summary');s.innerHTML=s.innerHTML.replace(/^\d+\./,n+'.')},after:o=>{if(window.renderMathInElement)renderMathInElement(o,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}});
 }
 </script>
 </body>

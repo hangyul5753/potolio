@@ -82,6 +82,12 @@ let changed = 0;
 
 for (const f of files) {
   const html = fs.readFileSync(path.join(src, 'study', f), 'utf8');
+  // 다른 페이지로 옮겨 간 안내 페이지(meta refresh)는 파일만 복사하고 기록은 만들지 않음
+  if (/<meta[^>]+http-equiv=["']refresh["']/i.test(html)) {
+    fs.mkdirSync(path.dirname(path.join(PUB, f)), { recursive: true });
+    fs.copyFileSync(path.join(src, 'study', f), path.join(PUB, f));
+    continue;
+  }
   const slug = f.replace(/\.html$/, '').replace(/\//g, '-').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
   const id = `study-${slug}`;
   const dir = path.join(EXP_DIR, id);

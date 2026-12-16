@@ -50,7 +50,7 @@
     "category_name": "대학 생활·학습",
     "period": "2026.09",
     "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-c-programming/",
-    "body_markdown": "## 다룬 내용\n\n- 3장 C 프로그램 구성요소\n- 4장 변수와 자료형\n- 5장 수식과 연산자\n- 6장 조건문\n- 7장 반복문\n- 8~9장 함수와 변수\n- 10장 배열\n- 11장 포인터\n- 문자열\n- 진법 변환\n- 자가점검 15문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/c-programming.html)에서.",
+    "body_markdown": "## 다룬 내용\n\n- 3장 C 프로그램 구성요소\n- 4장 변수와 자료형\n- 5장 수식과 연산자\n- 6장 조건문\n- 7장 반복문\n- 8~9장 함수와 변수\n- 10장 배열\n- 11장 포인터\n- 문자열\n- 진법 변환\n- 자가점검 15문항\n- 연습문제 32문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/c-programming.html)에서.",
     "raw": null,
     "ai_generated": null
   }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>일반통계학 1~6장 정리</title>
-<meta name="claude:search" content="일반통계학 1장~6장(통계학의 개념, 자료의 척도와 요약, 대표값과 산포도, 상관과 회귀, 확률과 확률분포, 이항·초기하·포아송 분포)을 장별로 정리한 공부 노트. 공식, 강의 예제 풀이, 시험 포인트, 접히는 자가점검 문제가 있다. 통계 요약 노트, 치트시트.">
+<meta name="claude:search" content="일반통계학 1장~6장(통계학의 개념, 자료의 척도와 요약, 대표값과 산포도, 상관과 회귀, 확률과 확률분포, 이항·초기하·포아송 분포)을 장별로 정리한 공부 노트. 공식, 강의 예제 풀이, 시험 포인트, 접히는 자가점검 문제와 시험형 연습문제 25문항(버튼으로 랜덤 출제, 계산 문제는 숫자가 바뀜)가 있다. 통계 요약 노트, 치트시트.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
@@ -47,6 +47,8 @@ details[open] summary{margin-bottom:6px}
 @media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>.prob{border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:10px 0}.prob details{border:0;padding:0;margin:8px 0 0}.prob summary{color:var(--acc);font-size:15px;min-height:24px}.prob .pq pre{margin:8px 0}.prob details pre{margin:6px 0}</style>
+<style id="rs-css">.rs-bar{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;background:var(--pale,var(--card));border-radius:12px;padding:12px 14px;margin:14px 0}.rs-bar button{font:inherit;font-size:15px;padding:8px 14px;border-radius:9px;border:1px solid var(--acc,var(--blue));background:var(--acc,var(--blue));color:var(--bg);cursor:pointer;font-weight:600}.rs-bar .rs-orig{background:transparent;color:var(--acc,var(--blue))}.rs-bar select{font:inherit;font-size:15px;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.rs-bar label{font-size:15px}.rs-info{flex-basis:100%;font-size:14px;color:var(--mut)}.rs-tag{display:inline-block;font-size:12.5px;font-weight:400;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:0 8px;margin:0 6px 4px 0;vertical-align:middle}.rs-gen .rs-tag{border-color:var(--acc,var(--blue));color:var(--acc,var(--blue))}.opts{display:block;margin-top:6px}.opts .o{display:block;padding-left:1.7em;text-indent:-1.7em;font-weight:400}.opts .ol{font-style:normal}@media print{.rs-bar{display:none}}</style>
 </head>
 <style>pre{background:var(--pale);border-radius:10px;padding:12px 16px;overflow-x:auto;font:14.5px/1.5 ui-monospace,Consolas,monospace}code{font-family:ui-monospace,Consolas,monospace;font-size:.93em;overflow-wrap:anywhere}.hero p{color:#fff;opacity:.9}</style>
 <body>
@@ -71,7 +73,7 @@ details[open] summary{margin-bottom:6px}
 </div></header>
 
 <nav><div class="scroll">
-<a href="#s1">1장 통계학</a><a href="#s2">2장 자료의 요약</a><a href="#s3">3장 일변량 기술통계</a><a href="#s4">4장 이변량 자료</a><a href="#s5">5장 확률</a><a href="#s6">6장 이산확률분포</a><a href="#quiz">자가점검</a>
+<a href="#s1">1장 통계학</a><a href="#s2">2장 자료의 요약</a><a href="#s3">3장 일변량 기술통계</a><a href="#s4">4장 이변량 자료</a><a href="#s5">5장 확률</a><a href="#s6">6장 이산확률분포</a><a href="#quiz">자가점검</a><a href="#practice">연습문제</a>
 </div></nav>
 
 <main>
@@ -323,6 +325,42 @@ details[open] summary{margin-bottom:6px}
 <h2>자가점검 15문항<small>강의자료 예제와 같은 유형입니다. 풀고 나서 펼쳐 확인하세요.</small></h2>
 <div id="qs"></div>
 </section>
+<section id="practice">
+<h2>연습문제 25문항<small>통계 연습문제는 계산 과정을 직접 써 보는 서술형과 개념 객관식을 섞었습니다. 확률은 소수 셋째 자리까지. 정답·해설은 접혀 있습니다.</small></h2>
+<div class="pr-all">
+<h3>1장 통계학이란 무엇인가</h3>
+<div class="prob"><div class="pq"><b>1.</b> 표본조사를 하는 이유로 옳지 <b>않은</b> 것은?<span class="opts"><span class="o">비용과 시간을 줄이려고</span><span class="o">전구 수명처럼 파괴 검사가 필요해서</span><span class="o" data-c="1">모집단 모든 원소의 정확한 값을 알기 위해</span><span class="o">비표본오차를 줄이고 결과를 빨리 얻으려고</span></span></div><details><summary>정답·해설</summary><div><b class="oans"></b> 모든 원소의 값을 정확히 알려면 전수조사를 해야 합니다. 표본조사는 적당한 신뢰도로 <b>추정</b>하는 방법입니다.</div></details></div>
+<div class="prob"><div class="pq"><b>2.</b> 공장에서 오늘 만든 전구 10,000개 중 200개를 뽑아 수명을 재니 평균 1,200시간이었다. 모집단, 표본, 모수, 통계량을 쓰고, 이 자료로 전체 평균 수명을 짐작하는 것이 기술통계인지 추측통계인지 답하시오.</div><details><summary>정답·해설</summary><div>모집단: 오늘 만든 전구 10,000개 / 표본: 뽑은 200개 / 모수: 10,000개의 평균 수명 μ (모름) / 통계량: 표본평균 1,200시간. 표본으로 모수를 추론하므로 <b>추측통계</b>.</div></details></div>
+<h3>2장 자료의 요약</h3>
+<div class="prob"><div class="pq"><b>3.</b> 학번, 반 등수, 화씨온도(℉), 연봉은 각각 어떤 척도인가?</div><details><summary>정답·해설</summary><div>학번 = 명목(숫자지만 구분용), 반 등수 = 순위, 화씨온도 = 구간(0℉가 '열이 없음'이 아님), 연봉 = 비율(0원이 진짜 없음, 2배 비교 가능).</div></details></div>
+<div class="prob"><div class="pq"><b>4.</b> 다음을 이산형과 연속형으로 나누시오: 하루에 보낸 문자 수, 통학 시간, 형제 수, 혈중 알코올 농도</div><details><summary>정답·해설</summary><div>이산형: 문자 수, 형제 수 (셀 수 있음) / 연속형: 통학 시간, 혈중 알코올 농도 (구간의 모든 값).</div></details></div>
+<div class="prob" data-gen="s_freq"><div class="pq"><b>5.</b> 25명의 점수 도수분포표에서 계급 0~10, 10~20, 20~30, 30~40, 40~50의 도수가 2, 5, □, 6, 4이다. □, 20~30 계급의 상대도수와 누적도수는?</div><details><summary>정답·해설</summary><div>□ = 25 − 17 = 8. 상대도수 8/25 = 0.32, 누적도수 2+5+8 = 15.</div></details></div>
+<div class="prob" data-gen="s_freq"><div class="pq"><b>6.</b> 위 도수분포표(계급값 5, 15, 25, 35, 45)로 평균을 구하시오.</div><details><summary>정답·해설</summary><div>\(\bar x=\dfrac{\sum f_im_i}{n}=\dfrac{2(5)+5(15)+8(25)+6(35)+4(45)}{25}=\dfrac{675}{25}=27\)</div></details></div>
+<div class="prob"><div class="pq"><b>7.</b> 히스토그램과 막대그래프의 차이 두 가지를 쓰시오.</div><details><summary>정답·해설</summary><div>① 히스토그램은 양적(연속형) 자료, 막대그래프는 범주형 자료. ② 히스토그램은 막대 사이 간격이 없고 넓이가 도수에 비례, 막대그래프는 막대가 떨어져 있고 순서를 바꿔도 됨.</div></details></div>
+<h3>3장 일변량 자료의 기술통계</h3>
+<div class="prob" data-gen="s_desc"><div class="pq"><b>8.</b> 자료 3, 7, 8, 5, 12, 9의 평균, 중앙값, 범위, 표본분산, 표준편차는?</div><details><summary>정답·해설</summary><div>평균 \(44/6=7.33\). 정렬 3,5,7,8,9,12 → 중앙값 \((7+8)/2=7.5\). 범위 \(12-3=9\).<br>편차제곱합 \(\sum x^2-n\bar x^2=372-6(7.33)^2=49.33\) → \(s^2=49.33/5=9.87\), \(s=3.14\).</div></details></div>
+<div class="prob"><div class="pq"><b>9.</b> 직원 5명의 월급(만 원)이 200, 220, 230, 250, 2000이다. 평균과 중앙값을 구하고 이 회사의 '대표 월급'으로 어느 것이 적절한지 쓰시오.</div><details><summary>정답·해설</summary><div>평균 2900/5 = 580, 중앙값 230. 2000이라는 이상값이 평균을 끌어올렸으므로 이상값에 강한 <b>중앙값</b>이 적절합니다.</div></details></div>
+<div class="prob" data-gen="s_cv"><div class="pq"><b>10.</b> 키는 평균 170 cm, 표준편차 8.5 cm, 몸무게는 평균 65 kg, 표준편차 6.5 kg이다. 어느 쪽이 상대적으로 더 흩어져 있는가?</div><details><summary>정답·해설</summary><div>단위가 다르므로 변이계수로 비교. 키 \(8.5/170=5\%\), 몸무게 \(6.5/65=10\%\) → 몸무게가 더 흩어져 있음.</div></details></div>
+<div class="prob" data-gen="s_iqr"><div class="pq"><b>11.</b> \(Q_1=40,\ Q_3=60\)일 때 이상값 울타리를 구하고, 5, 35, 88, 95 중 이상값을 고르시오.</div><details><summary>정답·해설</summary><div>\(IQR=20\), 아래 울타리 \(40-30=10\), 위 울타리 \(60+30=90\) → 5와 95가 이상값.</div></details></div>
+<div class="prob" data-gen="s_z"><div class="pq"><b>12.</b> 국어 80점(평균 70, 표준편차 5), 수학 85점(평균 75, 표준편차 10). 상대적으로 더 잘 본 과목은?</div><details><summary>정답·해설</summary><div>국어 \(z=(80-70)/5=2\), 수학 \(z=(85-75)/10=1\) → 국어.</div></details></div>
+<div class="prob"><div class="pq"><b>13.</b> 모든 자료에 10을 더하면 평균과 표준편차는 어떻게 되는가? 모든 자료에 2를 곱하면?</div><details><summary>정답·해설</summary><div>10을 더하면 평균 +10, 표준편차는 그대로(흩어진 정도는 같음). 2를 곱하면 평균과 표준편차 모두 2배(분산은 4배).</div></details></div>
+<h3>4장 이변량 자료의 정리</h3>
+<div class="prob" data-gen="s_reg"><div class="pq"><b>14.</b> x: 1, 2, 3, 4, 5 / y: 2, 4, 5, 4, 5. 상관계수와 회귀직선을 구하고 x = 6일 때 예측값을 쓰시오.</div><details><summary>정답·해설</summary><div>\(\bar x=3,\ \bar y=4\). 편차 x: −2,−1,0,1,2 / y: −2,0,1,0,1.<br>\(S_{xx}=10,\ S_{yy}=6,\ S_{xy}=4+0+0+0+2=6\).<br>\(r=6/\sqrt{60}=0.775\) (강한 양의 상관).<br>\(\hat\beta=6/10=0.6,\ \hat\alpha=4-0.6(3)=2.2\) → \(\hat y=2.2+0.6x\), \(x=6\)이면 5.8.</div></details></div>
+<div class="prob"><div class="pq"><b>15.</b> 여름철 아이스크림 판매량과 물놀이 사고 건수의 상관계수가 0.9였다. '아이스크림이 사고를 일으킨다'는 결론은 옳은가?</div><details><summary>정답·해설</summary><div>옳지 않습니다. 상관은 직선 관계의 강도일 뿐 인과가 아닙니다. 기온이라는 제3의 변수가 둘을 함께 늘렸을 가능성이 큽니다.</div></details></div>
+<div class="prob"><div class="pq"><b>16.</b> 공분산 대신 상관계수로 두 변수의 관계를 비교하는 이유는?</div><details><summary>정답·해설</summary><div>공분산은 단위(cm→m)에 따라 크기가 바뀌지만 상관계수는 단위와 무관하고 \(-1\sim1\) 범위라 비교가 가능합니다.</div></details></div>
+<h3>5장 확률과 확률분포</h3>
+<div class="prob" data-gen="s_cond"><div class="pq"><b>17.</b> 학생 100명(남 60, 여 40) 중 찬성은 남 36명, 여 16명이다. P(찬성), P(찬성 | 여), P(여 ∩ 찬성)을 구하고 성별과 찬성이 독립인지 판정하시오.</div><details><summary>정답·해설</summary><div>P(찬성) = 52/100 = 0.52, P(찬성|여) = 16/40 = 0.40, P(여∩찬성) = 0.16.<br>P(여)P(찬성) = 0.4 × 0.52 = 0.208 ≠ 0.16 → 독립 아님 (또는 P(찬성|여) ≠ P(찬성)).</div></details></div>
+<div class="prob" data-gen="s_perm"><div class="pq"><b>18.</b> 7명 중 회장·부회장·총무를 1명씩 뽑는 경우의 수와, 위원 3명을 뽑는 경우의 수는?</div><details><summary>정답·해설</summary><div>역할이 다르면 순열 \({}_7P_3=210\), 역할 구분이 없으면 조합 \({}_7C_3=35\).</div></details></div>
+<div class="prob" data-gen="s_dist"><div class="pq"><b>19.</b> X = 1, 2, 3, 4의 확률이 0.1, 0.2, 0.3, k이다. k, E(X), Var(X)는?</div><details><summary>정답·해설</summary><div>\(k=0.4\). \(E(X)=0.1+0.4+0.9+1.6=3.0\), \(E(X^2)=0.1+0.8+2.7+6.4=10\) → \(Var(X)=10-9=1.0\).</div></details></div>
+<div class="prob" data-gen="s_lot"><div class="pq"><b>20.</b> 1,000원짜리 복권에서 1등(100만 원) 확률 0.001, 2등(1만 원) 확률 0.01, 나머지는 꽝이다. 당첨금의 기댓값과 복권 1장당 기대 순이익은?</div><details><summary>정답·해설</summary><div>\(E=1000000(0.001)+10000(0.01)=1100\)원, 순이익 \(1100-1000=100\)원.</div></details></div>
+<h3>6장 이산확률분포</h3>
+<div class="prob"><div class="pq"><b>21.</b> 다음 확률변수가 따르는 분포는? (a) 하루 평균 3건 일어나는 교통사고 수 (b) 불량률 5%인 제품 20개를 하나씩 독립 검사할 때 불량 수 (c) 카드 52장에서 5장을 비복원으로 뽑을 때 하트 수</div><details><summary>정답·해설</summary><div>(a) 포아송 (b) 이항 B(20, 0.05) (c) 초기하</div></details></div>
+<div class="prob" data-gen="s_binom"><div class="pq"><b>22.</b> X ~ B(10, 0.3)일 때 평균, 분산, P(X = 0), P(X ≥ 1)은?</div><details><summary>정답·해설</summary><div>\(E=3,\ Var=10(0.3)(0.7)=2.1\). \(P(X=0)=0.7^{10}=0.028\), \(P(X\ge1)=1-0.028=0.972\).</div></details></div>
+<div class="prob" data-gen="s_pois"><div class="pq"><b>23.</b> X ~ Po(3)일 때 \(P(X\le2)\)는?</div><details><summary>정답·해설</summary><div>\(e^{-3}(1+3+\tfrac{9}{2})=8.5e^{-3}=0.423\). '이하'는 0부터 더합니다.</div></details></div>
+<div class="prob" data-gen="s_hyper"><div class="pq"><b>24.</b> 남학생 4명, 여학생 6명 중 3명을 비복원으로 뽑을 때 여학생이 정확히 2명일 확률과 여학생 수의 기댓값은?</div><details><summary>정답·해설</summary><div>\(\dfrac{\binom62\binom41}{\binom{10}3}=\dfrac{15\cdot4}{120}=0.5\), \(E=3\cdot\dfrac6{10}=1.8\).</div></details></div>
+<div class="prob" data-gen="s_papprox"><div class="pq"><b>25.</b> 불량률 0.2%인 부품 1,000개 중 불량이 정확히 1개일 확률을 포아송 근사로 구하시오.</div><details><summary>정답·해설</summary><div>\(\lambda=np=2\), \(P(X=1)=2e^{-2}=0.271\).</div></details></div>
+</div>
+</section>
 </main>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
@@ -333,6 +371,136 @@ const Q=[["학점(A, B, C), 섭씨온도, 혈액형, 몸무게는 각각 어떤 
 document.getElementById('qs').innerHTML=Q.map((q,i)=>`<details><summary>${i+1}. ${q[0]}</summary>${q[1]}</details>`).join('');
 const go=()=>{try{renderMathInElement(document.body,{delimiters:[{left:"\\(",right:"\\)",display:false},{left:"\\[",right:"\\]",display:true}],throwOnError:false})}catch(e){}};
 if(window.renderMathInElement)go();else window.addEventListener('load',go);
+}
+</script>
+<script id="rs-js">
+/* 랜덤 문제 세트: 섞기 + 문항 수 선택 + 숫자 바꾸는 계산 문제 */
+const R={
+ ri:(a,b)=>a+Math.floor(Math.random()*(b-a+1)),
+ pick:a=>a[Math.floor(Math.random()*a.length)],
+ shuf:a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},
+ sup:e=>'10<sup>'+String(e).replace('-','−')+'</sup>',
+ /* 유효숫자 s자리. 아주 크거나 작으면 a × 10ⁿ */
+ f:(x,s=3)=>{if(!isFinite(x))return '—';if(x===0)return '0';const a=Math.abs(x);
+  if(a>=1e-3&&a<1e4){let t=x.toPrecision(s);if(/e/.test(t))t=String(Math.round(x));return t.replace('-','−')}
+  let e=Math.floor(Math.log10(a)),m=x/Math.pow(10,e);if(Math.abs(+m.toPrecision(s))>=10){m/=10;e++}
+  return m.toPrecision(s).replace('-','−')+' × '+R.sup(e)},
+ n:(x,d=2)=>{const t=(+x.toFixed(d)).toString();return t.replace('-','−')},
+ C:(n,k)=>{if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)},
+ fact:n=>n<=1?1:n*R.fact(n-1),
+ esc:s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),
+ code:s=>'<pre>'+R.esc(s)+'</pre>', k:s=>'<code>'+R.esc(s)+'</code>'
+};
+const CIRC='①②③④⑤⑥';
+function labelOpts(el,shuffle){
+ el.querySelectorAll('.opts').forEach(box=>{
+  let os=[...box.children];if(shuffle){os=R.shuf(os);os.forEach(o=>box.appendChild(o))}
+  let ans='';os.forEach((o,i)=>{let l=o.querySelector('.ol');if(!l){l=document.createElement('i');l.className='ol';o.prepend(l)}l.textContent=CIRC[i]+' ';if(o.dataset.c)ans=CIRC[i]+' '+o.textContent.slice(2)});
+  const p=box.closest('.prob,.q,details')||el;p.querySelectorAll('.oans').forEach(b=>b.textContent='정답 '+ans+'.')
+ })
+}
+function grpOf(el){let n=el;while(n&&n!==document.body){let p=n.previousElementSibling;while(p){if(/^H[23]$/.test(p.tagName))return (p.firstChild&&p.firstChild.textContent||p.textContent).trim();p=p.previousElementSibling}n=n.parentElement}return ''}
+/* o: {box, sel, num(el,n), gens:[{keys:[...], g:'그룹', make:()=>[q,a]}], build(n,q,a,g), sizes:[10,15,20], def:10, title} */
+function RandSet(o){
+ const box=o.box;if(!box)return;
+ const st=[...box.querySelectorAll(o.sel)];
+ st.forEach(el=>{el.dataset.grp=el.dataset.grp||grpOf(el);labelOpts(el,false)});
+ const gens=o.gens||[],cover=new Set(gens.flatMap(g=>g.keys||[]));
+ const pool=st.filter(el=>!cover.has(el.dataset.gen));
+ const total=pool.length+gens.length;
+ const sizes=(o.sizes||[10,15,20]).filter(s=>s<total);
+ const bar=document.createElement('div');bar.className='rs-bar';
+ bar.innerHTML=`<button type="button" class="rs-new">🎲 ${o.title||'새 문제 세트'}</button><label>문항 수 <select>${sizes.map(s=>`<option value="${s}"${s===(o.def||10)?' selected':''}>${s}문항</option>`).join('')}<option value="all"${sizes.includes(o.def||10)?'':' selected'}>전체 ${total}문항</option></select></label><button type="button" class="rs-orig" hidden>원래 문제로</button><span class="rs-info">${gens.length?`버튼을 누를 때마다 순서와 보기가 섞이고, 계산 문제 ${gens.length}종은 숫자가 새로 바뀌어 정답·풀이도 다시 계산됩니다.`:'버튼을 누를 때마다 문제 순서와 보기가 섞이고 일부만 뽑아 출제됩니다.'}</span>`;
+ const out=document.createElement('div');out.className='rs-out';out.hidden=true;
+ box.parentNode.insertBefore(bar,box);box.parentNode.insertBefore(out,box);
+ const sel=bar.querySelector('select'),orig=bar.querySelector('.rs-orig'),info=bar.querySelector('.rs-info');
+ bar.querySelector('.rs-new').onclick=()=>{
+  const want=sel.value==='all'?total:+sel.value;
+  const cand=R.shuf([...pool.map(el=>({el})),...gens.map(g=>({g}))]).slice(0,want);
+  out.innerHTML='';let ng=0;
+  cand.forEach((c,i)=>{let el;
+   if(c.el){el=c.el.cloneNode(true);el.removeAttribute('id');el.querySelectorAll('details').forEach(d=>d.open=false);labelOpts(el,true);o.num(el,i+1)}
+   else{let qa;try{qa=c.g.make()}catch(e){qa=['(문제 생성 오류)',String(e)]}ng++;
+    const t=document.createElement('template');t.innerHTML=o.build(i+1,qa[0],qa[1],c.g.g).trim();el=t.content.firstElementChild;el.classList.add('rs-gen')}
+   if(o.tag!==false){const g=c.el?c.el.dataset.grp:c.g.g;if(g){const s=document.createElement('span');s.className='rs-tag';s.textContent=g+(c.g?' · 새 숫자':'');const h=el.querySelector(o.tagIn||'*')||el,r=o.tagAfter&&h.querySelector(o.tagAfter);if(r){r.after(' ',s)}else h.prepend(s)}}
+   out.appendChild(el)});
+  out.hidden=false;box.hidden=true;orig.hidden=false;
+  info.textContent=`${total}문항 중 ${want}문항을 무작위로 뽑았어요${ng?` (숫자가 새로 바뀐 계산 문제 ${ng}개)`:''}. 다시 누르면 새 세트가 나옵니다.`;
+  if(o.after)o.after(out);bar.scrollIntoView({block:'start'})};
+ orig.onclick=()=>{out.hidden=true;box.hidden=false;orig.hidden=true;out.innerHTML='';info.textContent='원래 문제를 보고 있어요.'};
+}
+
+{
+const f=R.f,ri=R.ri,pk=R.pick,n3=x=>R.n(x,3),n2=x=>R.n(x,2);
+const GENS=[
+{keys:['s_freq'],g:'2장 자료의 요약',make(){
+ const c=[ri(1,4),ri(3,7),ri(5,10),ri(3,8),ri(1,5)],m=[5,15,25,35,45],N=c.reduce((a,b)=>a+b),hid=ri(0,4);
+ const cum=c.slice(0,hid+1).reduce((a,b)=>a+b),sum=c.reduce((a,x,i)=>a+x*m[i],0);
+ const shown=c.map((x,i)=>i===hid?'□':x).join(', ');
+ return [`${N}명의 점수 도수분포표에서 계급 0~10, 10~20, 20~30, 30~40, 40~50의 도수가 ${shown}이다. (a) □ (b) 그 계급의 상대도수와 누적도수 (c) 계급값(5, 15, 25, 35, 45)으로 구한 평균은?`,
+ `(a) □ = ${N} − ${N-c[hid]} = <b>${c[hid]}</b> (b) 상대도수 ${c[hid]}/${N} = <b>${n3(c[hid]/N)}</b>, 누적도수 <b>${cum}</b><br>(c) Σfm = ${c.map((x,i)=>x+'('+m[i]+')').join(' + ')} = ${sum} → x̄ = ${sum}/${N} = <b>${n2(sum/N)}</b>`]}},
+{keys:['s_desc'],g:'3장 일변량 자료의 기술통계',make(){
+ const n=pk([5,6,7]),d=Array.from({length:n},()=>ri(1,20)),s=[...d].sort((a,b)=>a-b),mean=d.reduce((a,b)=>a+b)/n;
+ const med=n%2?s[(n-1)/2]:(s[n/2-1]+s[n/2])/2,ss=d.reduce((a,x)=>a+(x-mean)**2,0),v=ss/(n-1);
+ return [`자료 ${d.join(', ')}의 평균, 중앙값, 범위, 표본분산, 표준편차는?`,
+ `평균 ${d.reduce((a,b)=>a+b)}/${n} = <b>${n2(mean)}</b>. 정렬 ${s.join(', ')} → 중앙값 <b>${n2(med)}</b>. 범위 ${s[n-1]} − ${s[0]} = <b>${s[n-1]-s[0]}</b><br>편차제곱합 ${n2(ss)} → s² = ${n2(ss)}/${n-1} = <b>${n2(v)}</b>, s = <b>${n2(Math.sqrt(v))}</b>`]}},
+{keys:['s_cv'],g:'3장 일변량 자료의 기술통계',make(){
+ const a=[pk([160,165,170,175]),pk([5,6,7,8,9])],b=[pk([50,55,60,65,70]),pk([4,5,6,7,8])],ca=a[1]/a[0]*100,cb=b[1]/b[0]*100;
+ return [`키는 평균 ${a[0]} cm, 표준편차 ${a[1]} cm, 몸무게는 평균 ${b[0]} kg, 표준편차 ${b[1]} kg이다. 어느 쪽이 상대적으로 더 흩어져 있는가?`,
+ `단위가 달라 변이계수로 비교. 키 ${a[1]}/${a[0]} = ${n2(ca)}%, 몸무게 ${b[1]}/${b[0]} = ${n2(cb)}% → <b>${ca>cb?'키':'몸무게'}</b>가 더 흩어져 있음`]}},
+{keys:['s_iqr'],g:'3장 일변량 자료의 기술통계',make(){
+ const q1=pk([20,30,40,50]),iq=pk([10,12,16,20,24]),q3=q1+iq,lo=q1-1.5*iq,hi=q3+1.5*iq;
+ const c=[Math.round(lo-ri(1,8)),q1+ri(1,iq-1),Math.round(hi-ri(1,5)),Math.round(hi+ri(1,10))].sort((a,b)=>a-b);
+ return [`Q₁ = ${q1}, Q₃ = ${q3}일 때 이상값 울타리를 구하고, ${c.join(', ')} 중 이상값을 고르시오.`,
+ `IQR = ${iq}, 아래 울타리 ${q1} − ${1.5*iq} = ${lo}, 위 울타리 ${q3} + ${1.5*iq} = ${hi} → 이상값: <b>${c.filter(x=>x<lo||x>hi).join(', ')}</b>`]}},
+{keys:['s_z'],g:'3장 일변량 자료의 기술통계',make(){
+ let A,B;do{A=[pk([60,65,70,75]),pk([4,5,8,10])];A.push(A[0]+A[1]*pk([0.5,1,1.5,2]));B=[pk([60,70,75,80]),pk([5,6,10,12])];B.push(B[0]+B[1]*pk([0.5,1,1.5,2,2.5]))}while((A[2]-A[0])/A[1]===(B[2]-B[0])/B[1]);
+ const za=(A[2]-A[0])/A[1],zb=(B[2]-B[0])/B[1];
+ return [`국어 ${A[2]}점(평균 ${A[0]}, 표준편차 ${A[1]}), 수학 ${B[2]}점(평균 ${B[0]}, 표준편차 ${B[1]}). 상대적으로 더 잘 본 과목은?`,
+ `국어 z = (${A[2]} − ${A[0]})/${A[1]} = ${n2(za)}, 수학 z = (${B[2]} − ${B[0]})/${B[1]} = ${n2(zb)} → <b>${za>zb?'국어':'수학'}</b>`]}},
+{keys:['s_reg'],g:'4장 이변량 자료의 정리',make(){
+ let x=[1,2,3,4,5],y,Sxy,Syy;do{y=x.map(()=>ri(1,10));const yb=y.reduce((a,b)=>a+b)/5;Sxy=x.reduce((a,v,i)=>a+(v-3)*(y[i]-yb),0);Syy=y.reduce((a,v)=>a+(v-yb)**2,0)}while(Math.abs(Sxy)<2||Syy===0);
+ const yb=y.reduce((a,b)=>a+b)/5,b=Sxy/10,a=yb-b*3,r=Sxy/Math.sqrt(10*Syy),x0=pk([6,7]);
+ return [`x: 1, 2, 3, 4, 5 / y: ${y.join(', ')}. 상관계수와 회귀직선을 구하고 x = ${x0}일 때 예측값을 쓰시오.`,
+ `x̄ = 3, ȳ = ${n2(yb)}. S<sub>xx</sub> = 10, S<sub>yy</sub> = ${n2(Syy)}, S<sub>xy</sub> = ${n2(Sxy)}<br>r = ${n2(Sxy)}/√(10 × ${n2(Syy)}) = <b>${n3(r)}</b> (${Math.abs(r)>=0.7?'강한':Math.abs(r)>=0.3?'중간 정도의':'약한'} ${r>0?'양':'음'}의 상관)<br>β̂ = ${n2(Sxy)}/10 = ${n3(b)}, α̂ = ${n2(yb)} − ${n3(b)}(3) = ${n3(a)} → <b>ŷ = ${n3(a)} ${b<0?'−':'+'} ${n3(Math.abs(b))}x</b>, x = ${x0}이면 <b>${n2(a+b*x0)}</b>`]}},
+{keys:['s_cond'],g:'5장 확률과 확률분포',make(){
+ const M=pk([40,50,60,70]),W=100-M,am=Math.round(M*pk([0.3,0.4,0.5,0.6,0.7])),aw=Math.round(W*pk([0.3,0.4,0.5,0.6,0.7])),A=am+aw;
+ const ind=Math.abs(W/100*A/100-aw/100)<1e-9;
+ return [`학생 100명(남 ${M}, 여 ${W}) 중 찬성은 남 ${am}명, 여 ${aw}명이다. P(찬성), P(찬성 | 여), P(여 ∩ 찬성)을 구하고 성별과 찬성이 독립인지 판정하시오.`,
+ `P(찬성) = ${A}/100 = ${n2(A/100)}, P(찬성|여) = ${aw}/${W} = ${n3(aw/W)}, P(여∩찬성) = ${n2(aw/100)}<br>P(여)P(찬성) = ${n2(W/100)} × ${n2(A/100)} = ${n3(W*A/1e4)} ${ind?'= P(여∩찬성) → <b>독립</b>':'≠ '+n2(aw/100)+' → <b>독립 아님</b>'}`]}},
+{keys:['s_perm'],g:'5장 확률과 확률분포',make(){
+ const n=ri(5,10),k=ri(2,4),P=R.fact(n)/R.fact(n-k);
+ return [`${n}명 중 역할이 다른 대표 ${k}명(회장·부회장${k>2?'·총무':''}${k>3?'·서기':''})을 뽑는 경우의 수와, 역할 구분 없이 위원 ${k}명을 뽑는 경우의 수는?`,
+ `순열 <sub>${n}</sub>P<sub>${k}</sub> = <b>${P}</b>, 조합 <sub>${n}</sub>C<sub>${k}</sub> = ${P}/${k}! = <b>${R.C(n,k)}</b>`]}},
+{keys:['s_dist'],g:'5장 확률과 확률분포',make(){
+ let p;do{p=[ri(1,4),ri(1,4),ri(1,4)]}while(p[0]+p[1]+p[2]>9);p.push(10-p[0]-p[1]-p[2]);p=p.map(x=>x/10);
+ const E=p.reduce((a,x,i)=>a+(i+1)*x,0),E2=p.reduce((a,x,i)=>a+(i+1)**2*x,0);
+ return [`X = 1, 2, 3, 4의 확률이 ${p[0]}, ${p[1]}, ${p[2]}, k이다. k, E(X), Var(X)는?`,
+ `k = 1 − ${n2(p[0]+p[1]+p[2])} = <b>${n2(p[3])}</b>. E(X) = <b>${n2(E)}</b>, E(X²) = ${n2(E2)} → Var(X) = ${n2(E2)} − ${n2(E)}² = <b>${n3(E2-E*E)}</b>`]}},
+{keys:['s_lot'],g:'5장 확률과 확률분포',make(){
+ const pr=pk([1000,2000,5000]),A=pk([1e6,5e5,2e6]),pa=pk([0.001,0.0005,0.002]),B=pk([1e4,5e3,2e4]),pb=pk([0.01,0.02,0.05]),E=A*pa+B*pb;
+ return [`${pr.toLocaleString()}원짜리 복권에서 1등(${(A/1e4).toLocaleString()}만 원) 확률 ${pa}, 2등(${(B/1e4).toLocaleString()}만 원) 확률 ${pb}, 나머지는 꽝이다. 당첨금의 기댓값과 1장당 기대 순이익은?`,
+ `E = ${A.toLocaleString()}(${pa}) + ${B.toLocaleString()}(${pb}) = <b>${Math.round(E).toLocaleString()}원</b>, 순이익 ${Math.round(E).toLocaleString()} − ${pr.toLocaleString()} = <b>${Math.round(E-pr).toLocaleString()}원</b>`]}},
+{keys:['s_binom'],g:'6장 이산확률분포',make(){
+ const n=ri(5,12),p=pk([0.1,0.2,0.25,0.3,0.4,0.5]),x=ri(1,3),px=R.C(n,x)*p**x*(1-p)**(n-x);
+ return [`X ~ B(${n}, ${p})일 때 평균, 분산, P(X = 0), P(X ≥ 1), P(X = ${x})는?`,
+ `E = ${n2(n*p)}, Var = ${n}(${p})(${n2(1-p)}) = <b>${n3(n*p*(1-p))}</b><br>P(X=0) = ${n2(1-p)}<sup>${n}</sup> = <b>${n3((1-p)**n)}</b>, P(X≥1) = <b>${n3(1-(1-p)**n)}</b><br>P(X=${x}) = <sub>${n}</sub>C<sub>${x}</sub>(${p})<sup>${x}</sup>(${n2(1-p)})<sup>${n-x}</sup> = <b>${n3(px)}</b>`]}},
+{keys:['s_pois'],g:'6장 이산확률분포',make(){
+ const l=pk([1,1.5,2,2.5,3,4,5]),k=ri(1,3);let s=0,terms=[];for(let i=0;i<=k;i++){const t=l**i/R.fact(i);s+=t;terms.push(R.n(t,3))}
+ return [`시간당 평균 ${l}건 접수되는 민원이 포아송분포를 따를 때 한 시간에 ${k}건 이하일 확률은?`,
+ `P(X≤${k}) = e<sup>−${l}</sup>(${terms.join(' + ')}) = ${n3(s)}e<sup>−${l}</sup> = <b>${n3(s*Math.exp(-l))}</b> ('이하'는 0부터 더함)`]}},
+{keys:['s_hyper'],g:'6장 이산확률분포',make(){
+ const a=ri(3,6),b=ri(3,7),n=ri(2,4),y=ri(1,Math.min(n,b)),N=a+b,p=R.C(b,y)*R.C(a,n-y)/R.C(N,n);
+ return [`남학생 ${a}명, 여학생 ${b}명 중 ${n}명을 비복원으로 뽑을 때 여학생이 정확히 ${y}명일 확률과 여학생 수의 기댓값은?`,
+ `C(${b},${y})·C(${a},${n-y})/C(${N},${n}) = ${R.C(b,y)}·${R.C(a,n-y)}/${R.C(N,n)} = <b>${n3(p)}</b>, E = ${n}·${b}/${N} = <b>${n2(n*b/N)}</b>`]}},
+{keys:['s_papprox'],g:'6장 이산확률분포',make(){
+ const n=pk([500,1000,2000]),p=pk([0.001,0.002,0.003,0.004]),l=n*p,k=ri(0,2);
+ return [`불량률 ${p*100}%인 부품 ${n.toLocaleString()}개 중 불량이 정확히 ${k}개일 확률을 포아송 근사로 구하시오.`,
+ `λ = np = ${R.n(l,2)}, P(X=${k}) = e<sup>−${R.n(l,2)}</sup>·${R.n(l,2)}<sup>${k}</sup>/${k}! = <b>${n3(Math.exp(-l)*l**k/R.fact(k))}</b>`]}},
+];
+
+RandSet({box:document.querySelector('#practice .pr-all'),sel:'.prob',num:(el,n)=>{el.querySelector('.pq>b').textContent=n+'.'},gens:GENS,tagIn:'.pq',tagAfter:'b',build:(n,q,a)=>`<div class="prob"><div class="pq"><b>${n}.</b> ${q}</div><details><summary>정답·해설</summary><div>${a}</div></details></div>`,after:o=>{if(window.renderMathInElement)renderMathInElement(o,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}});
+RandSet({box:document.getElementById('qs'),sel:'details',title:'자가점검 섞기',def:10,tag:false,num:(el,n)=>{const s=el.querySelector('summary');s.innerHTML=s.innerHTML.replace(/^\d+\./,n+'.')},after:o=>{if(window.renderMathInElement)renderMathInElement(o,{delimiters:[{left:'\\(',right:'\\)',display:false},{left:'\\[',right:'\\]',display:true}],throwOnError:false})}});
 }
 </script>
 </body>

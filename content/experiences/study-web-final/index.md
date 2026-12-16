@@ -35,5 +35,6 @@ updated: 2026-12-16
 - 17장 함수와 이벤트
 - 18장 자바스크립트와 객체
 - 자가점검 12문항
+- 연습문제 23문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/web-final.html)에서.

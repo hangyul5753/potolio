@@ -35,5 +35,6 @@ updated: 2026-12-16
 - 문자열
 - 진법 변환
 - 자가점검 15문항
+- 연습문제 32문항
 
 전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/c-programming.html)에서.
