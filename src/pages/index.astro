@@ -18,10 +18,12 @@ const callouts = picks.slice(0, 4);
 const COLORS = ['#38e1ff', '#ff4fa0', '#ffb547', '#3dff9e', '#a98bff', '#ff6b5a', '#5aa8ff', '#f2f26b'];
 const catColor = (id: string) => COLORS[Math.max(0, categories.findIndex((c) => c.id === id)) % COLORS.length];
 const GROUPED = GROUPED_CATEGORY;
-const grouped = all.filter(isGrouped);
-const core = {
-  nodes: [
-    ...all.filter((e) => !isGrouped(e)).map((e) => ({
+// 연도 = 행성 하나. 휠·스와이프로 다음 해(아래 행성)로 이동. 기록이 없는 해는 빈 행성
+const yearOf = (e: (typeof all)[number]) => Number(e.data.date.start.slice(0, 4));
+const nodesOf = (list: typeof all) => {
+  const grouped = list.filter(isGrouped);
+  return [
+    ...list.filter((e) => !isGrouped(e)).map((e) => ({
       id: e.id,
       label: e.data.title,
       cat: categoryName(e.data.category),
@@ -31,7 +33,7 @@ const core = {
     })),
     ...(grouped.length
       ? [{
-          id: `cat-${GROUPED}`,
+          id: `cat-${GROUPED}-${yearOf(grouped[0])}`,
           label: `공부 정리 ${grouped.length}건`,
           cat: categoryName(GROUPED),
           color: catColor(GROUPED),
@@ -39,8 +41,19 @@ const core = {
           big: false,
         }]
       : []),
-  ],
+  ];
 };
+// 첫 기록 해 ~ (마지막 기록 해와 빌드한 해 중 늦은 해) + 1
+const recYears = all.map(yearOf);
+const firstYear = Math.min(new Date().getFullYear(), ...recYears);
+const lastYear = Math.max(new Date().getFullYear(), ...recYears) + 1;
+const core = {
+  years: Array.from({ length: lastYear - firstYear + 1 }, (_, i) => firstYear + i).map((year) => ({
+    year,
+    nodes: nodesOf(all.filter((e) => yearOf(e) === year)),
+  })),
+};
+const nodeCount = core.years.reduce((n, y) => n + y.nodes.length, 0);
 const coreCats = categories.map((c) => ({ ...c, n: all.filter((e) => e.data.category === c.id).length })).filter((c) => c.n > 0);
 const maxCat = Math.max(1, ...coreCats.map((c) => c.n));
 const affiliation = [profile.university, profile.campus, profile.major, profile.year].filter(Boolean).join(' ');
@@ -58,8 +71,9 @@ const affiliation = [profile.university, profile.campus, profile.major, profile.
     </div>
     <p class="hud-clock mono text-right text-ink-2">현지 시각<b class="block font-medium text-ink" data-clock>--:-- KST</b></p>
     <div class="hud-obj">
-      <canvas data-core-canvas aria-label={`기록 ${core.nodes.length}개 점이 빛 기둥 주위를 도는 3D 화면. 끌어서 회전, 점을 누르면 해당 기록으로 이동`}></canvas>
+      <canvas data-core-canvas aria-label={`연도별 행성 3D 화면. 기록 ${nodeCount}개 점이 빛 기둥 주위를 돎. 휠·아래 연도 버튼으로 연도 이동, 끌어서 회전, 점을 누르면 해당 기록으로 이동`}></canvas>
       <p class="graph-tip mono" data-core-tip hidden></p>
+      <p class="hud-empty mono" data-year-empty hidden></p>
       <p class="core-nogl-msg">이 브라우저에서는 3D 화면(WebGL)을 쓸 수 없음. <a href={url('archive/')} class="underline">전체 아카이브</a></p>
     </div>
     <svg class="hud-lines" data-core-lines aria-hidden="true"></svg>
@@ -95,6 +109,13 @@ const affiliation = [profile.university, profile.campus, profile.major, profile.
         )}
       </div>
     </section>
-    <p class="hud-hint mono text-ink-2" aria-hidden="true">끌어서 회전 · 점을 누르면 기록</p>
+    <div class="hud-hint mono text-ink-2">
+      <nav class="hud-years" aria-label="연도 이동">
+        {core.years.map((y, i) => (
+          <button type="button" class="year-btn" data-year-btn={i} aria-current="false">{y.year}</button>
+        ))}
+      </nav>
+      <p class="mt-1.5" aria-hidden="true"><span class="hidden lg:inline">휠로 연도 이동 · 끌어서 회전 · 점을 누르면 기록</span><span class="lg:hidden">위아래로 밀어 연도 이동 · 점을 누르면 기록</span></p>
+    </div>
   </section>
 </Base>

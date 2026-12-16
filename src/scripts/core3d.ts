@@ -1,5 +1,6 @@
 // 메인 첫 화면 3D: 빛 가닥 기둥(가운데) + 궤도 위 기록 점 + 대표 기록 패널 지시선. three.js
-// 데이터: [data-core-data] JSON { nodes: [{ id, label, cat, color, href, big }] }
+// 데이터: [data-core-data] JSON { years: [{ year, nodes: [{ id, label, cat, color, href, big }] }] }
+// 연도 = 행성 하나(기둥 + 궤도 + 그해 기록 점). 아래로 SPACE 간격으로 놓고, 휠·스와이프·연도 버튼으로 카메라가 이동
 // 모드(light·dark·blue)에 따라 색·섞는 방식·빛 번짐이 바뀜. 규칙: DESIGN.md "메인 무대"
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
@@ -10,6 +11,7 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { navigate } from 'astro:transitions/client';
 
 type CNode = { id: string; label: string; cat: string; color: string; href: string; big: boolean };
+type CYear = { year: number; nodes: CNode[] };
 type Mode = 'light' | 'dark' | 'blue' | 'paper' | 'forest';
 
 let stop: (() => void) | null = null;
@@ -172,7 +174,8 @@ export function initCore3d() {
   const box = canvas.parentElement!;
   const svg = stage.querySelector<SVGSVGElement>('[data-core-lines]');
   const tip = stage.querySelector<HTMLElement>('[data-core-tip]');
-  const data: { nodes: CNode[] } = JSON.parse(raw);
+  const data: { years: CYear[] } = JSON.parse(raw);
+  if (!data.years?.length) return;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const small = innerWidth < 760;
 
@@ -231,14 +234,14 @@ export function initCore3d() {
   sGeo.setAttribute('aSeed', new THREE.BufferAttribute(aSeed, 4));
   sGeo.setIndex(idx);
   sGeo.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 4);
-  const sMat = new THREE.ShaderMaterial({
-    vertexShader: strandVert,
-    fragmentShader: strandFrag,
-    uniforms: { uTime, uCold: { value: new THREE.Color() }, uHot: { value: new THREE.Color() }, uAlpha: { value: 0.1 } },
-    transparent: true,
-    depthWrite: false,
-  });
-  scene.add(new THREE.LineSegments(sGeo, sMat));
+  const mkStrand = () =>
+    new THREE.ShaderMaterial({
+      vertexShader: strandVert,
+      fragmentShader: strandFrag,
+      uniforms: { uTime, uCold: { value: new THREE.Color() }, uHot: { value: new THREE.Color() }, uAlpha: { value: 0.1 } },
+      transparent: true,
+      depthWrite: false,
+    });
 
   // ── 빛 알갱이 ──
   const P = small ? 500 : 1100;
@@ -260,11 +263,9 @@ export function initCore3d() {
       transparent: true,
       depthWrite: false,
     });
-  const sparks = new THREE.Points(pGeo, mkSparks());
-  scene.add(sparks);
-  const warm = new THREE.Points(pGeo.clone().setDrawRange(0, Math.floor(P * 0.18)), mkSparks());
-  warm.rotation.y = 1.3;
-  scene.add(warm);
+  // 따뜻한 색 알갱이: 같은 흐름의 일부(18%)만 다른 각도로 한 겹 더
+  const wGeo = pGeo.clone();
+  wGeo.setDrawRange(0, Math.floor(P * 0.18));
 
   // ── 뒤쪽 별 (멀리, 천천히 회전) ──
   const S = small ? 320 : 900;
@@ -296,40 +297,66 @@ export function initCore3d() {
     transparent: true,
     depthWrite: false,
   });
-  const grid = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), gMat);
-  grid.rotation.x = -Math.PI / 2;
-  grid.position.y = -1.85;
-  scene.add(grid);
+  const gGeo = new THREE.PlaneGeometry(40, 40);
 
   // ── 궤도 + 기록 점 ──
   const R = 3.6;
-  const orbit = new THREE.Group();
-  orbit.rotation.x = 0.08;
-  orbit.position.y = -0.55;
-  scene.add(orbit);
   const ringPts = Array.from({ length: 181 }, (_, i) => {
     const a = (i / 180) * Math.PI * 2;
     return new THREE.Vector3(Math.cos(a) * R, 0, Math.sin(a) * R);
   });
   const ringMat = new THREE.LineBasicMaterial({ transparent: true, depthWrite: false });
   const innerMat = new THREE.LineBasicMaterial({ transparent: true, depthWrite: false });
-  orbit.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts), ringMat));
-  orbit.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(ringPts.map((p) => p.clone().multiplyScalar(0.55))), innerMat));
-
+  const ringGeo = new THREE.BufferGeometry().setFromPoints(ringPts);
+  const innerGeo = new THREE.BufferGeometry().setFromPoints(ringPts.map((p) => p.clone().multiplyScalar(0.55)));
   const glowTex = nodeTexture(true), flatTex = nodeTexture(false);
-  const nodes = data.nodes.map((n, i) => {
-    const a = (i / Math.max(1, data.nodes.length)) * Math.PI * 2 + 0.4;
-    const size = n.big ? 0.8 : 0.55;
-    const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false }));
-    sprite.userData.i = i;
-    orbit.add(sprite);
-    const line = new THREE.Line(
-      new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
-      new THREE.LineBasicMaterial({ transparent: true, depthWrite: false }),
-    );
-    orbit.add(line);
-    return { n, a, size, sprite, line, cat: new THREE.Color(n.color) };
+
+  // ── 연도별 행성 ──
+  const SPACE = 13;
+  const nodes: { n: CNode; w: number; a: number; size: number; sprite: THREE.Sprite; line: THREE.Line; cat: THREE.Color }[] = [];
+  const worlds = data.years.map((y, w) => {
+    const g = new THREE.Group();
+    g.position.y = -w * SPACE;
+    scene.add(g);
+    const plume = new THREE.Group();
+    plume.rotation.y = w * 1.9; // 해마다 기둥 모양이 조금 다르게 보이도록
+    g.add(plume);
+    const strand = new THREE.LineSegments(sGeo, mkStrand());
+    const sparks = new THREE.Points(pGeo, mkSparks());
+    const warm = new THREE.Points(wGeo, mkSparks());
+    warm.rotation.y = 1.3;
+    plume.add(strand, sparks, warm);
+    const grid = new THREE.Mesh(gGeo, gMat);
+    grid.rotation.x = -Math.PI / 2;
+    grid.position.y = -1.85;
+    g.add(grid);
+    const orbit = new THREE.Group();
+    orbit.rotation.x = 0.08;
+    orbit.position.y = -0.55;
+    g.add(orbit);
+    orbit.add(new THREE.Line(ringGeo, ringMat), new THREE.Line(innerGeo, innerMat));
+    y.nodes.forEach((n, i) => {
+      const a = (i / Math.max(1, y.nodes.length)) * Math.PI * 2 + 0.4;
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false }));
+      sprite.userData.i = nodes.length;
+      orbit.add(sprite);
+      const line = new THREE.Line(
+        new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(), new THREE.Vector3()]),
+        new THREE.LineBasicMaterial({ transparent: true, depthWrite: false }),
+      );
+      orbit.add(line);
+      nodes.push({ n, w, a, size: n.big ? 0.8 : 0.55, sprite, line, cat: new THREE.Color(n.color) });
+    });
+    // k: 보이는 정도(지금 연도 1, 다른 연도는 옅게). 기록 없는 해는 기둥도 옅게
+    return { year: y.year, empty: y.nodes.length === 0, strand, sparks, warm, k: 0 };
   });
+
+  // 처음 연도: 한국 시각으로 올해(목록에 없으면 올해 이전 가장 가까운 해)
+  const nowY = Number(new Intl.DateTimeFormat('en', { timeZone: 'Asia/Seoul', year: 'numeric' }).format(new Date()));
+  let cur = 0;
+  worlds.forEach((x, i) => x.year <= nowY && (cur = i));
+  worlds.forEach((x, i) => (x.k = i === cur ? 1 : 0.25));
+  let offY = -cur * SPACE;
 
   // ── 빛 번짐 (dark) ──
   const composer = new EffectComposer(renderer);
@@ -349,13 +376,11 @@ export function initCore3d() {
     // 빛 번짐 경로(render target)에서는 바탕색이 한 번 더 sRGB로 바뀌므로 미리 선형으로 맞춤
     renderer.setClearColor(glow ? bg.clone().convertSRGBToLinear() : bg, glow ? 1 : 0);
     scene.fog = glow ? new THREE.FogExp2(bg, 0.045) : null;
-    sMat.uniforms.uCold.value.set(th.cold);
-    sMat.uniforms.uHot.value.set(th.hot);
-    sMat.uniforms.uAlpha.value = th.strand;
-    for (const [pts, col] of [[sparks, th.spark], [warm, th.warm]] as const) {
-      const u = (pts.material as THREE.ShaderMaterial).uniforms;
-      u.uColor.value.set(col);
-      u.uAlpha.value = th.spk;
+    for (const x of worlds) {
+      const su = (x.strand.material as THREE.ShaderMaterial).uniforms;
+      su.uCold.value.set(th.cold);
+      su.uHot.value.set(th.hot);
+      for (const [pts, col] of [[x.sparks, th.spark], [x.warm, th.warm]] as const) (pts.material as THREE.ShaderMaterial).uniforms.uColor.value.set(col);
     }
     stMat.uniforms.uColor.value.set(th.star);
     stMat.uniforms.uAlpha.value = th.starA;
@@ -365,7 +390,7 @@ export function initCore3d() {
     ringMat.opacity = th.ringA;
     innerMat.color.set(th.ring);
     innerMat.opacity = th.ringA * 0.4;
-    for (const mat of [sMat, sparks.material, warm.material, ringMat, innerMat, stMat, gMat] as THREE.Material[]) {
+    for (const mat of [...worlds.flatMap((x) => [x.strand.material, x.sparks.material, x.warm.material]), ringMat, innerMat, stMat, gMat] as THREE.Material[]) {
       mat.blending = blend;
       mat.needsUpdate = true;
     }
@@ -383,6 +408,55 @@ export function initCore3d() {
     }
   };
 
+  // 연도 버튼·빈 해 안내·대표 기록 패널
+  const yearBtns = [...stage.querySelectorAll<HTMLButtonElement>('[data-year-btn]')];
+  const emptyMsg = stage.querySelector<HTMLElement>('[data-year-empty]');
+  let calls: (readonly [HTMLElement, number])[] = [];
+  const showYear = () => {
+    const x = worlds[cur];
+    stage.dataset.year = String(x.year);
+    yearBtns.forEach((b, i) => b.setAttribute('aria-current', String(i === cur)));
+    if (emptyMsg) {
+      emptyMsg.hidden = !x.empty;
+      emptyMsg.textContent = `${x.year} · 아직 기록 없음`;
+    }
+    for (const [el, i] of calls) el.classList.toggle('is-off', i < 0 || nodes[i].w !== cur);
+  };
+  const go = (i: number) => {
+    i = Math.max(0, Math.min(worlds.length - 1, i));
+    if (i === cur) return;
+    cur = i;
+    hover = -1;
+    showYear();
+  };
+  yearBtns.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  // 휠: 한 번 굴림 = 한 해. 트랙패드 관성으로 여러 해를 건너뛰지 않도록 멈출 때까지 잠금
+  let acc = 0, lockUntil = 0;
+  const onWheel = (e: WheelEvent) => {
+    if (e.ctrlKey) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (now < lockUntil) {
+      lockUntil = Math.max(lockUntil, now + 180);
+      return;
+    }
+    acc += e.deltaY;
+    if (Math.abs(acc) > 30) {
+      go(cur + Math.sign(acc));
+      acc = 0;
+      lockUntil = now + 700;
+    }
+  };
+  stage.addEventListener('wheel', onWheel, { passive: false });
+  const onKey = (e: KeyboardEvent) => {
+    if ((e.target as HTMLElement).closest('input, textarea, select, dialog') || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowDown' || e.key === 'PageDown') go(cur + 1);
+    else if (e.key === 'ArrowUp' || e.key === 'PageUp') go(cur - 1);
+    else return;
+    e.preventDefault();
+  };
+  document.addEventListener('keydown', onKey);
+
   const resize = () => {
     const w = box.clientWidth, h = box.clientHeight;
     if (!w || !h) return;
@@ -394,6 +468,8 @@ export function initCore3d() {
     const fit = (R + 0.2) / (Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.aspect);
     camera.position.sub(controls.target).setLength(Math.max(9.2, fit)).add(controls.target);
   };
+  camera.position.y += offY;
+  controls.target.y += offY;
   const ro = new ResizeObserver(resize);
   ro.observe(box);
   resize();
@@ -407,7 +483,7 @@ export function initCore3d() {
     const r = canvas.getBoundingClientRect();
     ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
     ray.setFromCamera(ptr, camera);
-    const hit = ray.intersectObjects(nodes.map((x) => x.sprite))[0];
+    const hit = ray.intersectObjects(nodes.filter((x) => x.w === cur).map((x) => x.sprite))[0];
     return hit ? (hit.object.userData.i as number) : -1;
   };
   const onMove = (e: PointerEvent) => {
@@ -417,9 +493,12 @@ export function initCore3d() {
   const onLeave = () => (hover = -1);
   const onDown = (e: PointerEvent) => (down = [e.clientX, e.clientY]);
   const onUp = (e: PointerEvent) => {
-    if (down && Math.hypot(e.clientX - down[0], e.clientY - down[1]) < 6) {
-      const i = pick(e);
-      if (i >= 0) navigate(nodes[i].n.href);
+    if (down) {
+      const dx = e.clientX - down[0], dy = e.clientY - down[1];
+      if (Math.hypot(dx, dy) < 6) {
+        const i = pick(e);
+        if (i >= 0) navigate(nodes[i].n.href);
+      } else if (e.pointerType !== 'mouse' && Math.abs(dy) > 50 && Math.abs(dy) > Math.abs(dx) * 1.5) go(cur + (dy < 0 ? 1 : -1)); // 위로 밀기 = 다음 해
     }
     down = null;
   };
@@ -430,12 +509,13 @@ export function initCore3d() {
   controls.addEventListener('start', () => (controls.autoRotate = false));
 
   // 대표 기록 패널 ↔ 기록 점
-  const calls = [...stage.querySelectorAll<HTMLElement>('[data-callout]')].map((el) => {
+  calls = [...stage.querySelectorAll<HTMLElement>('[data-callout]')].map((el) => {
     const i = nodes.findIndex((x) => x.n.id === el.dataset.node);
     el.addEventListener('pointerenter', () => (hover = i));
     el.addEventListener('pointerleave', () => (hover = -1));
     return [el, i] as const;
   });
+  showYear();
 
   // ── 그리기 ──
   const clock = new THREE.Clock();
@@ -452,6 +532,20 @@ export function initCore3d() {
     uTime.value = t;
     const spin = t * 0.05;
     stars.rotation.y = t * 0.008;
+    // 연도 이동: 카메라와 회전 중심을 같이 아래·위로
+    const ty = -cur * SPACE;
+    const ny = reduce ? ty : offY + (ty - offY) * (1 - Math.exp(-dt * 3.2));
+    camera.position.y += ny - offY;
+    controls.target.y += ny - offY;
+    offY = ny;
+    stars.position.y = offY;
+    const th = mode ? THEME[mode] : THEME.light;
+    worlds.forEach((x, i) => {
+      x.k += ((i === cur ? 1 : 0.25) - x.k) * (reduce ? 1 : 1 - Math.exp(-dt * 3));
+      const e = x.empty ? 0.5 : 1;
+      (x.strand.material as THREE.ShaderMaterial).uniforms.uAlpha.value = th.strand * x.k * e;
+      for (const pts of [x.sparks, x.warm]) (pts.material as THREE.ShaderMaterial).uniforms.uAlpha.value = th.spk * x.k * e;
+    });
     const w = box.clientWidth, h = box.clientHeight;
     nodes.forEach((x, i) => {
       const a = x.a + spin;
@@ -462,7 +556,9 @@ export function initCore3d() {
       arr.setXYZ(0, x.sprite.position.x, 0, x.sprite.position.z);
       arr.setXYZ(1, Math.cos(a) * 0.25, 0.55 + 0.25 * Math.sin(i * 1.7), Math.sin(a) * 0.25);
       arr.needsUpdate = true;
-      (x.line.material as THREE.LineBasicMaterial).opacity = on ? 0.85 : mode && THEME[mode].glow ? 0.28 : 0.22;
+      const k = worlds[x.w].k;
+      (x.line.material as THREE.LineBasicMaterial).opacity = (on ? 0.85 : th.glow ? 0.28 : 0.22) * k;
+      (x.sprite.material as THREE.SpriteMaterial).opacity = k;
       x.sprite.getWorldPosition(v).project(camera);
       screen[i] = [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h];
     });
@@ -484,7 +580,7 @@ export function initCore3d() {
       const sr = stage.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
       let out = '';
       for (const [el, i] of calls) {
-        if (i < 0) continue;
+        if (i < 0 || nodes[i].w !== cur) continue;
         const b = el.getBoundingClientRect();
         const px = screen[i][0] + cr.left - sr.left, py = screen[i][1] + cr.top - sr.top;
         const bx = (b.left + b.right) / 2 - sr.left < px ? b.right - sr.left : b.left - sr.left;
@@ -499,6 +595,8 @@ export function initCore3d() {
   stop = () => {
     cancelAnimationFrame(raf);
     clearInterval(iv);
+    stage.removeEventListener('wheel', onWheel);
+    document.removeEventListener('keydown', onKey);
     ro.disconnect();
     controls.dispose();
     composer.dispose();
