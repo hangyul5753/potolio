@@ -1,13 +1,9 @@
-# 공부정리 저장소(hangyul5753/-)의 과목 정리 페이지 → '대학 생활·학습' 기록 자동 반영
-# 실행: 공부정리에 올라오면 바로(공부정리 쪽 알림 워크플로) + 매일 한 번 + Actions 탭에서 직접
+# 공부정리 저장소(hangyul5753/-)의 과목 정리 페이지 → '대학 생활·학습' 기록 반영
+# 실행: 요청할 때만 (Actions 탭 → '공부정리 가져오기' → Run workflow). 자동 실행 없음
 # 공부정리 저장소는 공개라서 가져오는 데 토큰이 필요 없음. 비공개로 바꾸면 STUDY_REPO_TOKEN(읽기 권한 토큰) 비밀값을 추가
 name: 공부정리 가져오기
 
 on:
-  repository_dispatch:
-    types: [study-updated]
-  schedule:
-    - cron: '0 18 * * *' # 매일 03:00 KST
   workflow_dispatch:
 
 permissions:
