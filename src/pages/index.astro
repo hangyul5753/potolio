@@ -1,7 +1,7 @@
 ---
 // 메인: 한 화면 고정 3D 무대 (빛 가닥 기둥 + 궤도 위 기록 점 + 대표 기록 패널). 다른 내용은 메뉴의 각 페이지에서
 import Base from '../layouts/Base.astro';
-import { profile, categories, config, url, featured, allExperiences, formatPeriod, categoryName } from '../lib/site';
+import { profile, categories, config, url, featured, allExperiences, formatPeriod, categoryName, GROUPED_CATEGORY, isGrouped } from '../lib/site';
 
 const all = await allExperiences();
 const picks = (await featured()).slice(0, config.home.featured_limit);
@@ -17,11 +17,11 @@ const callouts = picks.slice(0, 4);
 // 단, 대학 생활·학습(공부 정리)은 과목별로 나누지 않고 점 하나로 묶어 학습 페이지로 연결
 const COLORS = ['#38e1ff', '#ff4fa0', '#ffb547', '#3dff9e', '#a98bff', '#ff6b5a', '#5aa8ff', '#f2f26b'];
 const catColor = (id: string) => COLORS[Math.max(0, categories.findIndex((c) => c.id === id)) % COLORS.length];
-const GROUPED = 'study';
-const grouped = all.filter((e) => e.data.category === GROUPED);
+const GROUPED = GROUPED_CATEGORY;
+const grouped = all.filter(isGrouped);
 const core = {
   nodes: [
-    ...all.filter((e) => e.data.category !== GROUPED).map((e) => ({
+    ...all.filter((e) => !isGrouped(e)).map((e) => ({
       id: e.id,
       label: e.data.title,
       cat: categoryName(e.data.category),

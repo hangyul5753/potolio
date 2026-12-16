@@ -7,6 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import YAML from 'yaml';
+import sharp from 'sharp';
 import { ROOT, loadArchive, formatPeriod } from '../lib/archive.mjs';
 
 const site = YAML.parse(fs.readFileSync(path.join(ROOT, 'config/site.yaml'), 'utf8'));
@@ -208,12 +209,21 @@ const pub = path.join(ROOT, 'public');
 fs.rmSync(path.join(pub, 'ai'), { recursive: true, force: true });
 fs.rmSync(path.join(pub, 'media'), { recursive: true, force: true });
 for (const [p, d] of Object.entries(outputs)) write(path.join('public', p.startsWith('ai/') ? p : p), d);
+// 사진(png·jpg)은 화면용 WebP(가로 최대 1600px)를 따로 만들고 크기를 images.json에 기록. 원본은 내려받기용으로 그대로 복사
+const IMG_MAX = 1600;
+const images = {};
 for (const e of experiences)
   for (const m of e.media) {
+    const from = path.join(ROOT, e.folder, m.path);
     const to = path.join(pub, 'media', e.id, m.path);
     fs.mkdirSync(path.dirname(to), { recursive: true });
-    fs.copyFileSync(path.join(ROOT, e.folder, m.path), to);
+    fs.copyFileSync(from, to);
+    if (m.kind !== 'image' || !/\.(png|jpe?g)$/i.test(m.path)) continue;
+    const webp = m.path.replace(/\.(png|jpe?g)$/i, '.webp');
+    const info = await sharp(from).rotate().resize({ width: IMG_MAX, withoutEnlargement: true }).webp({ quality: 82, effort: 5 }).toFile(path.join(pub, 'media', e.id, webp));
+    images[`${e.id}/${m.path}`] = { webp, width: info.width, height: info.height };
   }
+fs.writeFileSync(path.join(pub, 'media', 'images.json'), JSON.stringify(images, null, 2));
 
 // README 목록
 const readmeFile = path.join(ROOT, 'README.md');
