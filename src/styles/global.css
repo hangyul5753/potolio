@@ -473,6 +473,13 @@ body.is-fixed input, body.is-fixed textarea { -webkit-user-select: text; user-se
   .hud-fixed .hud-calls, .hud-fixed .hud-core, .hud-fixed .hud-me { display: none; }
   .hud-fixed .hud-hint { display: block; position: absolute; z-index: 2; left: 50%; bottom: 14px; transform: translateX(-50%); white-space: nowrap; }
 }
+/* 메인 대표 기록 한 줄 목록: 1024px 미만에서만 */
+.hud-picks { display: none; }
+@media (max-width: 1023px) {
+  .hud-picks { display: block; position: absolute; z-index: 2; left: 16px; right: 16px; bottom: 88px; max-width: 520px; margin: 0 auto; }
+  .hud-picks li + li { border-top: 1px solid var(--line-soft); }
+  .hud-picks a { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 12px; font-size: 14px; }
+}
 .core-nogl-msg { display: none; }
 .core-nogl .core-nogl-msg { display: block; position: absolute; inset: auto 0 45% 0; text-align: center; color: var(--ink-2); }
 .graph-tip {
@@ -516,3 +523,11 @@ body.is-fixed input, body.is-fixed textarea { -webkit-user-select: text; user-se
 }
 .hud-call { transition: opacity 0.4s; }
 .hud-call.is-off { opacity: 0; pointer-events: none; }
+@media (max-width: 1023px) {
+  .hud-empty { bottom: 284px; } /* 대표 기록 목록 위 */
+}
+/* 세로가 짧은 휴대폰: 3D를 올려 대표 기록 목록에 가려지지 않게 */
+@media (max-width: 1023px) and (max-height: 760px) {
+  .hud-fixed .hud-obj { bottom: 150px; }
+  .hud-empty { bottom: 134px; }
+}

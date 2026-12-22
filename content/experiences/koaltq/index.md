@@ -223,22 +223,6 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 <details>
 <summary>HyperCLOVAX-SEED-Vision-Instruct (네이버) 상세</summary>
 
-| 항목 | 1.7B | 14B |
-| --- | --- | --- |
-| 공개 | 2025-07-28 (8/22 체크포인트 갱신) | 2025-07-16 (7/18 갱신) |
-| 구조 | SigLIP2(so400m, 384px) + Qwen3-1.7B, LLaVA-OneVision 방식 | SigLIP2 + Qwen3-14B |
-| 라이선스 | CC-BY-NC-4.0 (비상업만) | CC-BY-NC-4.0 |
-| 언어 | 한국어, 영어 | 한국어, 영어 |
-| 한국어 성능 | 평균 65.4 (K-MMBench 77.9, K-SEED 70.7, K-MMStar 40.8). InternVL3-2B·Ovis2-2B보다 높음 | 평균 80.7 (K-MMBench 87.7, K-SEED 77.2). Qwen2.5-VL-7B(77.2), InternVL3-14B(80.2)보다 높음 |
-| OCR | 평균 88.6 (PaddleOCR 85.7보다 높음), 글자 위치(박스)까지 반환 | 같은 OCR 기능 |
-| 기타 | 여러 이미지 동시 입력 | vLLM·SGLang으로 서빙 가능 |
-| 실행 | transformers 4.53.1 이상 권장 | image-text-to-text 파이프라인 |
-
-</details>
-
-<details>
-<summary>VARCO-VISION (NC) 상세</summary>
-
 | 항목 | 내용 |
 | --- | --- |
 | 공개 | 2025-04-22 |
@@ -250,6 +234,22 @@ python files/code/eda3.py "<같은 경로>"                          # 규칙만
 | 영어 성능 | MMBench 81.8, TextVQA 79.2 (Qwen2.5-VL-3B 84.3 / 79.6) |
 | 라이선스 | HyperCLOVA X SEED 라이선스. 사용 허용, 월 사용자 1,000만 명 초과 시 별도 허가, 파생 모델 배포 시 "HyperCLOVA X" 표기 |
 | 실행 | trust_remote_code=True 필요, vLLM·SGLang 지원. einops, timm, av, decord 설치 |
+
+</details>
+
+<details>
+<summary>VARCO-VISION (NC) 상세</summary>
+
+| 항목 | 1.7B | 14B |
+| --- | --- | --- |
+| 공개 | 2025-07-28 (8/22 체크포인트 갱신) | 2025-07-16 (7/18 갱신) |
+| 구조 | SigLIP2(so400m, 384px) + Qwen3-1.7B, LLaVA-OneVision 방식 | SigLIP2 + Qwen3-14B |
+| 라이선스 | CC-BY-NC-4.0 (비상업만) | CC-BY-NC-4.0 |
+| 언어 | 한국어, 영어 | 한국어, 영어 |
+| 한국어 성능 | 평균 65.4 (K-MMBench 77.9, K-SEED 70.7, K-MMStar 40.8). InternVL3-2B·Ovis2-2B보다 높음 | 평균 80.7 (K-MMBench 87.7, K-SEED 77.2). Qwen2.5-VL-7B(77.2), InternVL3-14B(80.2)보다 높음 |
+| OCR | 평균 88.6 (PaddleOCR 85.7보다 높음), 글자 위치(박스)까지 반환 | 같은 OCR 기능 |
+| 기타 | 여러 이미지 동시 입력 | vLLM·SGLang으로 서빙 가능 |
+| 실행 | transformers 4.53.1 이상 권장 | image-text-to-text 파이프라인 |
 
 </details>
 
