@@ -16,6 +16,9 @@ summary: 2026학년도 재맞고 경력개발로드맵 & IAP 우수활동 경진
 actions:
   - 경력개발로드맵 작성 후 수립한 활동(KoAltQ 경진대회) 실행 및 참여수기 제출
   - "본선 발표: 이미지와 문맥으로 판정하는 한국어 웹 대체텍스트 품질 AI"
+challenges:
+  - 나간 경진대회 외의 경험도 설명하는 발표였는데, 준비를 많이 못 한 점이 아쉬움
+  - 많이 떨려 내용을 다 전달하지 못한 점이 아쉬움
 results:
   - 우수상 (부문별 6명 시상 중 대상 1, 최우수상 2, 우수상 3)
 metrics:
@@ -26,7 +29,7 @@ media:
 related: [koaltq]
 notes: "일정: 참여수기 접수 2026.10.12 ~ 11.06, 본선 진출자 공지 11.16, 본선 발표회·시상식 11.24"
 source: { type: notion, ref: "Notion POTOLIO > Award, Academic Project", imported_at: 2026-12-05 }
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 ## 발표 내용
