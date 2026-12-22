@@ -13,6 +13,7 @@ skills: [Unity, C#, UI Toolkit, Live2D, BACKND, 자동 테스트, 성능 최적�
 team: 1인 개발
 role: 기획, 클라이언트·서버 연동, 밸런스, 최적화, 아트 파이프라인
 summary: 캐릭터를 모아 파티를 꾸리고, 자동 전투로 1000층 탑을 오르는 모바일 수집형 RPG를 기획부터 개발·서버·밸런스·최적화까지 혼자 개발
+motivation: 게임을 만들고 싶다는 생각이 있던 중, 10분 미니게임 만들기를 계기로 한 번쯤은 혼자 만들어 보고 싶어 시작
 actions:
   - 탑 20구역 × 250층, 몬스터 423종, 캐릭터 100명·스킬 100개, 장비 322종 콘텐츠 구성
   - 뒤끝(BACKND) 서버 연동 (로그인·서버 저장·결제 영수증 검증·순위표·길드·운영 우편 등)
@@ -63,7 +64,7 @@ cases:
 links: []
 notes: 저장소는 비공개 (요청 시 코드 일부 시연 가능). 스크린샷·플레이 영상은 아직 없음
 source: { type: notion, ref: "Notion POTOLIO > Side project (top adventure 개발 일지)", imported_at: 2026-12-05 }
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 ## 규모
