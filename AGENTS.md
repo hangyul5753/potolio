@@ -45,6 +45,8 @@
 
 **프로필 변경**: `content/profile.yaml`
 
+**프로필·이력 한 장 (`/resume/`)**: 문구는 프로필·기록에서 그대로 가져옴. 보여줄 기록과 줄 번호는 `config/site.yaml`의 `resume`. 기록의 `actions`·`results` 줄 순서를 바꾸면 번호도 확인. 바꾼 뒤 인쇄 미리보기에서 A4 한 장인지 확인
+
 **공부 정리 반영**: 공부정리 저장소(hangyul5753/-, 공개)의 `study/**/*.html` 하나가 `content/experiences/study-<파일 이름>/` 기록 하나(category: study). `node scripts/sync-study.mjs <공부정리 폴더>`가 만들고, 원본 페이지는 `public/study/`로 복사(맨 위에 포트폴리오로 돌아가는 링크 추가). 실행: 요청할 때만 `.github/workflows/sync-study.yml` 수동 실행(Run workflow) 또는 로컬에서 스크립트 실행. 자동 실행 없음 (사용자 요청). `source.ref`가 공부정리인 기록은 다시 덮어쓰므로, 직접 고치려면 `source`를 바꿔서 자동 갱신에서 빼기
 
 ## 확인 명령

@@ -1,0 +1,172 @@
+---
+// 프로필·이력: 소개·대표 프로젝트·대회·기술·학력을 한 장에. 인쇄하면 A4 한 장 (PDF 저장)
+// 보여줄 기록과 줄은 config/site.yaml의 resume, 문구는 content/ 기록 그대로
+import Base from '../layouts/Base.astro';
+import { profile, config, url, allExperiences, formatPeriod, semesterGroups } from '../lib/site';
+
+const all = await allExperiences();
+// 비공개로 바꾸거나 삭제한 기록은 빠짐
+const find = <T extends { id: string }>(items: T[]) =>
+  items.flatMap((item) => {
+    const e = all.find((x) => x.id === item.id);
+    return e ? [{ ...item, e }] : [];
+  });
+const pick = (lines: string[], numbers = [1, 2, 3]) => numbers.flatMap((n) => lines[n - 1] ?? []);
+
+const projects = find(config.resume.projects).map(({ e, actions, results }) => ({
+  e,
+  actions: pick(e.data.actions, actions),
+  results: pick(e.data.results, results),
+}));
+const awards = find(config.resume.awards);
+// 과목 이름만: '일반물리학 15~20장 정리' → '일반물리학'
+const subject = (title: string) => title.replace(/\s*정리$/, '').replace(/\s*(기말|\d+~\d+(장|주차))$/, '');
+const semesters = semesterGroups(all).map((g) => ({ semester: g.semester, subjects: [...new Set(g.items.map((e) => subject(e.data.title)))] }));
+
+const school = [profile.university, profile.campus].filter(Boolean).join(' ');
+const major = [profile.major, profile.year].filter(Boolean).join(' ');
+const site = `${config.site}${url('')}`;
+const short = (u: string) => u.replace(/^https?:\/\//, '').replace(/\/$/, '');
+---
+
+<Base title="프로필·이력" description={`${school} ${major} ${profile.name}의 프로젝트, 대회·수상, 기술`}>
+  <article class="resume wrap">
+    <header class="r-head">
+      <div>
+        <h1 class="display r-name">{profile.name}</h1>
+        <p class="r-school">{school} {major}</p>
+        {profile.intro && <p class="r-intro">{profile.intro}</p>}
+      </div>
+      <div class="r-side">
+        <ul class="mono">
+          <li><a href={site}>{short(site)}</a></li>
+          {profile.links.map((l) => <li><a href={l.url}>{short(l.url)}</a></li>)}
+        </ul>
+        <button type="button" class="pill pill-solid" data-print>PDF 저장</button>
+      </div>
+    </header>
+
+    <section class="r-sec" aria-labelledby="r-projects">
+      <h2 id="r-projects">대표 프로젝트</h2>
+      <div>
+        {projects.map(({ e, actions, results }) => (
+          <section class="r-project">
+            <div class="r-title">
+              <h3><a href={url(`archive/${e.id}/`)}>{e.data.title}</a></h3>
+              <p class="mono">{formatPeriod(e.data.date)}</p>
+            </div>
+            <p class="r-meta">{[e.data.organization, e.data.team].filter(Boolean).join(' · ')}</p>
+            {e.data.summary && <p class="r-summary">{e.data.summary}</p>}
+            {e.data.role && <p class="r-role"><b>역할</b> {e.data.role}</p>}
+            <div class="r-cols">
+              <div><h4>직접 한 일</h4><ul>{actions.map((t) => <li>{t}</li>)}</ul></div>
+              <div><h4>결과</h4><ul>{results.map((t) => <li>{t}</li>)}</ul></div>
+            </div>
+          </section>
+        ))}
+      </div>
+    </section>
+
+    <section class="r-sec" aria-labelledby="r-awards">
+      <h2 id="r-awards">대회·수상</h2>
+      <ul class="r-rows">
+        {awards.map(({ e, result }) => (
+          <li>
+            <p><a href={url(`archive/${e.id}/`)}><b>{result}</b></a><span>{e.data.category === 'award' ? e.data.title.replace(` ${result}`, '') : e.data.organization}</span></p>
+            <p class="mono">{formatPeriod(e.data.date)}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="r-sec" aria-labelledby="r-skills">
+      <h2 id="r-skills">기술</h2>
+      <dl class="r-defs">
+        {profile.skills.map((g) => <div><dt>{g.group}</dt><dd>{g.items.join(', ')}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="r-sec" aria-labelledby="r-school">
+      <h2 id="r-school">학력·학습</h2>
+      <dl class="r-defs">
+        <div><dt>학력</dt><dd>{school} {major}</dd></div>
+        {semesters.map((s) => <div><dt>{s.semester}</dt><dd>{s.subjects.join(', ')}</dd></div>)}
+      </dl>
+    </section>
+  </article>
+
+  <style>
+    .resume { max-width: 1080px; padding-top: 56px; }
+    .r-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px 40px; padding-bottom: 32px; }
+    .r-name { font-size: clamp(44px, 6vw, 72px); }
+    .r-school { margin-top: 14px; font-size: 18px; font-weight: 500; }
+    .r-intro { color: var(--ink-2); }
+    .r-side { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .r-side a { display: inline-block; padding-block: 3px; text-decoration: underline; text-underline-offset: 4px; }
+    .r-sec { display: grid; gap: 16px 32px; padding-block: 28px; border-top: 1px solid var(--line); }
+    .r-sec > h2 { font-family: var(--head); font-weight: var(--head-weight); font-size: 22px; line-height: 1.3; letter-spacing: -0.02em; }
+    .r-project + .r-project { margin-top: 28px; padding-top: 28px; border-top: 1px solid var(--line-soft); }
+    .r-title, .r-rows li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 20px; }
+    .r-title h3 { font-size: 19px; font-weight: 700; line-height: 1.4; }
+    .resume h3 a:hover, .r-rows a:hover { color: var(--accent-ink); }
+    .r-title .mono, .r-rows .mono, .r-meta { color: var(--ink-2); }
+    .r-meta { font-size: 15px; }
+    .r-summary { margin-top: 8px; }
+    .r-role { margin-top: 4px; font-size: 15px; }
+    .r-role b { margin-right: 6px; color: var(--accent-ink); }
+    .r-cols { display: grid; gap: 16px 32px; margin-top: 14px; font-size: 15px; }
+    .r-cols h4 { font-weight: 700; color: var(--accent-ink); }
+    .r-cols li { position: relative; margin-top: 4px; padding-left: 14px; }
+    .r-cols li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 5px; height: 5px; background: var(--accent); }
+    .r-rows li + li { margin-top: 10px; }
+    .r-rows b { margin-right: 12px; }
+    .r-rows span { color: var(--ink-2); }
+    .r-defs > div + div { margin-top: 8px; }
+    .r-defs dt { font-weight: 700; }
+    @media (min-width: 768px) {
+      .r-sec { grid-template-columns: 130px minmax(0, 1fr); }
+      .r-cols { grid-template-columns: 1fr 1fr; }
+      .r-side { align-items: flex-end; text-align: right; }
+      .r-defs > div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 16px; }
+    }
+
+    /* 인쇄·PDF: A4 한 장, 어느 모드에서 저장해도 흰 바탕 + 같은 글꼴 */
+    @page { size: A4; margin: 10mm 13mm; }
+    @media print {
+      :global(html[data-theme]) {
+        --panel: #ffffff; --ink: #111111; --ink-2: #555555; --line: #111111; --line-soft: #d4d4d0;
+        --accent: #f26b1d; --accent-ink: #b84a0c;
+        --head: 'IBM Plex Sans KR', sans-serif; --head-weight: 700; --font-sans: 'IBM Plex Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+        color-scheme: light;
+      }
+      :global(body) { display: block; min-height: 0; background: none; font-size: 8.6pt; line-height: 1.4; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+      :global(body > header), :global(body > footer), [data-print] { display: none; }
+      .resume { max-width: none; padding: 0; }
+      .r-head { flex-wrap: nowrap; padding-bottom: 3.5mm; }
+      .r-name { font-size: 23pt; }
+      .r-school { margin-top: 1.5mm; font-size: 10pt; }
+      .r-side { align-items: flex-end; text-align: right; }
+      .resume .mono { font-size: 8pt; }
+      .r-side a { padding: 0; text-decoration: none; }
+      .r-sec { grid-template-columns: 21mm minmax(0, 1fr); gap: 5mm; padding-block: 3.2mm; }
+      .r-sec > h2 { font-size: 10pt; }
+      .r-project { break-inside: avoid; }
+      .r-project + .r-project { margin-top: 2.8mm; padding-top: 2.8mm; }
+      .r-title h3 { font-size: 10.5pt; }
+      .r-meta, .r-role, .r-cols { font-size: 8.4pt; }
+      .r-summary { margin-top: 0.8mm; }
+      .r-role { margin-top: 0.4mm; }
+      .r-cols { grid-template-columns: 1fr 1fr; gap: 6mm; margin-top: 1.4mm; }
+      .r-cols li { margin-top: 0.5mm; padding-left: 3mm; }
+      .r-cols li::before { width: 1.2mm; height: 1.2mm; }
+      .r-rows li + li, .r-defs > div + div { margin-top: 0.8mm; }
+      .r-defs > div { display: grid; grid-template-columns: 20mm minmax(0, 1fr); gap: 3mm; }
+    }
+  </style>
+
+  <script>
+    document.addEventListener('astro:page-load', () => {
+      document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+    });
+  </script>
+</Base>
