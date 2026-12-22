@@ -1,5 +1,5 @@
 {
-  "data_updated": "2026-12-16",
+  "data_updated": "2026-12-22",
   "schema": "https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md",
   "rules": [
     "기록에 없는 성과·수치·역할·활동을 만들지 않음",
@@ -170,9 +170,10 @@
       "title": "컴퓨터 프로그래밍(C) 정리",
       "category": "study",
       "category_name": "대학 생활·학습",
-      "period": "2026.09",
+      "period": "2026.09 ~ 12.14",
       "date": {
         "start": "2026-09",
+        "end": "2026-12-14",
         "ongoing": false
       },
       "featured": false,
@@ -191,9 +192,10 @@
       "title": "English Communication 2 정리",
       "category": "study",
       "category_name": "대학 생활·학습",
-      "period": "2026.09",
+      "period": "2026.09 ~ 12.14",
       "date": {
         "start": "2026-09",
+        "end": "2026-12-14",
         "ongoing": false
       },
       "featured": false,
@@ -212,9 +214,10 @@
       "title": "일반물리학 15~20장 정리",
       "category": "study",
       "category_name": "대학 생활·학습",
-      "period": "2026.09",
+      "period": "2026.09 ~ 12.14",
       "date": {
         "start": "2026-09",
+        "end": "2026-12-14",
         "ongoing": false
       },
       "featured": false,
@@ -233,9 +236,10 @@
       "title": "일반물리학 1~7장 정리",
       "category": "study",
       "category_name": "대학 생활·학습",
-      "period": "2026.09",
+      "period": "2026.09 ~ 12.14",
       "date": {
         "start": "2026-09",
+        "end": "2026-12-14",
         "ongoing": false
       },
       "featured": false,
@@ -254,9 +258,10 @@
       "title": "자기계발과 미래설계2 정리",
       "category": "study",
       "category_name": "대학 생활·학습",
-      "period": "2026.09",
+      "period": "2026.09 ~ 12.14",
       "date": {
         "start": "2026-09",
+        "end": "2026-12-14",
         "ongoing": false
       },
       "featured": false,
@@ -275,9 +280,10 @@
       "title": "일반통계학 1~6장 정리",
       "category": "study",
       "category_name": "대학 생활·학습",
-      "period": "2026.09",
+      "period": "2026.09 ~ 12.14",
       "date": {
         "start": "2026-09",
+        "end": "2026-12-14",
         "ongoing": false
       },
       "featured": false,
@@ -296,9 +302,10 @@
       "title": "의사소통과 글쓰기2 1~7주차 정리",
       "category": "study",
       "category_name": "대학 생활·학습",
-      "period": "2026.09",
+      "period": "2026.09 ~ 12.14",
       "date": {
         "start": "2026-09",
+        "end": "2026-12-14",
         "ongoing": false
       },
       "featured": false,
@@ -317,9 +324,10 @@
       "title": "의사소통과 글쓰기2 9~14주차 정리",
       "category": "study",
       "category_name": "대학 생활·학습",
-      "period": "2026.09",
+      "period": "2026.09 ~ 12.14",
       "date": {
         "start": "2026-09",
+        "end": "2026-12-14",
         "ongoing": false
       },
       "featured": false,

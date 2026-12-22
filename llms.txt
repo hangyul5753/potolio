@@ -20,14 +20,14 @@
 - [KoAltQ 한국어 웹 대체텍스트 품질 판정 AI](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/koaltq.json): 2026.10.14 ~ 11.06, 프로젝트. 원본 content/experiences/koaltq/index.md
 - [2026 재맞고 경진대회 빌드업 부문 우수상](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/jaematgo-buildup-2026.json): 2026.10.12 ~ 11.24, 대회·수상. 원본 content/experiences/jaematgo-buildup-2026/index.md
 - [천탑: 유니티 모바일 탑 RPG](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/cheontap.json): 2026.10.08 ~ 진행 중, 프로젝트. 원본 content/experiences/cheontap/index.md
-- [컴퓨터 프로그래밍(C) 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-c-programming.json): 2026.09, 대학 생활·학습. 원본 content/experiences/study-2026-2-c-programming/index.md
-- [English Communication 2 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-english-comm2.json): 2026.09, 대학 생활·학습. 원본 content/experiences/study-2026-2-english-comm2/index.md
-- [일반물리학 15~20장 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-physics-ch15-20.json): 2026.09, 대학 생활·학습. 원본 content/experiences/study-2026-2-physics-ch15-20/index.md
-- [일반물리학 1~7장 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-physics-mech.json): 2026.09, 대학 생활·학습. 원본 content/experiences/study-2026-2-physics-mech/index.md
-- [자기계발과 미래설계2 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-selfdev2.json): 2026.09, 대학 생활·학습. 원본 content/experiences/study-2026-2-selfdev2/index.md
-- [일반통계학 1~6장 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-statistics.json): 2026.09, 대학 생활·학습. 원본 content/experiences/study-2026-2-statistics/index.md
-- [의사소통과 글쓰기2 1~7주차 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-writing2-w1-7.json): 2026.09, 대학 생활·학습. 원본 content/experiences/study-2026-2-writing2-w1-7/index.md
-- [의사소통과 글쓰기2 9~14주차 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-writing2-w9-14.json): 2026.09, 대학 생활·학습. 원본 content/experiences/study-2026-2-writing2-w9-14/index.md
+- [컴퓨터 프로그래밍(C) 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-c-programming.json): 2026.09 ~ 12.14, 대학 생활·학습. 원본 content/experiences/study-2026-2-c-programming/index.md
+- [English Communication 2 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-english-comm2.json): 2026.09 ~ 12.14, 대학 생활·학습. 원본 content/experiences/study-2026-2-english-comm2/index.md
+- [일반물리학 15~20장 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-physics-ch15-20.json): 2026.09 ~ 12.14, 대학 생활·학습. 원본 content/experiences/study-2026-2-physics-ch15-20/index.md
+- [일반물리학 1~7장 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-physics-mech.json): 2026.09 ~ 12.14, 대학 생활·학습. 원본 content/experiences/study-2026-2-physics-mech/index.md
+- [자기계발과 미래설계2 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-selfdev2.json): 2026.09 ~ 12.14, 대학 생활·학습. 원본 content/experiences/study-2026-2-selfdev2/index.md
+- [일반통계학 1~6장 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-statistics.json): 2026.09 ~ 12.14, 대학 생활·학습. 원본 content/experiences/study-2026-2-statistics/index.md
+- [의사소통과 글쓰기2 1~7주차 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-writing2-w1-7.json): 2026.09 ~ 12.14, 대학 생활·학습. 원본 content/experiences/study-2026-2-writing2-w1-7/index.md
+- [의사소통과 글쓰기2 9~14주차 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-2026-2-writing2-w9-14.json): 2026.09 ~ 12.14, 대학 생활·학습. 원본 content/experiences/study-2026-2-writing2-w9-14/index.md
 - [우주 탄막 서바이벌](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/space-bullet-survival.json): 2026.05 ~ 06.08, 프로젝트. 원본 content/experiences/space-bullet-survival/index.md
 - [컴퓨터공학 입문 기말 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-arduino-final.json): 2026.03, 대학 생활·학습. 원본 content/experiences/study-arduino-final/index.md
 - [English Communication 정리](https://raw.githubusercontent.com/hangyul5753/potolio/main/ai/experiences/study-english-comm.json): 2026.03, 대학 생활·학습. 원본 content/experiences/study-english-comm/index.md
