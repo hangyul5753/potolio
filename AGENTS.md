@@ -39,13 +39,13 @@
 
 **특정 분야 포트폴리오 구성**: 해당 기록의 `featured`, `featured_rank` 조정 또는 `tags` 기준으로 선별. 새 페이지가 필요하면 `src/pages/`에 추가 (기록 수정 없이)
 
-**새 카테고리·페이지**: `content/categories.yaml`에 한 줄 추가 → `/category/<id>/` 자동 생성. 새 화면 형태가 필요하면 `schema/experience.mjs`의 `layout` 목록과 `src/pages/category/[id].astro`에 추가, `global.css`에 `--tint-<id>` 추가
+**새 카테고리·페이지**: `content/categories.yaml`에 한 줄 추가 → `/category/<id>/` 자동 생성 (메뉴에는 기록이 1건 이상일 때 표시). 새 화면 형태가 필요하면 `schema/experience.mjs`의 `layout` 목록과 `src/pages/category/[id].astro`에 추가, `global.css`에 `--tint-<id>` 추가
 
 **디자인 전체 변경·애니메이션 변경**: DESIGN.md 먼저 읽기. 토큰은 `src/styles/global.css`, 모션은 `src/scripts/motion.ts`. 변경 후 DESIGN.md 갱신
 
 **프로필 변경**: `content/profile.yaml`
 
-**공부 정리 반영**: 공부정리 저장소(hangyul5753/-, 공개)의 `study/**/*.html` 하나가 `content/experiences/study-<파일 이름>/` 기록 하나(category: study). `node scripts/sync-study.mjs <공부정리 폴더>`가 만들고, 원본 페이지는 `public/study/`로 복사. 실행: 요청할 때만 `.github/workflows/sync-study.yml` 수동 실행(Run workflow) 또는 로컬에서 스크립트 실행. 자동 실행 없음 (사용자 요청). `source.ref`가 공부정리인 기록은 다시 덮어쓰므로, 직접 고치려면 `source`를 바꿔서 자동 갱신에서 빼기
+**공부 정리 반영**: 공부정리 저장소(hangyul5753/-, 공개)의 `study/**/*.html` 하나가 `content/experiences/study-<파일 이름>/` 기록 하나(category: study). `node scripts/sync-study.mjs <공부정리 폴더>`가 만들고, 원본 페이지는 `public/study/`로 복사(맨 위에 포트폴리오로 돌아가는 링크 추가). 실행: 요청할 때만 `.github/workflows/sync-study.yml` 수동 실행(Run workflow) 또는 로컬에서 스크립트 실행. 자동 실행 없음 (사용자 요청). `source.ref`가 공부정리인 기록은 다시 덮어쓰므로, 직접 고치려면 `source`를 바꿔서 자동 갱신에서 빼기
 
 ## 확인 명령
 

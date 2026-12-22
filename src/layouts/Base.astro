@@ -22,15 +22,18 @@ const nav = [
   { href: url('gallery/'), label: '갤러리' },
   { href: url('ai/'), label: 'AI 데이터' },
 ];
+// 기록이 없는 카테고리는 메뉴에서 숨김. 첫 기록을 넣으면 자동으로 표시
+const all = await allExperiences();
+const used = categories.filter((c) => all.some((e) => e.data.category === c.id));
 const pages = [
   { href: url(''), label: '메인·프로필' },
   { href: url('archive/'), label: '전체 아카이브' },
-  ...categories.map((c) => ({ href: url(`category/${c.id}/`), label: c.name })),
+  ...used.map((c) => ({ href: url(`category/${c.id}/`), label: c.name })),
   { href: url('timeline/'), label: '타임라인' },
   { href: url('gallery/'), label: '사진 갤러리' },
   { href: url('ai/'), label: 'AI 데이터' },
 ];
-const search = (await allExperiences()).map((e) => ({
+const search = all.map((e) => ({
   t: e.data.title,
   c: categoryName(e.data.category),
   p: formatPeriod(e.data.date),
@@ -131,7 +134,7 @@ const isActive = (href: string) => path === href || (href !== url('') && path.st
           </div>
         </div>
         <nav aria-label="카테고리" class="flex flex-col gap-1">
-          {categories.map((c) => <a href={url(`category/${c.id}/`)} class="hover:text-ink">{c.name}</a>)}
+          {used.map((c) => <a href={url(`category/${c.id}/`)} class="hover:text-ink">{c.name}</a>)}
         </nav>
         <div class="flex flex-col gap-1">
           <a href={url('ai/')} class="hover:text-ink">AI 데이터</a>

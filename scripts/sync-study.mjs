@@ -4,7 +4,7 @@
 //   study/<파일>.html          → study-<파일 이름>          (2026-1학기)
 //   study/2026-2/<파일>.html   → study-2026-2-<파일 이름>   (폴더 이름 = 학기)
 // - 학기는 course.semester('2026-2학기')에, 기록 날짜는 그 학기 시작 달(1학기 3월, 2학기 9월), 종료일은 config/site.yaml의 semester_end (없으면 비워 둠)
-// - 정리 페이지 원본(+ 그림 등 자료)은 public/study/ 로 같은 폴더 구조 그대로 복사 → 사이트 주소 /study/<경로>.html 에서 그대로 열림
+// - 정리 페이지 원본(+ 그림 등 자료)은 public/study/ 로 같은 폴더 구조 그대로 복사 → 사이트 주소 /study/<경로>.html 에서 열림. 맨 위에 포트폴리오로 돌아가는 링크만 추가
 // - 이 스크립트가 만든 기록(source.type: import, ref가 공부정리 저장소)만 다시 씀. 직접 만든 기록은 건드리지 않음
 // - 공부정리에서 지운 페이지는 기록·복사본도 지움
 import fs from 'node:fs';
@@ -77,6 +77,10 @@ for (const f of assets) {
   fs.mkdirSync(path.dirname(path.join(PUB, f)), { recursive: true });
   fs.copyFileSync(path.join(src, 'study', f), path.join(PUB, f));
 }
+// 복사본 맨 위에 포트폴리오로 돌아가는 링크 추가 (공부정리 원본은 그대로)
+const base = site.base === '/' ? '' : site.base;
+const BACK_LINK = `<div style="padding:4px 20px;font-size:15px"><a href="${base}/category/study/" style="display:inline-flex;align-items:center;min-height:44px;color:inherit">← ${site.title} · 대학 생활·학습</a></div>`;
+const withBackLink = (html) => html.replace(/<body[^>]*>/i, (tag) => `${tag}\n${BACK_LINK}`);
 const keep = new Set();
 let changed = 0;
 
@@ -93,7 +97,7 @@ for (const f of files) {
   const dir = path.join(EXP_DIR, id);
   keep.add(id);
   fs.mkdirSync(path.dirname(path.join(PUB, f)), { recursive: true });
-  fs.copyFileSync(path.join(src, 'study', f), path.join(PUB, f));
+  fs.writeFileSync(path.join(PUB, f), withBackLink(html));
   if (!isOurs(dir)) {
     console.log(`건너뜀 (직접 고친 기록): ${id}`);
     continue;
