@@ -14,6 +14,7 @@ organization: DAKER 월간 해커톤 웹 미니게임 챌린지 (교외)
 team: team_뉴비 (2인)
 role: 게임 코드 전체 구현 (게임 로직, 무기·보스·스킬 시스템, 씬·UI). 팀원은 캐릭터·보스 스프라이트 제작 담당
 summary: Phaser 3 기반 우주 배경 탄막 서바이벌 웹 게임을 2인 팀으로 개발, 게임 코드 전체 담당
+motivation: 게임에 관심이 많아 게임 개발을 고민하던 중, 디벨로퍼 동아리에서 선배와 함께 게임 해커톤에 나가 보라는 말을 듣고 찾아보다가 선택
 actions:
   - "씬 구성: Boot(에셋 로딩) → Title(조작·설명) → Game"
   - 플레이어 이동·저속 회피, 자동 공격, 레벨업 강화 카드 선택
@@ -38,7 +39,7 @@ links:
 play: { url: "https://tovic-chai.github.io/Web_mini_game/", ratio: "3/2", size: 960x640, note: "WASD·방향키 이동, Shift 저속 이동, Q/E/C 스킬. 키보드 필요 (PC 권장)" }
 notes: 아트(픽셀아트 스프라이트 60장 이상)는 팀원 담당
 source: { type: notion, ref: "Notion POTOLIO > Side project", imported_at: 2026-12-05 }
-updated: 2026-12-06
+updated: 2026-12-22
 ---
 
 ## 게임 소개
