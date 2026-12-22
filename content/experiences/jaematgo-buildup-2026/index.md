@@ -13,6 +13,7 @@ skills: [발표, 경력개발 로드맵]
 organization: 동국대학교 WISE캠퍼스 대학일자리플러스센터 (고용노동부 지원)
 role: 본선 발표
 summary: 2026학년도 재맞고 경력개발로드맵 & IAP 우수활동 경진대회 빌드업 부문(1·2학년)에서 KoAltQ 활동으로 본선 발표, 우수상 수상
+motivation: CEO동아리 활동의 필수 참여 대회여서 신청
 actions:
   - 경력개발로드맵 작성 후 수립한 활동(KoAltQ 경진대회) 실행 및 참여수기 제출
   - "본선 발표: 이미지와 문맥으로 판정하는 한국어 웹 대체텍스트 품질 AI"
@@ -26,7 +27,7 @@ media:
 related: [koaltq]
 notes: "일정: 참여수기 접수 2026.10.12 ~ 11.06, 본선 진출자 공지 11.16, 본선 발표회·시상식 11.24"
 source: { type: notion, ref: "Notion POTOLIO > Award, Academic Project", imported_at: 2026-12-05 }
-updated: 2026-12-05
+updated: 2026-12-22
 ---
 
 ## 발표 내용
