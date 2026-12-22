@@ -107,11 +107,10 @@ const affiliation = [profile.university, profile.campus, profile.major, profile.
       <h2 class="panel-h"><span>프로필</span><span>{profile.name}</span></h2>
       <div class="p-3">
         {profile.intro && <p class="text-[15px] leading-relaxed">{profile.intro}</p>}
-        {profile.links.length > 0 && (
-          <div class="mono mt-3 flex flex-wrap gap-1.5">
-            {profile.links.map((l) => <a href={l.url} class="pill !min-h-8 !px-2.5 !text-[13px]">{l.label}</a>)}
-          </div>
-        )}
+        <div class="mono mt-3 flex flex-wrap gap-1.5">
+          <a href={url('resume/')} class="pill !min-h-8 !px-2.5 !text-[13px]">프로필·이력</a>
+          {profile.links.map((l) => <a href={l.url} class="pill !min-h-8 !px-2.5 !text-[13px]">{l.label}</a>)}
+        </div>
       </div>
     </section>
     <!-- 1024px 미만: 대표 기록 한 줄 목록 (패널·지시선 대신) -->

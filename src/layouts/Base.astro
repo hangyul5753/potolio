@@ -16,6 +16,7 @@ const path = Astro.url.pathname;
 const pageUrl = new URL(path, Astro.site).href;
 const ogImage = new URL(image ?? url('og.jpg'), Astro.site).href;
 const nav = [
+  { href: url('resume/'), label: '프로필·이력' },
   { href: url('archive/'), label: '아카이브' },
   { href: url('category/project/'), label: '프로젝트' },
   { href: url('timeline/'), label: '타임라인' },
@@ -26,7 +27,8 @@ const nav = [
 const all = await allExperiences();
 const used = categories.filter((c) => all.some((e) => e.data.category === c.id));
 const pages = [
-  { href: url(''), label: '메인·프로필' },
+  { href: url(''), label: '메인' },
+  { href: url('resume/'), label: '프로필·이력' },
   { href: url('archive/'), label: '전체 아카이브' },
   ...used.map((c) => ({ href: url(`category/${c.id}/`), label: c.name })),
   { href: url('timeline/'), label: '타임라인' },
@@ -95,7 +97,7 @@ const isActive = (href: string) => path === href || (href !== url('') && path.st
     <header class="sticky top-0 z-40 border-b border-frame bg-bg">
       <div class="flex h-[56px] items-center gap-1 px-[clamp(16px,3vw,28px)]">
         <a href={url('')} class="mono mr-auto !text-[14px] font-medium tracking-[0.04em]">{profile.name} · POTOLIO</a>
-        <nav aria-label="주요 메뉴" class="mono hidden md:flex items-center">
+        <nav aria-label="주요 메뉴" class="mono hidden items-center whitespace-nowrap lg:flex">
           {nav.map((n) => (
             <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined} class="px-3 py-2 text-ink-2 hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:underline-offset-4">{n.label}</a>
           ))}

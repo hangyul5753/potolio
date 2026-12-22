@@ -15,3 +15,15 @@ home:
 # 학기 종료일: 공부 정리 기록을 만들 때 종료일로 사용. 모르는 학기는 적지 않음
 semester_end:
   2026-2: "2026-12-14"
+
+# 프로필·이력 (/resume/, PDF 한 장). 문구는 기록에서 그대로 가져오고, 여기서는 보여줄 기록과 줄만 고름
+# actions·results: 기록의 '직접 한 일'·'결과' 중 보여줄 줄 번호 (1부터). 안 적으면 앞에서 3줄
+resume:
+  projects:
+    - { id: koaltq, actions: [1, 2, 3, 4], results: [1, 2] }
+    - { id: cheontap, actions: [2, 3, 4], results: [1, 2, 4, 5] }
+    - { id: space-bullet-survival, actions: [3, 4, 5], results: [1, 2] }
+  awards:
+    - { id: jaematgo-buildup-2026, result: 우수상 }
+    - { id: koaltq, result: "평가 리더보드 1위 (33팀), 본선 미진출" }
+    - { id: space-bullet-survival, result: "15위 (총 336명 참가)" }
