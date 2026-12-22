@@ -60,11 +60,13 @@ export const year = (e: Exp) => e.data.date.start.slice(0, 4);
 export const GROUPED_CATEGORY = 'study';
 export const isGrouped = (e: Exp) => e.data.category === GROUPED_CATEGORY;
 export const semesterOf = (e: Exp) => e.data.course?.semester ?? `${e.data.date.start.slice(0, 4)}년`;
+// 묶음의 종료일: 모든 기록에 종료일이 있을 때만 가장 늦은 날짜 (하나라도 없으면 비워 둠)
+const groupEnd = (items: Exp[]) => (items.every((e) => e.data.date.end) ? items.map((e) => e.data.date.end!).sort().at(-1) : undefined);
 // 학기별 묶음, 최근 학기부터. start = 그 학기 기록 중 가장 이른 시작 날짜
 export function semesterGroups(list: Exp[]) {
   const map = new Map<string, Exp[]>();
   list.filter(isGrouped).forEach((e) => map.set(semesterOf(e), [...(map.get(semesterOf(e)) ?? []), e]));
   return [...map]
-    .map(([semester, items]) => ({ semester, items, start: items.map((e) => e.data.date.start).sort()[0] }))
+    .map(([semester, items]) => ({ semester, items, start: items.map((e) => e.data.date.start).sort()[0], end: groupEnd(items) }))
     .sort((a, b) => b.start.localeCompare(a.start));
 }
