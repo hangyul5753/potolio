@@ -4,6 +4,7 @@ title: 의사소통과 글쓰기2 9~14주차 정리
 category: study
 date:
   start: 2026-09
+  end: 2026-12-14
 course:
   semester: 2026-2학기
 visibility: public
@@ -19,7 +20,7 @@ source:
   type: import
   ref: hangyul5753/-/study/2026-2/writing2-w9-14.html
   imported_at: 2026-12-16
-updated: 2026-12-16
+updated: 2026-12-22
 ---
 
 ## 다룬 내용

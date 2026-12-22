@@ -4,6 +4,7 @@ title: 일반통계학 1~6장 정리
 category: study
 date:
   start: 2026-09
+  end: 2026-12-14
 course:
   semester: 2026-2학기
 visibility: public
@@ -19,7 +20,7 @@ source:
   type: import
   ref: hangyul5753/-/study/2026-2/statistics.html
   imported_at: 2026-12-15
-updated: 2026-12-16
+updated: 2026-12-22
 ---
 
 ## 다룬 내용

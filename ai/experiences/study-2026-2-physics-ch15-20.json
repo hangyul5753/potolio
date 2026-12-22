@@ -1,5 +1,5 @@
 {
-  "data_updated": "2026-12-16",
+  "data_updated": "2026-12-22",
   "schema": "https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md",
   "rules": [
     "기록에 없는 성과·수치·역할·활동을 만들지 않음",
@@ -12,6 +12,7 @@
     "category": "study",
     "date": {
       "start": "2026-09",
+      "end": "2026-12-14",
       "ongoing": false
     },
     "visibility": "public",
@@ -45,10 +46,10 @@
       "ref": "hangyul5753/-/study/2026-2/physics-ch15-20.html",
       "imported_at": "2026-12-16"
     },
-    "updated": "2026-12-16",
+    "updated": "2026-12-22",
     "source_path": "content/experiences/study-2026-2-physics-ch15-20/index.md",
     "category_name": "대학 생활·학습",
-    "period": "2026.09",
+    "period": "2026.09 ~ 12.14",
     "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-physics-ch15-20/",
     "body_markdown": "## 다룬 내용\n\n- 교수님 지정 값\n- 15장 전기력과 전기장\n- 16장 전기에너지와 전기용량\n- 17장 전류와 전기 저항\n- 18장 직류 회로\n- 19장 자기\n- 20장 유도 전압과 인덕턴스\n- 자가점검 18문항\n- 연습문제 30문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/physics-ch15-20.html)에서.",
     "raw": null,

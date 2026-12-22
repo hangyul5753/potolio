@@ -1,5 +1,5 @@
 {
-  "data_updated": "2026-12-16",
+  "data_updated": "2026-12-22",
   "schema": "https://github.com/hangyul5753/potolio/blob/main/DATA_SCHEMA.md",
   "rules": [
     "기록에 없는 성과·수치·역할·활동을 만들지 않음",
@@ -12,6 +12,7 @@
     "category": "study",
     "date": {
       "start": "2026-09",
+      "end": "2026-12-14",
       "ongoing": false
     },
     "visibility": "public",
@@ -45,10 +46,10 @@
       "ref": "hangyul5753/-/study/2026-2/selfdev2.html",
       "imported_at": "2026-12-15"
     },
-    "updated": "2026-12-16",
+    "updated": "2026-12-22",
     "source_path": "content/experiences/study-2026-2-selfdev2/index.md",
     "category_name": "대학 생활·학습",
-    "period": "2026.09",
+    "period": "2026.09 ~ 12.14",
     "url": "https://hangyul5753.github.io/potolio/archive/study-2026-2-selfdev2/",
     "body_markdown": "## 다룬 내용\n\n- 1. 문제해결과 역량개발\n- 2. 문제해결의 과정과 절차\n- 3. 비판적 사고\n- 4. 창의적 사고\n- 5. 의사소통의 이해\n- 6. 협력\n- 자가점검 14문항\n- 연습문제 22문항\n\n전체 정리는 [정리 페이지](https://hangyul5753.github.io/potolio/study/2026-2/selfdev2.html)에서.",
     "raw": null,

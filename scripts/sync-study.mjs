@@ -3,7 +3,7 @@
 // - <폴더>/study/**/*.html 하나 = 기록 하나
 //   study/<파일>.html          → study-<파일 이름>          (2026-1학기)
 //   study/2026-2/<파일>.html   → study-2026-2-<파일 이름>   (폴더 이름 = 학기)
-// - 학기는 course.semester('2026-2학기')에, 기록 날짜는 그 학기 시작 달(1학기 3월, 2학기 9월)
+// - 학기는 course.semester('2026-2학기')에, 기록 날짜는 그 학기 시작 달(1학기 3월, 2학기 9월), 종료일은 config/site.yaml의 semester_end (없으면 비워 둠)
 // - 정리 페이지 원본(+ 그림 등 자료)은 public/study/ 로 같은 폴더 구조 그대로 복사 → 사이트 주소 /study/<경로>.html 에서 그대로 열림
 // - 이 스크립트가 만든 기록(source.type: import, ref가 공부정리 저장소)만 다시 씀. 직접 만든 기록은 건드리지 않음
 // - 공부정리에서 지운 페이지는 기록·복사본도 지움
@@ -28,7 +28,7 @@ const SEMESTER_DIR = /^(\d{4})-([12])$/;
 const semesterOf = (rel) => {
   const dir = path.posix.dirname(rel);
   const m = SEMESTER_DIR.exec(dir === '.' ? ROOT_SEMESTER : dir.split('/')[0]);
-  return m ? { label: `${m[1]}-${m[2]}학기`, start: `${m[1]}-${m[2] === '1' ? '03' : '09'}` } : null;
+  return m ? { label: `${m[1]}-${m[2]}학기`, start: `${m[1]}-${m[2] === '1' ? '03' : '09'}`, end: site.semester_end?.[`${m[1]}-${m[2]}`] } : null;
 };
 
 const decode = (s) =>
@@ -108,7 +108,7 @@ for (const f of files) {
     id,
     title,
     category: 'study',
-    date: { start: sem ? sem.start : added.slice(0, 7) },
+    date: { start: sem ? sem.start : added.slice(0, 7), ...(sem?.end ? { end: sem.end } : {}) },
     ...(sem ? { course: { semester: sem.label } } : {}),
     visibility: 'public',
     featured: false,

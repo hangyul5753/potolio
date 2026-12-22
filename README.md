@@ -12,14 +12,14 @@
 | ★ KoAltQ 한국어 웹 대체텍스트 품질 판정 AI | 프로젝트 | 2026.10.14 ~ 11.06 | EDA(데이터 분석), VLM 후보 모델 조사·선정 | [koaltq](content/experiences/koaltq/index.md) |
 | ★ 2026 재맞고 경진대회 빌드업 부문 우수상 | 대회·수상 | 2026.10.12 ~ 11.24 | 본선 발표 | [jaematgo-buildup-2026](content/experiences/jaematgo-buildup-2026/index.md) |
 | ★ 천탑: 유니티 모바일 탑 RPG | 프로젝트 | 2026.10.08 ~ 진행 중 | 기획, 클라이언트·서버 연동, 밸런스, 최적화, 아트 파이프라인 | [cheontap](content/experiences/cheontap/index.md) |
-| 컴퓨터 프로그래밍(C) 정리 | 대학 생활·학습 | 2026.09 |  | [study-2026-2-c-programming](content/experiences/study-2026-2-c-programming/index.md) |
-| English Communication 2 정리 | 대학 생활·학습 | 2026.09 |  | [study-2026-2-english-comm2](content/experiences/study-2026-2-english-comm2/index.md) |
-| 일반물리학 15~20장 정리 | 대학 생활·학습 | 2026.09 |  | [study-2026-2-physics-ch15-20](content/experiences/study-2026-2-physics-ch15-20/index.md) |
-| 일반물리학 1~7장 정리 | 대학 생활·학습 | 2026.09 |  | [study-2026-2-physics-mech](content/experiences/study-2026-2-physics-mech/index.md) |
-| 자기계발과 미래설계2 정리 | 대학 생활·학습 | 2026.09 |  | [study-2026-2-selfdev2](content/experiences/study-2026-2-selfdev2/index.md) |
-| 일반통계학 1~6장 정리 | 대학 생활·학습 | 2026.09 |  | [study-2026-2-statistics](content/experiences/study-2026-2-statistics/index.md) |
-| 의사소통과 글쓰기2 1~7주차 정리 | 대학 생활·학습 | 2026.09 |  | [study-2026-2-writing2-w1-7](content/experiences/study-2026-2-writing2-w1-7/index.md) |
-| 의사소통과 글쓰기2 9~14주차 정리 | 대학 생활·학습 | 2026.09 |  | [study-2026-2-writing2-w9-14](content/experiences/study-2026-2-writing2-w9-14/index.md) |
+| 컴퓨터 프로그래밍(C) 정리 | 대학 생활·학습 | 2026.09 ~ 12.14 |  | [study-2026-2-c-programming](content/experiences/study-2026-2-c-programming/index.md) |
+| English Communication 2 정리 | 대학 생활·학습 | 2026.09 ~ 12.14 |  | [study-2026-2-english-comm2](content/experiences/study-2026-2-english-comm2/index.md) |
+| 일반물리학 15~20장 정리 | 대학 생활·학습 | 2026.09 ~ 12.14 |  | [study-2026-2-physics-ch15-20](content/experiences/study-2026-2-physics-ch15-20/index.md) |
+| 일반물리학 1~7장 정리 | 대학 생활·학습 | 2026.09 ~ 12.14 |  | [study-2026-2-physics-mech](content/experiences/study-2026-2-physics-mech/index.md) |
+| 자기계발과 미래설계2 정리 | 대학 생활·학습 | 2026.09 ~ 12.14 |  | [study-2026-2-selfdev2](content/experiences/study-2026-2-selfdev2/index.md) |
+| 일반통계학 1~6장 정리 | 대학 생활·학습 | 2026.09 ~ 12.14 |  | [study-2026-2-statistics](content/experiences/study-2026-2-statistics/index.md) |
+| 의사소통과 글쓰기2 1~7주차 정리 | 대학 생활·학습 | 2026.09 ~ 12.14 |  | [study-2026-2-writing2-w1-7](content/experiences/study-2026-2-writing2-w1-7/index.md) |
+| 의사소통과 글쓰기2 9~14주차 정리 | 대학 생활·학습 | 2026.09 ~ 12.14 |  | [study-2026-2-writing2-w9-14](content/experiences/study-2026-2-writing2-w9-14/index.md) |
 | ★ 우주 탄막 서바이벌 | 프로젝트 | 2026.05 ~ 06.08 | 게임 코드 전체 구현 (게임 로직, 무기·보스·스킬 시스템, 씬·UI). 팀원은 캐릭터·보스 스프라이트 제작 담당 | [space-bullet-survival](content/experiences/space-bullet-survival/index.md) |
 | 컴퓨터공학 입문 기말 정리 | 대학 생활·학습 | 2026.03 |  | [study-arduino-final](content/experiences/study-arduino-final/index.md) |
 | English Communication 정리 | 대학 생활·학습 | 2026.03 |  | [study-english-comm](content/experiences/study-english-comm/index.md) |
