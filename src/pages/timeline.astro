@@ -1,15 +1,50 @@
 ---
-// 전체 활동 타임라인: 연도별 고정 제목, 스크롤 진행 선, 카테고리 필터
+// 전체 활동 타임라인: 가로 시간축(왼쪽 = 과거), 기록마다 한 줄, 막대 양 끝에 시작일·종료일, 카테고리 필터
 import Base from '../layouts/Base.astro';
-import { allExperiences, categories, categoryName, formatPeriod, url, isGrouped, semesterGroups, GROUPED_CATEGORY } from '../lib/site';
+import { allExperiences, categories, categoryName, url, isGrouped, semesterGroups, GROUPED_CATEGORY } from '../lib/site';
 const all = await allExperiences();
+
+type Row = {
+  category: string; href: string; title: string; label: string; summary?: string; metric?: { label: string; value: string };
+  start: string; end?: string; ongoing: boolean; semester: boolean;
+};
 // 공부 정리는 학기마다 항목 하나로 묶음
-type Row = { kind: 'exp'; start: string; e: (typeof all)[number] } | { kind: 'sem'; start: string; g: ReturnType<typeof semesterGroups>[number] };
 const rows: Row[] = [
-  ...all.filter((e) => !isGrouped(e)).map((e) => ({ kind: 'exp' as const, start: e.data.date.start, e })),
-  ...semesterGroups(all).map((g) => ({ kind: 'sem' as const, start: g.start, g })),
-].sort((a, b) => a.start.localeCompare(b.start)); // 오래된 것부터 위에서 아래로
-const years = [...new Set(all.map((e) => e.data.date.start.slice(0, 4)))].sort();
+  ...all.filter((e) => !isGrouped(e)).map((e) => ({
+    category: e.data.category, href: url(`archive/${e.id}/`), title: e.data.title, label: categoryName(e.data.category),
+    summary: e.data.summary, metric: e.data.metrics[0], start: e.data.date.start, end: e.data.date.end, ongoing: e.data.date.ongoing, semester: false,
+  })),
+  ...semesterGroups(all).map((g) => ({
+    category: GROUPED_CATEGORY, href: url(`category/${GROUPED_CATEGORY}/`), title: `공부 정리 ${g.items.length}건`, label: `${g.semester} · ${categoryName(GROUPED_CATEGORY)}`,
+    summary: g.items.map((e) => e.data.title.replace(/\s*(기말\s*)?정리$/, '')).join(', '), start: g.start, end: g.end, ongoing: false, semester: true,
+  })),
+].sort((a, b) => a.start.localeCompare(b.start)); // 오래된 것부터
+
+// 날짜 → 달 단위 위치 (2026-10-14 = 2026년 10월의 13/31 지점). 달까지만 있으면 시작은 그 달 처음, 종료는 그 달 끝
+const at = (d: string, edge: 'start' | 'end') => {
+  const [y, m, day] = d.split('-').map(Number);
+  if (!m) return y * 12 + (edge === 'end' ? 12 : 0);
+  if (!day) return y * 12 + m - 1 + (edge === 'end' ? 1 : 0);
+  return y * 12 + m - 1 + (day - (edge === 'end' ? 0 : 1)) / new Date(y, m, 0).getDate();
+};
+const now = new Date();
+const from = Math.min(...rows.map((r) => Math.floor(at(r.start, 'start'))));
+const to = Math.max(now.getFullYear() * 12 + now.getMonth() + 1, ...rows.map((r) => Math.ceil(at(r.end ?? r.start, 'end'))));
+const pct = (v: number) => ((v - from) / (to - from)) * 100;
+const months = Array.from({ length: to - from }, (_, i) => ({ y: Math.floor((from + i) / 12), m: ((from + i) % 12) + 1, x: pct(from + i) }));
+// 기간이 길어지면 달 이름을 듬성듬성 표시
+const step = months.length <= 14 ? 1 : months.length <= 36 ? 3 : 12;
+const ticks = months.filter((t) => (t.m - 1) % step === 0);
+const yearMarks = months.filter((t, i) => i === 0 || t.m === 1);
+const dot = (d: string) => d.replaceAll('-', '.');
+
+const items = rows.map((r) => {
+  const s = at(r.start, 'start');
+  // 종료일이 없는 학기는 날짜를 지어내지 않고 흐려지는 막대로 표시
+  const open = r.semester && !r.end;
+  const e = r.ongoing ? to : r.end ? at(r.end, 'end') : open ? Math.min(to, s + 3) : at(r.start, 'end');
+  return { ...r, x: pct(s), w: pct(e) - pct(s), open, endText: r.ongoing ? '진행 중' : r.end ? dot(r.end) : '', right: pct(s) > 55 };
+});
 const used = categories.filter((c) => all.some((e) => e.data.category === c.id));
 ---
 <Base title="타임라인" description="전체 활동을 시간 순서로 정리">
@@ -20,57 +55,100 @@ const used = categories.filter((c) => all.some((e) => e.data.category === c.id))
       {used.map((c) => <button type="button" class="chip" data-cat={c.id} aria-pressed="false">{c.name}</button>)}
     </div>
   </header>
-  <section class="wrap relative" data-timeline>
-    <div class="absolute top-0 bottom-0 left-[calc(clamp(20px,4vw,40px)+7px)] w-[2px] bg-line md:left-[calc(clamp(20px,4vw,40px)+207px)]" aria-hidden="true">
-      <div class="h-full w-full origin-top scale-y-0 bg-accent" data-tl-progress></div>
-    </div>
-    {years.map((y) => (
-      <div class="grid gap-x-10 md:grid-cols-[160px_minmax(0,1fr)]" data-year>
-        <h2 class="mb-4 pl-8 text-[clamp(40px,5vw,64px)] font-bold leading-none tracking-[-0.05em] md:sticky md:top-24 md:mb-0 md:self-start md:pl-0">{y}</h2>
-        <ol class="flex flex-col gap-4 pb-16">
-          {rows.filter((r) => r.start.startsWith(y)).map((r) => r.kind === 'sem' ? (
-            <li class="relative pl-8 md:pl-10" data-tl-item data-category={GROUPED_CATEGORY}>
-              <span class="absolute top-7 left-0 size-4 border-[3px] border-bg bg-ink md:-left-[1px]" aria-hidden="true"></span>
-              <a href={url(`category/${GROUPED_CATEGORY}/`)} class="group tile block p-6 md:p-8">
-                <p class="text-[15px] text-ink-2">{r.g.semester} · {categoryName(GROUPED_CATEGORY)}</p>
-                <h3 class="h3 mt-1 group-hover:text-accent-ink">공부 정리 {r.g.items.length}건</h3>
-                <p class="mt-2 max-w-[62ch] text-[16px] leading-relaxed text-ink-2">{r.g.items.map((e) => e.data.title.replace(/\s*(기말\s*)?정리$/, '')).join(', ')}</p>
-              </a>
-            </li>
-          ) : ((e) => (
-            <li class="relative pl-8 md:pl-10" data-tl-item data-category={e.data.category}>
-              <span class="absolute top-7 left-0 size-4 border-[3px] border-bg bg-ink md:-left-[1px]" aria-hidden="true"></span>
-              <a href={url(`archive/${e.id}/`)} class="group tile block p-6 md:p-8">
-                <p class="text-[15px] text-ink-2"><time datetime={e.data.date.start}>{formatPeriod(e.data.date)}</time> · {categoryName(e.data.category)}</p>
-                <h3 class="h3 mt-1 group-hover:text-accent-ink">{e.data.title}</h3>
-                {e.data.summary && <p class="mt-2 max-w-[62ch] text-[16px] leading-relaxed text-ink-2">{e.data.summary}</p>}
-                {e.data.metrics[0] && <p class="mt-4 text-[28px] font-bold tracking-[-0.04em] text-accent">{e.data.metrics[0].value} <span class="text-[15px] font-medium tracking-normal text-ink-2">{e.data.metrics[0].label}</span></p>}
-              </a>
-            </li>
-          ))(r.e))}
-        </ol>
+  <section class="wrap pb-24" data-timeline>
+    <div class="tl">
+      <div class="tl-axis" aria-hidden="true">
+        <div class="tl-track">
+          {yearMarks.map((t) => <span class="tl-year" style={`left:${t.x}%`}>{t.y}</span>)}
+          {ticks.map((t) => <span class="tl-month" style={`left:${t.x}%`}>{t.m}월</span>)}
+        </div>
       </div>
-    ))}
+      <div class="tl-grid" aria-hidden="true">
+        <div class="tl-track">{ticks.map((t) => <i style={`left:${t.x}%`}></i>)}<i style="left:100%"></i></div>
+      </div>
+      <ol>
+        {items.map((r) => (
+          <li data-tl-item data-category={r.category}>
+            <a href={r.href} class:list={['tl-row group', { 'is-right': r.right }]} style={`--x:${r.x}%;--w:${r.w}%`}>
+              <div class="tl-track">
+                <div class="tl-text">
+                  <h2 class="h3 group-hover:text-accent-ink">{r.title}</h2>
+                  <p class="text-[15px] text-ink-2">{r.label}{r.metric && <> · <b class="text-accent-ink">{r.metric.value}</b> {r.metric.label}</>}</p>
+                </div>
+                <p class="tl-line">
+                  <time class="tl-date tl-start" datetime={r.start}>{dot(r.start)}</time>
+                  <span class:list={['tl-bar', { 'is-open': r.open, 'is-ongoing': r.ongoing }]} data-tl-bar aria-hidden="true"></span>
+                  {r.endText && <span class="tl-date tl-end"><span class="tl-tilde">~ </span>{r.end && !r.ongoing ? <time datetime={r.end}>{r.endText}</time> : r.endText}</span>}
+                </p>
+                {r.summary && <p class="tl-summary">{r.summary}</p>}
+              </div>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
   </section>
+  <style>
+    .tl { --side: 104px; position: relative; border: 1px solid var(--line); background: var(--panel); }
+    .tl-track { position: relative; margin-inline: var(--side); }
+    .tl-axis { position: sticky; top: 56px; z-index: 2; background: var(--panel); border-bottom: 1px solid var(--line); }
+    .tl-axis .tl-track { height: 64px; }
+    .tl-year, .tl-month { position: absolute; padding-left: 6px; font-family: var(--font-mono); white-space: nowrap; }
+    .tl-year { top: 8px; font-size: 18px; font-weight: 700; line-height: 1.2; }
+    .tl-month { bottom: 8px; font-size: 13px; line-height: 1.2; color: var(--ink-2); }
+    .tl-grid { position: absolute; inset: 64px 0 0; pointer-events: none; }
+    .tl-grid .tl-track { height: 100%; }
+    .tl-grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line-soft); opacity: 0.6; }
+    li + li { border-top: 1px solid var(--line-soft); }
+    .tl-row { position: relative; display: block; padding-block: 26px; transition: background 0.2s; }
+    .tl-row:hover { background: color-mix(in srgb, var(--accent) 7%, transparent); }
+    .tl-text, .tl-summary { max-width: 520px; margin-left: var(--x); }
+    .tl-summary { font-size: 15px; line-height: 1.6; color: var(--ink-2); }
+    /* 오른쪽 끝에 가까운 기록은 글을 막대 끝에 맞춤 */
+    .is-right .tl-text, .is-right .tl-summary { margin-left: auto; margin-right: calc(100% - var(--x) - var(--w)); text-align: right; }
+    .tl-line { position: relative; height: 24px; margin-block: 10px; }
+    .tl-bar { position: absolute; left: var(--x); width: max(var(--w), 8px); top: 5px; height: 14px; background: var(--accent); transform-origin: left; }
+    .tl-bar:not(.is-open, .is-ongoing) { border-inline: 4px solid var(--ink); }
+    .tl-bar.is-ongoing, .tl-bar.is-open { border-left: 4px solid var(--ink); }
+    .tl-bar.is-open { background: linear-gradient(90deg, var(--accent) 33%, transparent); }
+    .tl-date { position: absolute; top: 0; line-height: 24px; font-family: var(--font-mono); font-size: 14px; font-weight: 500; white-space: nowrap; }
+    .tl-start { right: calc(100% - var(--x) + 8px); }
+    .tl-end { left: calc(var(--x) + max(var(--w), 8px) + 8px); }
+    .tl-tilde { display: none; }
+    /* 휴대폰: 글과 날짜는 왼쪽, 막대만 시간축 위치 */
+    @media (max-width: 767px) {
+      .tl { --side: 14px; }
+      .tl-month { padding-left: 3px; font-size: 11px; }
+      .tl-year { padding-left: 3px; }
+      .tl-row { padding-block: 20px; }
+      .tl-text, .is-right .tl-text, .tl-summary, .is-right .tl-summary { margin-inline: 0; text-align: left; }
+      .tl-line { height: auto; padding-bottom: 22px; }
+      .tl-date { position: static; }
+      .tl-tilde { display: inline; margin-left: 0.5em; }
+      .tl-grid { display: none; }
+      .tl-bar { top: auto; bottom: 0; }
+    }
+  </style>
   <script>
     import { gsap } from 'gsap';
     import { ScrollTrigger } from 'gsap/ScrollTrigger';
     import { motionAllowed } from '../scripts/motion';
     gsap.registerPlugin(ScrollTrigger);
-    let st: ScrollTrigger | null = null;
-    document.addEventListener('astro:before-swap', () => { st?.kill(); st = null; });
+    let ctx: gsap.Context | null = null;
+    document.addEventListener('astro:before-swap', () => { ctx?.revert(); ctx = null; });
     document.addEventListener('astro:page-load', () => {
       const root = document.querySelector<HTMLElement>('[data-timeline]');
       if (!root) return;
-      const bar = root.querySelector<HTMLElement>('[data-tl-progress]')!;
-      if (motionAllowed()) st = ScrollTrigger.create({ trigger: root, start: 'top 60%', end: 'bottom 60%', scrub: true, animation: gsap.to(bar, { scaleY: 1, ease: 'none' }) });
-      else bar.style.transform = 'scaleY(1)';
+      // 막대가 시작일에서 종료일 쪽으로 자라남
+      if (motionAllowed()) ctx = gsap.context(() => {
+        root.querySelectorAll<HTMLElement>('[data-tl-bar]').forEach((b) =>
+          gsap.from(b, { scaleX: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 92%', once: true } }));
+      });
       const f = document.querySelector('[data-tl-filter]')!;
       f.querySelectorAll<HTMLButtonElement>('[data-cat]').forEach((b) => b.addEventListener('click', () => {
         const c = b.dataset.cat;
         f.querySelectorAll('[data-cat]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
         root.querySelectorAll<HTMLElement>('[data-tl-item]').forEach((li) => (li.hidden = !!c && li.dataset.category !== c));
-        root.querySelectorAll<HTMLElement>('[data-year]').forEach((y) => (y.hidden = !y.querySelector('[data-tl-item]:not([hidden])')));
         ScrollTrigger.refresh();
       }));
     });
