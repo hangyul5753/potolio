@@ -38,6 +38,7 @@
     "team": "D-LAB (3인)",
     "role": "EDA(데이터 분석), VLM 후보 모델 조사·선정",
     "summary": "이미지·alt·페이지 문맥으로 웹 대체텍스트를 7가지 유형으로 판정하는 규칙 → VLM 판독 → 교정기 결합 파이프라인 개발",
+    "motivation": "나갈 대회를 고민하던 중 CEO동아리와 함께할 수 있고, 인공지능을 만드는 방법을 알 수 있을 것 같아 선택",
     "actions": [
       "EDA: 7개 라벨 중 4개 희소 라벨 비중이 3.8%임을 확인하고, 이 소수 클래스가 승부처라는 방향 제시",
       "EDA: 파일명형·무의미형은 규칙만으로 정밀도 0.9 이상이 나옴을 확인해 규칙/VLM 역할 분리 근거 제시",
@@ -166,7 +167,7 @@
       "ref": "Notion POTOLIO > Side project",
       "imported_at": "2026-12-05"
     },
-    "updated": "2026-12-05",
+    "updated": "2026-12-22",
     "source_path": "content/experiences/koaltq/index.md",
     "category_name": "프로젝트",
     "period": "2026.10.14 ~ 11.06",
