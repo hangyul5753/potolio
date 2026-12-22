@@ -78,6 +78,10 @@
   - 15종 이상의 구성을 비교해 최종 구성 선택
   - 본선 진출은 못 함. 평가에 창의성 점수가 있었고, 창의성이 낮았던 것이 이유로 보임
   - 이 활동으로 교내 재맞고 경진대회 본선 발표, 우수상 수상
+- 느낀 점·배운 점:
+  - AI 모델은 종류가 많고, 모델마다 크기·사용량·용도가 다름
+  - 모델마다 언어를 받아들이는 방식이 다름
+  - 처음 해 본 데이터 분석, EDA를 하면서 여러 장점과 정보를 알게 됨
 - 자료:
   - 하이브리드 파이프라인: 규칙 → VLM 판독 → 교정기 결합 (`content/experiences/koaltq/files/images/hybrid-pipeline.png`)
   - 최종 리더보드 (마감일 11/6, D-LAB 1위 · 종합 0.98) (`content/experiences/koaltq/files/images/leaderboard-final.png`)
